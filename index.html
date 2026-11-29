@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn Thai by Ear</title>
   <meta name="description" content="Free audio-first Thai course: listen, recall out loud, and review with spaced repetition. No reading required.">
-  <link rel="stylesheet" href="app/style.css?v=61">
+  <link rel="stylesheet" href="app/style.css?v=62">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -117,6 +117,7 @@
     <section id="letters" class="view" hidden>
       <nav class="seg" role="tablist" aria-label="Letters">
         <button role="tab" data-pane="learn">Learn</button>
+        <button role="tab" data-pane="sounds">Sounds</button>
         <button role="tab" data-pane="tones">Tones</button>
         <button role="tab" data-pane="read">Read</button>
         <button role="tab" data-pane="progress">Progress</button>
@@ -143,6 +144,16 @@
             <div id="letterList"></div>
           </div>
         </div>
+      </div>
+      <!-- Sounds: flashcards for the sound each letter makes -->
+      <div class="pane" data-pane="sounds" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · the sound each one makes</p>
+        <h1 class="next-title">Letter sounds</h1>
+        <button id="startSounds" class="primary start">▶&nbsp; Start</button>
+        <p id="soundStats" class="muted small center"></p>
+        <p class="muted small">A letter comes up. Say its sound, then tap the card to turn it over: you see the sound, hear it, and rate yourself <b>Again</b> or <b>Got it</b>. A consonant's card also shows what it turns into at the end of a syllable (ส is s at the start, t at the end). Vowels are written around อ, which stands in for any consonant. Each round brings a few new letters and more of the ones you missed.</p>
+        <h2 class="card-title section-title">One group at a time</h2>
+        <div id="soundGroups" class="sound-groups"></div>
       </div>
       <!-- Tones: which letters decide the tone, shown in colour -->
       <div class="pane" data-pane="tones" role="tabpanel" hidden>
@@ -294,6 +305,7 @@
           <h2 class="card-title">How it works</h2>
           <p class="small"><b>Words</b> is audio flashcards with spaced repetition. Every phrase has two cards: <i>What does this mean?</i> trains your ear, <i>How do you say…?</i> trains your mouth. Each card comes back just before you'd forget it. Rate it Again, Good or Easy; <b>Auto</b> hides the buttons, marks everything OK and keeps going. <b>I know this</b> skips a phrase for a week. <b>Learn</b> next to a unit in the list starts that unit now (and the daily Start carries on with it); <b>Replay</b> runs a finished unit again as practice, without changing when its words come back.</p>
           <p class="small"><b>Letters</b> is the same kind of flashcards for the Thai script: each consonant, vowel and tone mark pops up big on screen while you hear its name. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). With <b>Auto</b> on it keeps going by itself.</p>
+          <p class="small"><b>Letters › Sounds</b> is flashcards for the sound each letter makes, rather than its name: see the letter, say its sound, turn the card over to check and hear it.</p>
           <p class="small"><b>Letters › Tones</b> shows how the spelling gives the tone: the first consonant is coloured by its class, the tone mark has its own colour, and a dead ending is underlined. Tap any word in the chart to hear it. <b>Letters › Read</b> shows phrases you already know by ear in Thai script: read one aloud, then pick its meaning.</p>
           <p class="small"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one word and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means. Nothing here is rated by you; the app keeps score and brings back what you miss.</p>
           <p class="small"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
@@ -398,16 +410,16 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/course.js?v=61"></script>
-  <script src="app/dialogues.js?v=61"></script>
-  <script src="app/songs.js?v=61"></script>
-  <script src="app/letters.js?v=61"></script>
-  <script src="app/audio-manifest.js?v=61"></script>
-  <script src="app/audio-timing.js?v=61"></script>
-  <script src="app/etymology.js?v=61"></script>
-  <script src="app/lexicon.js?v=61"></script>
-  <script src="app/tones.js?v=61"></script>
-  <script src="app/drills.js?v=61"></script>
-  <script src="app/app.js?v=61"></script>
+  <script src="app/course.js?v=62"></script>
+  <script src="app/dialogues.js?v=62"></script>
+  <script src="app/songs.js?v=62"></script>
+  <script src="app/letters.js?v=62"></script>
+  <script src="app/audio-manifest.js?v=62"></script>
+  <script src="app/audio-timing.js?v=62"></script>
+  <script src="app/etymology.js?v=62"></script>
+  <script src="app/lexicon.js?v=62"></script>
+  <script src="app/tones.js?v=62"></script>
+  <script src="app/drills.js?v=62"></script>
+  <script src="app/app.js?v=62"></script>
 </body>
 </html>

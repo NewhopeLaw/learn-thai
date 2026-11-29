@@ -524,6 +524,17 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .choice.right { border-color: var(--ok); background: var(--right-bg); box-shadow: 0 0 0 1px var(--ok); }
 .choice.wrong { border-color: var(--accent); background: var(--wrong-bg); }
 .choice.now { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+/* Letters › Sounds: the two sides of a flashcard */
+.choices.pair { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.choices.pair .choice { text-align: center; font-weight: 600; min-height: 56px; }
+.sound-big { font-size: 2.6rem; font-weight: 700; line-height: 1.2; }
+.sound-end { font-weight: 600; margin-top: 4px !important; }
+.sound-groups { display: grid; gap: 8px; }
+.sound-group { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 14px; }
+.sound-group.weak { background: var(--wrong-bg); }
+.sound-title { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.sound-title b { font-variant-numeric: tabular-nums; }
+.sound-letters { color: var(--muted); font-size: 1.15rem; line-height: 1.7; }
 .next-btn { grid-column: 1 / -1; min-height: 56px; font-size: 1.05rem; border-radius: 16px; margin-top: 4px; }
 .wide-btn { display: block; width: 100%; margin-top: 10px; min-height: 52px; }
 .drill-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }

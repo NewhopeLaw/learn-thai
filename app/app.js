@@ -2403,6 +2403,7 @@
   // (not while it is the question). In a lesson this pauses it, like tapping a word.
   $('cardGlyph').onclick = () => cardLetter && playLetter(cardLetter, cardTarget());
   ui.glyph.onclick = () => {
+    if (soundFront) { if (run && !run.paused) choiceBtns[0]?.click(); return; } // a sound flashcard: turn it over
     if (!ui.glyph.classList.contains('tap') || !stageLetterItem) return;
     if (run && !run.paused) togglePause();
     silence();
@@ -3094,6 +3095,133 @@
     });
   }
 
+  // Letters › Sounds: flashcards for the sound a letter makes (the Learn cards ask for its name).
+  // Front: the letter. Back: its sound, said by the voice the way Thai children learn it (ก = กอ),
+  // and for a consonant what it turns into at the end of a syllable. Self-rated: Again / Got it.
+  // Scores are kept per letter as "D:ls:<letter>", so a missed one comes up more often.
+  const SOUND_ENDS = { k: 'กขฃคฅฆ', t: 'จชซฎฏฐฑฒดตถทธศษส', p: 'บปพฟภ', n: 'ญณนรลฬ', ng: 'ง', m: 'ม', y: 'ย', w: 'ว' };
+  const soundEnd = th => Object.keys(SOUND_ENDS).find(k => SOUND_ENDS[k].includes(th));
+  const SOUND_CARDS = LETTERS_ALL.filter(it => LETTER_GROUPS[it.group].key !== 'tones').map(it => ({
+    it, key: 'ls:' + it.th,
+    said: it.name.split(' ')[it.cls ? 0 : 1],                 // กอ ไก่ -> กอ, สระ อา -> อา
+    saidRom: it.cls ? it.rom.split(' ')[0] : '',
+    sound: it.cls ? it.sound : it.rom.replace(/^sà-rà /, '').replace(/ \(.*/, ''),
+  }));
+  const SOUND_ROUND = 15, SOUND_NEW = 6;
+  const soundTried = c => tallyOf(c.key).n > 0;
+  // A round: the next few new letters in the order they are taught, then the ones that need it most.
+  function soundDeck(group) {
+    if (group != null) return shuffle(SOUND_CARDS.filter(c => c.it.group === group));
+    const deck = SOUND_CARDS.filter(c => !soundTried(c)).slice(0, SOUND_NEW);
+    const pool = SOUND_CARDS.filter(soundTried);
+    while (deck.length < SOUND_ROUND && pool.length) deck.push(pool.splice(pool.indexOf(weighted(pool, c => need(c.key))), 1)[0]);
+    return shuffle(deck);
+  }
+  function showSoundBack(c) {
+    const it = c.it;
+    ui.reveal.textContent = '';
+    ui.reveal.append(h('p', 'sound-big', c.sound));
+    if (it.cls) {
+      const say = SOUND_SAY[it.sound];
+      if (say && say !== it.sound) ui.reveal.append(h('p', null, say.startsWith(it.sound + ', ') ? say.slice(it.sound.length + 2) : say)); // "k, like in sky": the k is already there, big
+      const end = soundEnd(it.th);
+      ui.reveal.append(h('p', 'sound-end', end ? `At the end of a syllable: ${end}` : 'Not used at the end of a syllable'));
+      const name = h('p', 'rom');
+      name.append(h('span', null, it.name, 'th'), ` ${it.rom} · ${it.word} · ${CLASS_NAMES[it.cls]} class`);
+      ui.reveal.append(name);
+    } else {
+      ui.reveal.append(h('p', null, it.en));
+      if (it.example) {
+        const ex = h('p', 'rom');
+        ex.append(h('span', null, it.example.th, 'th'), ` ${it.example.rom} · ${it.example.en}`);
+        ui.reveal.append(ex);
+      }
+    }
+    ui.reveal.hidden = false;
+  }
+  let soundFront = false; // the front of a card is up: tapping the letter turns it over
+  function startSounds(group) {
+    const deck = soundDeck(group);
+    if (!deck.length) return;
+    return runDrill(group != null ? LETTER_GROUPS[group].title : 'Letter sounds', async () => {
+      const total = deck.length;
+      let right = 0, t0 = Date.now();
+      try {
+        for (let k = 0; k < deck.length; k++) {
+          const c = deck[k], folder = voiceFolder();
+          let flipped = false, got = null;
+          ui.bar.style.width = (Math.min(k, total) / total) * 100 + '%';
+          ui.count.textContent = (k < total ? `${k + 1} of ${total}` : 'Once more') + (right ? ` · ${right} got` : '');
+          const r = await step(async () => {
+            clearDrill();
+            showGlyph(c.it.th);
+            if (!flipped) {
+              currentText = null;
+              soundFront = true;
+              ui.glyph.classList.add('tap');
+              stage('speak', 'Say its sound', '');
+              ask(c.it.cls ? 'What sound does this letter make?' : 'What sound does this vowel make?');
+              await pickChoice(['Show the sound'], 'pair');
+              flipped = true;
+            }
+            soundFront = false;
+            ui.glyph.classList.remove('tap');
+            clearDrill();
+            stage('listen', 'Listen', '');
+            ask('');
+            showSoundBack(c);
+            // The voice plays while the buttons are already there to press.
+            (async () => {
+              await sayHidden(c.said, folder);
+              if (c.it.example) { await wait(350); await sayHidden(c.it.example.th, folder); currentText = c.said; }
+            })().catch(() => {});
+            got = await pickChoice(['Again', 'Got it'], 'pair');
+            silence();
+          });
+          soundFront = false;
+          if (r !== 'done' || got == null) continue; // skipped with Next
+          const ok = got === 1;
+          if (!c.again) {
+            tally(c.key, ok);
+            if (ok) right++;
+            store.log[dayKey()] = (store.log[dayKey()] || 0) + 1;
+            store.secs[dayKey()] = (store.secs[dayKey()] || 0) + Math.round(Math.min(Date.now() - t0, 60000) / 1000);
+            save();
+          }
+          t0 = Date.now();
+          if (!ok) deck.push({ ...c, again: true }); // it comes back before the end, until it is got
+        }
+      } finally { soundFront = false; ui.glyph.classList.remove('tap'); }
+      await drillEnd(right, total, right === total ? 'All of them. Well done.' : 'The ones you missed will come up more often.');
+    });
+  }
+  function renderSounds() {
+    const tried = SOUND_CARDS.filter(soundTried);
+    const sum = cards => cards.map(c => tallyOf(c.key)).reduce((a, b) => ({ n: a.n + b.n, ok: a.ok + b.ok }), { n: 0, ok: 0 });
+    const all = sum(SOUND_CARDS);
+    const fresh = Math.min(SOUND_NEW, SOUND_CARDS.length - tried.length);
+    const n = Math.min(SOUND_ROUND, fresh + tried.length);
+    $('startSounds').textContent = `▶  Start · ${n} cards`;
+    $('soundStats').textContent = tried.length
+      ? `${tried.length} of ${SOUND_CARDS.length} sounds started · ${Math.round((all.ok / all.n) * 100)}% got first time` + (fresh ? ` · ${fresh} new this round` : '')
+      : `${SOUND_CARDS.length} sounds: 44 consonants and 28 vowels, a few new ones each round`;
+    const box = $('soundGroups');
+    box.textContent = '';
+    LETTER_GROUPS.forEach((g, gi) => {
+      const cards = SOUND_CARDS.filter(c => c.it.group === gi);
+      if (!cards.length) return;
+      const t = sum(cards);
+      const b = h('button', 'sound-group' + (t.n >= 4 && t.ok / t.n < 0.6 ? ' weak' : ''));
+      const letters = h('span', 'sound-letters', cards.map(c => c.it.th).join(' '), 'th');
+      const top = h('span', 'sound-title');
+      top.append(g.title, h('b', null, t.n ? Math.round((t.ok / t.n) * 100) + '%' : '–'));
+      b.append(top, letters);
+      b.title = `Practise all ${cards.length} of this group` + (t.n ? ` (${t.ok} of ${t.n} got so far)` : '');
+      b.onclick = () => startSounds(gi);
+      box.append(b);
+    });
+  }
+
   // The drills' home screens: how each has gone so far.
   function statChip(label, key, icon) {
     const t = tallyOf(key);
@@ -3105,6 +3233,7 @@
   }
   function renderDrills() {
     renderTones();
+    renderSounds();
     const et = $('earToneStats');
     et.textContent = '';
     for (const t of TONE_LIST) et.append(statChip(TONE_LABEL[t], 'et:' + t, toneIcon(t)));
@@ -3137,6 +3266,7 @@
   $('startEarTone').onclick = startEarTone;
   $('startEarSound').onclick = startEarSound;
   $('startSentences').onclick = startSentences;
+  $('startSounds').onclick = () => startSounds();
   $('startReadTone').onclick = startReadTone;
   $('startRead').onclick = startRead;
   // In a drill the orb plays the question again; keys 1 to 9 answer.
