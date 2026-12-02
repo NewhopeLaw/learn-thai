@@ -2404,6 +2404,7 @@
   $('cardGlyph').onclick = () => cardLetter && playLetter(cardLetter, cardTarget());
   ui.glyph.onclick = () => {
     if (soundFront) { if (run && !run.paused) choiceBtns[0]?.click(); return; } // a sound flashcard: turn it over
+    if (soundTap) { soundTap(); return; } // its back: the part lights up and the sound is said again
     if (!ui.glyph.classList.contains('tap') || !stageLetterItem) return;
     if (run && !run.paused) togglePause();
     silence();
@@ -3117,8 +3118,56 @@
     while (deck.length < SOUND_ROUND && pool.length) deck.push(pool.splice(pool.indexOf(weighted(pool, c => need(c.key))), 1)[0]);
     return shuffle(deck);
   }
-  function showSoundBack(c) {
+  // Thai with the part that makes the sound picked out (`on`: one true / false per character): the vowel
+  // without the อ it is written around, the vowel inside an example word, a consonant in its key word.
+  // Drawn in layers like .tw, because a mark cannot be coloured apart from the letter under it.
+  function partWord(text, on, cls = '') {
+    const chars = [...text];
+    const w = h('span', 'pw ' + cls, null, 'th');
+    const base = h('span', 'pw-base');
+    chars.forEach((ch, i) => { if (!COMBINING.test(ch)) base.append(h('span', on[i] ? 'on' : null, ch === 'ำ' ? 'า' : ch)); });
+    const mid = h('span', 'pw-on', chars.map((ch, i) => (on[i] ? ch : COMBINING.test(ch) ? '' : ch === 'ำ' ? 'า' : ch)).join(''));
+    mid.setAttribute('aria-hidden', 'true'); base.setAttribute('aria-hidden', 'true');
+    // A layer that has no mark of its own to show is left unpainted, so the letters are not drawn thick.
+    const off = h('span', 'pw-off' + (chars.some((ch, i) => !on[i] && (COMBINING.test(ch) || ch === 'ำ')) ? '' : ' unseen'), text);
+    if (!chars.some((ch, i) => on[i] && (COMBINING.test(ch) || ch === 'ำ'))) mid.classList.add('unseen');
+    w.append(off, mid, base);
+    return w;
+  }
+  // Which characters of a word are the vowel: เอาะ in เกาะ is เ, า and ะ.
+  function vowelMask(pattern, word) {
+    const cs = [...pattern], p = cs.indexOf('อ'), w = [...word], on = w.map(() => false);
+    let i = 0;
+    for (const ch of cs.slice(0, p)) { if (w[i] !== ch) return on; on[i++] = true; }
+    i++; // the consonant it is written around
+    for (const ch of cs.slice(p + 1)) { while (i < w.length && w[i] !== ch) i++; if (i < w.length) on[i++] = true; }
+    return on;
+  }
+  // The letter on the card: a consonant whole, a vowel without its อ.
+  const soundGlyph = it => partWord(it.th, it.cls ? [true] : [...it.th].map((ch, i, a) => i !== a.indexOf('อ')));
+  // Says something with its part lit; a tap on it does the same. A newer one takes over from an older one.
+  let soundTap = null, soundSay = 0;
+  async function sayPart(el, text, folder) {
+    el.classList.add('lit');
+    try { await sayHidden(text, folder); } finally { el.classList.remove('lit'); }
+  }
+  function tapPart(el, text, folder) {
+    el.classList.add('tap');
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.title = 'Tap to hear it';
+    const go = () => { if (!run || run.paused) return; soundSay++; silence(); sayPart(el, text, folder).catch(() => {}); };
+    el.onclick = go;
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); go(); } };
+    return go;
+  }
+  // Returns what plays by itself when the card is turned: the sound, then the example word.
+  function showSoundBack(c, folder) {
     const it = c.it;
+    const glyph = ui.glyphText.firstElementChild;
+    soundTap = tapPart(glyph, c.said, folder);
+    glyph.removeAttribute('role'); glyph.removeAttribute('tabindex'); glyph.onclick = glyph.onkeydown = null; // the box around it is the button
+    const queue = [[glyph, c.said]];
     ui.reveal.textContent = '';
     ui.reveal.append(h('p', 'sound-big', c.sound));
     if (it.cls) {
@@ -3126,18 +3175,26 @@
       if (say && say !== it.sound) ui.reveal.append(h('p', null, say.startsWith(it.sound + ', ') ? say.slice(it.sound.length + 2) : say)); // "k, like in sky": the k is already there, big
       const end = soundEnd(it.th);
       ui.reveal.append(h('p', 'sound-end', end ? `At the end of a syllable: ${end}` : 'Not used at the end of a syllable'));
-      const name = h('p', 'rom');
-      name.append(h('span', null, it.name, 'th'), ` ${it.rom} · ${it.word} · ${CLASS_NAMES[it.cls]} class`);
+      // Its name, with the letter picked out in the key word: กอ ไก่.
+      const sp = it.name.indexOf(' ');
+      const word = partWord(it.name, [...it.name].map((ch, i) => i === 0 || (i > sp && ch === it.th)), 'pw-md');
+      tapPart(word, it.name, folder);
+      const name = h('p', 'rom sound-word');
+      name.append(word, ` ${it.rom} · ${it.word} · ${CLASS_NAMES[it.cls]} class`);
       ui.reveal.append(name);
     } else {
       ui.reveal.append(h('p', null, it.en));
       if (it.example) {
-        const ex = h('p', 'rom');
-        ex.append(h('span', null, it.example.th, 'th'), ` ${it.example.rom} · ${it.example.en}`);
+        const word = partWord(it.example.th, vowelMask(it.th, it.example.th), 'pw-md');
+        tapPart(word, it.example.th, folder);
+        queue.push([word, it.example.th]);
+        const ex = h('p', 'rom sound-word');
+        ex.append(word, ` ${it.example.rom} · ${it.example.en}`);
         ui.reveal.append(ex);
       }
     }
     ui.reveal.hidden = false;
+    return queue;
   }
   let soundFront = false; // the front of a card is up: tapping the letter turns it over
   function startSounds(group) {
@@ -3155,30 +3212,37 @@
           const r = await step(async () => {
             clearDrill();
             showGlyph(c.it.th);
+            ui.glyphText.replaceChildren(soundGlyph(c.it));
+            soundTap = null;
+            ui.glyph.classList.add('tap');
             if (!flipped) {
               currentText = null;
               soundFront = true;
-              ui.glyph.classList.add('tap');
               stage('speak', 'Say its sound', '');
               ask(c.it.cls ? 'What sound does this letter make?' : 'What sound does this vowel make?');
               await pickChoice(['Show the sound'], 'pair');
               flipped = true;
             }
             soundFront = false;
-            ui.glyph.classList.remove('tap');
             clearDrill();
-            stage('listen', 'Listen', '');
+            stage('listen', 'Tap to hear it again', '');
             ask('');
-            showSoundBack(c);
-            // The voice plays while the buttons are already there to press.
+            const queue = showSoundBack(c, folder);
+            // The voice plays while the buttons are already there to press; a tap on a part takes over.
+            const mine = ++soundSay;
             (async () => {
-              await sayHidden(c.said, folder);
-              if (c.it.example) { await wait(350); await sayHidden(c.it.example.th, folder); currentText = c.said; }
+              for (const [el, text] of queue) {
+                if (el !== queue[0][0]) await wait(350);
+                if (soundSay !== mine) return;
+                await sayPart(el, text, folder);
+              }
+              if (soundSay === mine) currentText = c.said;
             })().catch(() => {});
             got = await pickChoice(['Again', 'Got it'], 'pair');
+            soundSay++;
             silence();
           });
-          soundFront = false;
+          soundFront = false; soundTap = null;
           if (r !== 'done' || got == null) continue; // skipped with Next
           const ok = got === 1;
           if (!c.again) {
@@ -3191,7 +3255,7 @@
           t0 = Date.now();
           if (!ok) deck.push({ ...c, again: true }); // it comes back before the end, until it is got
         }
-      } finally { soundFront = false; ui.glyph.classList.remove('tap'); }
+      } finally { soundFront = false; soundTap = null; soundSay++; ui.glyph.classList.remove('tap'); }
       await drillEnd(right, total, right === total ? 'All of them. Well done.' : 'The ones you missed will come up more often.');
     });
   }

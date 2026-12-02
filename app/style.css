@@ -529,6 +529,25 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .choices.pair .choice { text-align: center; font-weight: 600; min-height: 56px; }
 .sound-big { font-size: 2.6rem; font-weight: 700; line-height: 1.2; }
 .sound-end { font-weight: 600; margin-top: 4px !important; }
+/* Thai with the part that makes the sound in colour, drawn in layers like .tw: the whole text dim, then
+   the letters plus the marks that are part of it in colour, then each letter in its own colour. */
+.pw {
+  position: relative; display: inline-block; white-space: nowrap; line-height: inherit;
+  font-family: "Leelawadee UI", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+}
+.pw > span { display: block; white-space: pre; transition: color .15s; }
+.pw-on, .pw-base { position: absolute; left: 0; top: 0; }
+.pw-off, .pw-base span { color: color-mix(in srgb, var(--muted) 60%, var(--surface)); }
+.pw-on, .pw-base span.on { color: var(--text); }
+.pw > span.unseen { visibility: hidden; }
+.pw-md { font-size: 2rem; line-height: 1.7; vertical-align: middle; margin-right: 4px; }
+.pw.tap { cursor: pointer; border-radius: 8px; }
+/* While it is being said, the part lights up. */
+.pw.lit .pw-on, .pw.lit .pw-base span.on { color: var(--accent); }
+.pw.lit { animation: part-lit .9s ease-in-out infinite; }
+@keyframes part-lit { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pw.lit { animation: none; } }
+.sound-word { margin-top: 2px !important; }
 .sound-groups { display: grid; gap: 8px; }
 .sound-group { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 14px; }
 .sound-group.weak { background: var(--wrong-bg); }
