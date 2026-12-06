@@ -1247,7 +1247,8 @@
     for (let u = 0; u < UNITS.length; u++) if (DIALOGUES[unitKey(u)] && !store.lessons[unitKey(u)]) return u;
     return null;
   }
-  const lessonName = u => `Lesson ${u + 1} · ${window.COURSE.units[u].title.replace(/^Unit \d+ · /, '')}`;
+  // Talk lessons take the unit's own number (Unit 8b → Lesson 8b), so the two always match.
+  const lessonName = u => { const t = window.COURSE.units[u].title, m = t.match(/^Unit (\w+) · /); return `Lesson ${m ? m[1] : u + 1} · ${t.replace(/^Unit \w+ · /, '')}`; };
   const voiceOf = who => ((who === 'A') === (S.gender === 'female') ? 'female' : 'male');
   const speakerName = who => (voiceOf(who) === 'male' ? 'Niwat' : 'Premwadee');
   const lineLabel = line => (line.who === 'A' ? `You · ${speakerName('A')}` : speakerName('B'));
