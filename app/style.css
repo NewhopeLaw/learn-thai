@@ -548,12 +548,18 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 @keyframes part-lit { 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .pw.lit { animation: none; } }
 .sound-word { margin-top: 2px !important; }
-.sound-groups { display: grid; gap: 8px; }
-.sound-group { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 14px; }
-.sound-group.weak { background: var(--wrong-bg); }
-.sound-title { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
-.sound-title b { font-variant-numeric: tabular-nums; }
-.sound-letters { color: var(--muted); font-size: 1.15rem; line-height: 1.7; }
+/* The list of every sound, laid out like the letter list under Learn. */
+#soundList details { border-top: 1px solid var(--border); padding: 10px 0; }
+#soundList summary { display: flex; align-items: center; gap: 8px; list-style: none; }
+#soundList summary::-webkit-details-marker { display: none; }
+#soundList summary::before { content: "▸"; color: var(--muted); width: 12px; }
+#soundList details[open] summary::before { content: "▾"; }
+#soundList summary .unit-name { flex: 1; }
+#soundList .vocab-row { cursor: pointer; border-radius: 10px; }
+#soundList .vocab-row:hover { background: var(--surface-2); }
+#soundList .letter-glyph { width: auto; min-width: 52px; line-height: 1.5; }
+#soundList .vocab-rom { font-style: normal; }
+.pw-sm { font-size: 1.35rem; line-height: 1.5; vertical-align: middle; margin-right: 2px; }
 .next-btn { grid-column: 1 / -1; min-height: 56px; font-size: 1.05rem; border-radius: 16px; margin-top: 4px; }
 .wide-btn { display: block; width: 100%; margin-top: 10px; min-height: 52px; }
 .drill-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
