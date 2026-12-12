@@ -15,4 +15,5 @@ new_sqlite_classes = ["Learner"]
 
 [vars]
 # Origins allowed to call the API (comma-separated).
-ALLOWED_ORIGINS = "https://newhopelaw.github.io,http://localhost:8765,http://127.0.0.1:8765"
+# Both addresses of the site use this one server, so a learner is the same on either.
+ALLOWED_ORIGINS = "https://newhopelaw.github.io,https://language.newhopelaw.com,http://localhost:8765,http://127.0.0.1:8765,http://localhost:8775"

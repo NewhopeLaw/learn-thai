@@ -2399,6 +2399,15 @@
     } catch {}
     useProfile(slug);
   });
+  // Someone who is already a learner elsewhere (another device, or the site's other address) becomes
+  // that learner here by the name in their link; their progress then arrives from the sync server.
+  $('openLink').onclick = () => {
+    const name = $('linkName').value.trim().toLowerCase().replace(/^.*\//, '').replace(/[^a-z0-9-]/g, '').slice(0, 30);
+    if (!name) return $('linkName').focus();
+    location.href = new URL(`?u=${encodeURIComponent(name)}${L.code === 'th' ? '' : `&l=${L.code}`}`, location.href).href;
+  };
+  $('linkName').onkeydown = e => { if (e.key === 'Enter') $('openLink').click(); };
+  if (urlUser) $('haveLink').hidden = true;
   // Opened by personal link: other learners on this device can be folded into this one by hand.
   const others = urlUser ? profiles.filter(p => p.slug !== urlUser) : profiles;
   for (const p of others) {

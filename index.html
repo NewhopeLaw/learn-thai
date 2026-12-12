@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese and Japanese: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=65">
+  <link rel="stylesheet" href="app/style.css?v=66">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -47,6 +47,14 @@
           <button class="big primary" data-gender="none">Start</button>
         </div>
         <p class="muted small">No password needed. Your name is just for greetings; your progress is saved automatically.</p>
+        <details id="haveLink" class="small">
+          <summary>Already learning on another device or at the old address?</summary>
+          <p>Type the name at the end of your personal link (it is under More › Offline &amp; sync › Your link, for example <i>clem-k3f9</i>). Your progress comes with it.</p>
+          <div class="row">
+            <input id="linkName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="your-link-name" aria-label="The name in your personal link">
+            <button id="openLink">Open</button>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -428,7 +436,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=65"></script>
-  <script src="app/boot.js?v=65"></script>
+  <script src="app/langs.js?v=66"></script>
+  <script src="app/boot.js?v=66"></script>
 </body>
 </html>

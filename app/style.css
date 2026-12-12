@@ -597,3 +597,6 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .lang-text { display: grid; gap: 2px; }
 .lang-text b { font-size: 1.1rem; }
 .lang-text b .muted { font-weight: 400; }
+#haveLink { margin-top: 12px; }
+#haveLink summary { cursor: pointer; color: var(--accent); }
+#haveLink .row input[type=text] { flex: 1; min-width: 0; }

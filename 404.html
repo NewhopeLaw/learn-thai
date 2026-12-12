@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learn Thai by Ear</title>
   <script>
-    // Personal links: /learn-thai/clem opens the app as the learner "clem".
+    // Personal links: …/clem opens the app as the learner "clem". The site is at /learn-thai/ on
+    // github.io and at the top of its own address (language.newhopelaw.com).
     // The site's own folders and pages are never learner names, even while they are still being published.
     (function () {
-      var base = '/learn-thai/';
+      var base = /\.github\.io$/.test(location.hostname) ? '/learn-thai/' : '/';
       var reserved = ['printables', 'lessons', 'resources', 'app', 'audio', 'docs', 'users', 'worker', 'tools', 'packs'];
       var p = location.pathname;
       if (p.indexOf(base) === 0) {
@@ -22,6 +23,7 @@
   </script>
 </head>
 <body style="font-family: system-ui, sans-serif; padding: 24px">
-  <p>Page not found. <a href="/learn-thai/">Open Learn Thai</a></p>
+  <p>Page not found. <a id="home" href="/">Open the app</a></p>
+  <script>if (/\.github\.io$/.test(location.hostname)) document.getElementById('home').href = '/learn-thai/';</script>
 </body>
 </html>
