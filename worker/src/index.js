@@ -5,6 +5,10 @@
 //   GET  /u/<name>/ws   → WebSocket; the object sends {saved} whenever any device saves
 //
 // No passwords, same as the app: the name in the link is the identity.
+//
+// Moving house: this server replaced an older one on another account. While OLD_SYNC_URL is set, a
+// learner's progress is fetched from the old server and merged in (newest wins, as always) the first
+// time they are asked for here and at most hourly after that, so nothing saved there is left behind.
 
 const NAME = /^[a-z0-9-]{1,30}$/;
 
@@ -39,8 +43,30 @@ function corsHeaders(req, env) {
 }
 
 export class Learner {
-  constructor(state) {
+  constructor(state, env) {
     this.state = state;
+    this.env = env;
+  }
+
+  // Merge in what the old server holds for this learner. Never throws: the old server being slow,
+  // gone or empty must not stop a save or a load here.
+  async importOld(req, stored) {
+    const old = (this.env.OLD_SYNC_URL || '').replace(/\/$/, '');
+    if (!old) return stored;
+    const last = (await this.state.storage.get('imported')) || 0;
+    if (Date.now() - last < IMPORT_EVERY) return stored;
+    try {
+      const name = new URL(req.url).pathname.split('/')[2];
+      const r = await fetch(`${old}/u/${name}`, { signal: AbortSignal.timeout(4000) });
+      if (r.status === 404) { await this.state.storage.put('imported', Date.now()); return stored; }
+      if (!r.ok) return stored; // try again next time
+      const theirs = await r.json();
+      if (!theirs || typeof theirs !== 'object') return stored;
+      const merged = merge(theirs, stored || {}); // what is already here wins a tie
+      merged.saved = stored?.saved || theirs.saved || new Date().toISOString();
+      await this.state.storage.put({ data: merged, imported: Date.now() });
+      return merged;
+    } catch { return stored; }
   }
 
   async fetch(req) {
@@ -49,7 +75,8 @@ export class Learner {
       this.state.acceptWebSocket(pair[1]); // hibernatable: costs nothing while idle
       return new Response(null, { status: 101, webSocket: pair[0] });
     }
-    const stored = (await this.state.storage.get('data')) || null;
+    let stored = (await this.state.storage.get('data')) || null;
+    if (req.method === 'GET' || req.method === 'PUT') stored = await this.importOld(req, stored);
     if (req.method === 'GET') {
       return stored ? json(stored) : new Response('not found', { status: 404 });
     }
@@ -71,6 +98,8 @@ export class Learner {
   webSocketClose(ws) { try { ws.close(); } catch {} }
   webSocketError(ws) { try { ws.close(); } catch {} }
 }
+
+const IMPORT_EVERY = 60 * 60 * 1000;
 
 const json = data => new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 

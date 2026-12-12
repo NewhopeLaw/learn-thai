@@ -2235,7 +2235,7 @@
   // ---------- live sync (Cloudflare Worker, see worker/) ----------
   // Every learner is synced by the name in their link: nothing to connect. Each save is pushed a
   // moment later; a WebSocket to the learner's object says when another device saved, and we pull.
-  const SYNC_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://learn-thai-sync.wonilsart.workers.dev'; // local: `npx wrangler dev` in worker/
+  const SYNC_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://learn-thai-sync.newhopelaw.workers.dev'; // local: `npx wrangler dev` in worker/
   const SYNC_KEY = `${L.store}-sync`;
   // One saved copy per learner and language. Thai's is under the bare name, as it always was; the
   // others add the language (wonil--zh), which the server takes as just another name.
