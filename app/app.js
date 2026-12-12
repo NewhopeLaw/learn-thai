@@ -1,4 +1,6 @@
-// Learn Thai — audio-first spaced-repetition trainer.
+// Audio-first spaced-repetition trainer. Built for Thai; the language it teaches is a pack
+// (app/langs.js) chosen by app/boot.js, and everything language-specific is read from it (L below).
+// In the content, `th` is the text in the language being learned, whichever language that is.
 //
 // Session flow (Pimsleur-style):
 //   intro:  narrator names the meaning → Thai played → back-chained parts → learner repeats
@@ -10,6 +12,8 @@
   'use strict';
   // The version this copy is (the ?v= the page loaded it with); version.json on the server says the newest.
   const APP_V = +(new URL(document.currentScript?.src || location.href).searchParams.get('v') || 0);
+  const L = window.LANG;
+  const flag = f => L.flags.includes(f);
 
   const ALL = window.COURSE.units.flatMap((u, unit) => u.items.map(it => ({ ...it, unit })));
   const BY_ID = Object.fromEntries(ALL.map(i => [i.id, i]));
@@ -17,8 +21,9 @@
   const LETTER_GROUPS = (window.LETTERS || { groups: [] }).groups;
   const LETTERS_ALL = LETTER_GROUPS.flatMap((g, group) => g.items.map(it => ({ ...it, group, letter: true })));
   for (const it of LETTERS_ALL) BY_ID[it.id] = it;
-  // Learner profiles (no passwords): the chosen name is remembered in this browser.
-  const BASE_KEY = 'learn-thai-audio.v1';
+  // Learner profiles (no passwords): the chosen name is remembered in this browser. The learner is the
+  // same person in every language (the two profile keys); their progress is kept per language.
+  const BASE_KEY = `${L.store}-audio.v1`;
   const PROFILE_KEY = 'learn-thai-profile';
   const PROFILES_KEY = 'learn-thai-profiles';
   let profile = null, profiles = [];
@@ -65,6 +70,13 @@
   const S = store.settings;
   // Writes this device's copy; by default also queues a push to the sync server (see live sync below).
   const save = (push = true) => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} if (push) queuePush(); };
+  // A learner who is already set up in another language doesn't meet the first-run screen again,
+  // unless this language has a question of its own to ask (Thai: which polite words).
+  if (profile && !S.gender && !flag('gendered')) {
+    S.gender = 'none';
+    if (!S.name) S.name = profiles.find(p => p.slug === profile)?.name || titleCase(profile);
+    save();
+  }
   const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
   const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   // A card id is a phrase id (speaking card, EN→TH) or phrase id + "~r" (meaning card, TH→EN).
@@ -130,7 +142,7 @@
     const vs = synth ? synth.getVoices() : [];
     const score = v => (/natural|online|neural/i.test(v.name) ? 2 : 0) + (/google|premwadee|niwat|kanya|pattara/i.test(v.name) ? 1 : 0);
     const best = pre => vs.filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(pre)).sort((a, b) => score(b) - score(a))[0] || null;
-    voices.th = best('th');
+    voices.th = best(L.speech.toLowerCase()) || best(L.code);
     voices.en = best('en-us') || best('en');
     renderVoiceInfo();
   }
@@ -140,7 +152,7 @@
     return new Promise(res => {
       if (!synth) return res();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === 'th' ? 'th-TH' : 'en-US';
+      u.lang = lang === 'th' ? L.speech : 'en-US';
       if (voices[lang]) u.voice = voices[lang];
       u.rate = rate;
       let done = false;
@@ -152,12 +164,12 @@
     });
   }
 
-  // ---------- recorded Thai voices ----------
+  // ---------- recorded voices ----------
   // Neural-voice recordings (tools/generate_audio.py); browser TTS is the fallback for anything missing.
   const AUDIO = window.AUDIO || {};
   const THAI_BASE_RATE = 0.85; // recordings are generated at -15% speed
   const VOICE_ORDER = ['male', 'female', 'both'];
-  const VOICE_NAMES = { male: 'Niwat (male forms)', female: 'Premwadee (female forms)', both: 'Both: hear each form' };
+  const VOICE_NAMES = { male: L.voices.male, female: L.voices.female, both: 'Both voices' };
   const player = new Audio();
   player.preload = 'auto';
   let alt = 0, hush = 0;
@@ -183,7 +195,7 @@
       player.onerror = () => fin(false);
       player.onplaying = follow ? followLyric : null;
       endPlayback = () => fin(true);
-      player.src = `audio/${folder || voiceFolder()}/${id}.mp3`;
+      player.src = `${L.audio}${folder || voiceFolder()}/${id}.mp3`;
       player.preservesPitch = true;
       player.defaultPlaybackRate = player.playbackRate = playRate(rate);
       player.play().catch(() => fin(false));
@@ -309,7 +321,7 @@
       words.forEach((w, i) => {
         const to = i === words.length - 1 ? text.length : w.at;
         w.th = addSpan(thEl, text.slice(from, to));
-        w.word = text.slice(from, to).replace(/[^\u0E00-\u0E7F]/g, ''); // its own recording (tools/generate_audio.py: spoken_words)
+        w.word = text.slice(from, to).replace(L.wordChars, ''); // its own recording (tools/generate_audio.py: spoken_words)
         w.from = from; w.to = to;
         from = to;
       });
@@ -665,7 +677,7 @@
       if (!SR) return res(null);
       const r = new SR();
       recognizer = r;
-      r.lang = 'th-TH'; r.interimResults = false; r.maxAlternatives = 5;
+      r.lang = L.speech; r.interimResults = false; r.maxAlternatives = 5;
       let out = null, done = false;
       const fin = () => {
         if (done) return; done = true; clearTimeout(t); recognizer = null;
@@ -678,7 +690,7 @@
       try { r.start(); } catch { fin(); }
     });
   }
-  const norm = s => s.replace(/[\s.,!?ๆ]/g, '').replace(/(ครับ|ค่ะ|คะ|ค่า|คับ)$/, '');
+  const norm = s => { const t = s.replace(L.strip, ''); return L.stripEnd ? t.replace(L.stripEnd, '') : t; };
   function lev(a, b) {
     const d = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -985,9 +997,13 @@
     b: 'b', p: 'p, like in spin', ph: 'p with a puff of air, like in pin', f: 'f', m: 'm', y: 'y, like in yes',
     r: 'r', l: 'l', w: 'w', h: 'h', silent: 'silent: it carries a vowel',
   };
-  const letterKind = it => (it.cls ? 'letter' : LETTER_GROUPS[it.group].key === 'tones' ? 'tone mark' : 'vowel');
+  // What this language calls the things on the Letters tab (Japanese: kanji), and how the narrator
+  // introduces and asks for one.
+  const LW = { one: 'letter', many: 'letters', intro: 'This {kind} is called:', ask: 'What is this {kind} called?', sayIt: 'Say its name', ...(L.letterWords || {}) };
+  const cap = w => w[0].toUpperCase() + w.slice(1);
+  const letterKind = it => it.kind || (it.cls ? 'letter' : LETTER_GROUPS[it.group].key === 'tones' ? 'tone mark' : 'vowel');
   // Shown under the letter: "k · chicken · middle class · rare"
-  const letterDesc = it => [it.cls && it.sound, it.word, it.cls ? `${CLASS_NAMES[it.cls]} class` : it.en, it.note].filter(Boolean).join(' · ');
+  const letterDesc = it => [it.cls && it.sound, it.word, it.cls ? `${CLASS_NAMES[it.cls]} class` : it.en, it.readings, it.note].filter(Boolean).join(' · ');
   // What the narrator says about it.
   const letterSay = it => (it.cls ? `${SOUND_SAY[it.sound] || it.sound}. ${it.word}. ${CLASS_NAMES[it.cls]} class.` : `${it.say}.`) + (it.note ? ` ${it.note}.` : '');
   let glyphOn = false;
@@ -1031,7 +1047,7 @@
     }
     const v = voiceFolder();
     stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
-    await en(`This ${letterKind(it)} is called:`);
+    await en(LW.intro.replace('{kind}', letterKind(it)));
     await sayLetter(it, v); await wait(500);
     await en(letterSay(it));
     await sayExample(it, v);
@@ -1053,8 +1069,8 @@
     if (dir === 'r') {
       // Reading card: see it, say its name.
       stageLetter('listen', 'Listen', it.th, '', '');
-      await en(`What is this ${kind} called?`);
-      stageLetter('speak', 'Say its name', it.th, '', '');
+      await en(LW.ask.replace('{kind}', kind));
+      stageLetter('speak', LW.sayIt, it.th, '', '');
       await wait(S.pause * 1000);
       stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
       await sayLetter(it, v);
@@ -1067,6 +1083,7 @@
       stageLetter('listen', 'Listen', '?', '', '');
       await en(`Which ${kind} is this? Picture it, or trace it in the air.`);
       await sayLetter(it, v);
+      if (LW.meaning) await en(it.en); // several kanji share a reading: the meaning says which one
       stageLetter('speak', 'Picture it', '?', it.rom, '');
       await wait(S.pause * 1000);
       stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
@@ -1089,7 +1106,7 @@
     try {
       ui.unit.textContent = LETTER_GROUPS[g].title;
       setBar('line');
-      await narrate(`${LETTER_GROUPS[g].title.replace('·', '.')}. ${fresh.length && practice.length ? 'New letters, and the ones you know for practice.' : fresh.length ? 'New letters.' : 'All of them again, for practice.'}`);
+      await narrate(`${LETTER_GROUPS[g].title.replace('·', '.')}. ${fresh.length && practice.length ? `New ${LW.many}, and the ones you know for practice.` : fresh.length ? `New ${LW.many}.` : 'All of them again, for practice.'}`);
       await runCards(newRound(practice.map(id => ({ id, nextAt: 0, review: true, practice: true })), fresh, g));
       if (S.letterFocus === g && !hasNewLetters(g)) delete S.letterFocus;
       stage('listen', 'Done!', '');
@@ -1111,7 +1128,7 @@
     const group = nextLetterGroup();
     const doReview = mode !== 'new' && due.length > 0;
     const doNew = mode !== 'review' && group != null;
-    if (!doReview && !doNew) return alert(mode === 'review' ? 'No letters are due for review right now.' : mode === 'new' ? 'Every letter has been learned. Keep reviewing!' : 'Nothing to study right now. Come back tomorrow!');
+    if (!doReview && !doNew) return alert(mode === 'review' ? `No ${LW.many} are due for review right now.` : mode === 'new' ? `Every ${LW.one} has been learned. Keep reviewing!` : 'Nothing to study right now. Come back tomorrow!');
     beginSession(true);
     talkMode = false;
     try {
@@ -1124,7 +1141,7 @@
       if (doNew) {
         const fresh = LETTERS_ALL.filter(i => i.group === group && !store.items[i.id]).map(i => i.id);
         setBar('line');
-        await narrate('Now some new letters.');
+        await narrate(`Now some new ${LW.many}.`);
         await runCards(newRound([], fresh));
         if (S.letterFocus === group && !hasNewLetters(group)) delete S.letterFocus;
       }
@@ -1250,7 +1267,7 @@
   // Talk lessons take the unit's own number (Unit 8b → Lesson 8b), so the two always match.
   const lessonName = u => { const t = window.COURSE.units[u].title, m = t.match(/^Unit (\w+) · /); return `Lesson ${m ? m[1] : u + 1} · ${t.replace(/^Unit \w+ · /, '')}`; };
   const voiceOf = who => ((who === 'A') === (S.gender === 'female') ? 'female' : 'male');
-  const speakerName = who => (voiceOf(who) === 'male' ? 'Niwat' : 'Premwadee');
+  const speakerName = who => L.voices[voiceOf(who)];
   const lineLabel = line => (line.who === 'A' ? `You · ${speakerName('A')}` : speakerName('B'));
   function phase(label, pct) {
     ui.bar.style.width = pct + '%';
@@ -1425,13 +1442,13 @@
     const firstId = Object.values(AUDIO)[0];
     if (firstId) {
       player.muted = true;
-      player.src = `audio/male/${firstId}.mp3`;
+      player.src = `${L.audio}male/${firstId}.mp3`;
       player.play().then(() => { player.pause(); player.muted = false; }, () => { player.muted = false; });
     }
     show('session');
     $('sessionWordsBox').hidden = drill; // a drill has no list to look things up in
     if (!drill) $('sessionWords').appendChild($(letters ? 'letterPanel' : 'vocabPanel'));
-    $('sessionWordsTitle').textContent = letters ? 'Letter list' : 'Word list';
+    $('sessionWordsTitle').textContent = letters ? `${cap(LW.one)} list` : 'Word list';
     showGlyph(null);
     ui.feedback.textContent = '';
     synth.cancel();
@@ -1529,7 +1546,13 @@
     choices: $('choices'), reveal: $('reveal'), readText: $('readText'),
   };
 
-  const TABS = ['words', 'talk', 'ear', 'song', 'letters', 'more'];
+  const ALL_TABS = ['words', 'talk', 'ear', 'song', 'letters', 'more'];
+  const TABS = ALL_TABS.filter(t => L.tabs.includes(t)); // the ones this language has content for
+  document.querySelectorAll('#tabbar [data-tab]').forEach(b => { if (!TABS.includes(b.dataset.tab)) b.dataset.off = ''; });
+  if (L.letterWords) { // the tab's own name: its last piece of text, after the icon
+    $('tabbar').querySelector('[data-tab="letters"]').lastChild.textContent = cap(LW.many);
+    document.querySelectorAll('[data-letters]').forEach(el => { el.textContent = el.dataset.letters.replace('{Many}', cap(LW.many)).replace('{many}', LW.many); });
+  }
   let tab = 'words';
   // Tabs inside a screen (Learn / Progress, Settings / Offline & sync / Help). Each screen opens on its
   // first one when the app starts; the last one chosen is kept while the app is open.
@@ -1543,6 +1566,8 @@
     btns.forEach(b => { const on = b.dataset.pane === pane; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     sec.querySelectorAll(':scope > .pane').forEach(el => { el.hidden = el.dataset.pane !== pane; });
   }
+  // Parts of the Letters tab this language has nothing for (Thai's tone rules, say) are taken out.
+  if (L.letterPanes) document.querySelectorAll('#letters > .seg [data-pane]').forEach(b => { if (!L.letterPanes.includes(b.dataset.pane)) b.remove(); });
   document.querySelectorAll('.seg').forEach(nav => {
     const view = nav.closest('section').id;
     const btns = [...nav.querySelectorAll('[data-pane]')];
@@ -1581,7 +1606,7 @@
     if (view === 'home') view = tab;
     if (TABS.includes(view)) tab = view;
     if (pane) { setPane(view, pane); if (pane !== 'first') picked[view] = true; }
-    for (const v of ['setup', 'session', ...TABS]) $(v).hidden = v !== view;
+    for (const v of ['setup', 'session', ...ALL_TABS]) $(v).hidden = v !== view;
     $('tabbar').hidden = !TABS.includes(view);
     document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.setAttribute('aria-current', b.dataset.tab === view ? 'page' : 'false'));
     if (TABS.includes(view)) renderHome();
@@ -1646,7 +1671,8 @@
     const unit = nextWordsUnit();
     const fresh = unit != null ? ALL.filter(i => i.unit === unit && !store.items[i.id]).length : 0;
     $('statNew').textContent = fresh;
-    $('nextUp').textContent = unit != null ? `${levelOf(UNITS[unit])} · ${UNITS[unit].title}` : 'All words learned';
+    $('nextUp').textContent = unit == null ? 'All words learned'
+      : UNITS[unit].title.startsWith(levelOf(UNITS[unit])) ? UNITS[unit].title : `${levelOf(UNITS[unit])} · ${UNITS[unit].title}`; // a title may already say its level
     const reviewMin = Math.round(due * 0.4), newMin = Math.round(fresh * 1.1);
     $('start').textContent = due && fresh ? '▶  Start: review + new words' : due ? '▶  Start review' : fresh ? '▶  Learn new words' : '▶  Start';
     $('startReview').textContent = due ? `Review only · ${due} cards` : 'No reviews due';
@@ -1669,10 +1695,10 @@
     $('statLettersDue').textContent = lDue;
     $('statLettersNew').textContent = lFresh;
     $('statLettersLearned').textContent = LETTERS_ALL.filter(i => store.items[i.id]).length;
-    $('lettersNext').textContent = lGroup != null ? LETTER_GROUPS[lGroup].title : 'Every letter learned';
-    $('startLetters').textContent = lDue && lFresh ? '▶  Start: review + new letters' : lDue ? '▶  Start review' : lFresh ? '▶  Learn new letters' : '▶  Start';
+    $('lettersNext').textContent = lGroup != null ? LETTER_GROUPS[lGroup].title : `Every ${LW.one} learned`;
+    $('startLetters').textContent = lDue && lFresh ? `▶  Start: review + new ${LW.many}` : lDue ? '▶  Start review' : lFresh ? `▶  Learn new ${LW.many}` : '▶  Start';
     $('startLettersReview').textContent = lDue ? `Review only · ${lDue} cards` : 'No reviews due';
-    $('startLettersNew').textContent = lFresh ? `New letters only · ${lFresh}` : 'No new letters';
+    $('startLettersNew').textContent = lFresh ? `New ${LW.many} only · ${lFresh}` : `No new ${LW.many}`;
     $('lettersEstimate').textContent = lDue || lFresh ? `About ${Math.max(1, Math.round(lDue * 0.3 + lFresh * 0.7))} min` : 'All done for today. Come back tomorrow.';
     renderLessons();
     renderSongs();
@@ -2079,7 +2105,7 @@
       box.appendChild(row);
     };
     window.COURSE.units.forEach((u, ui_) => addRow(u.title, u.title + (store.lessons[u.key] ? '  ✓' : ''), ALL.filter(i => i.unit === ui_), 'phrases'));
-    LETTER_GROUPS.forEach((g, gi) => addRow(g.title, g.title, LETTERS_ALL.filter(i => i.group === gi), 'letters', letterUnits));
+    LETTER_GROUPS.forEach((g, gi) => addRow(g.title, g.title, LETTERS_ALL.filter(i => i.group === gi), LW.many, letterUnits));
 
     const days = [];
     for (let k = 13; k >= 0; k--) { const t = Date.now() - k * DAY; days.push({ t, n: store.log[dayKey(t)] || 0 }); }
@@ -2100,18 +2126,18 @@
     const lettersKnown = LETTERS_ALL.filter(i => ['known', 'mastered'].includes(strength(i.id))).length;
     const lettersSeen = LETTERS_ALL.filter(i => store.items[i.id]).length;
     $('totals').textContent = `${totalCards} cards reviewed · ${totalMin} min studied · ${mastered} phrases mastered · ${Object.keys(store.log).length} days practised · ${streak()}-day streak`;
-    $('letterTotals').textContent = `${lettersSeen} of ${LETTERS_ALL.length} letters started · ${lettersKnown} known or mastered`;
+    $('letterTotals').textContent = `${lettersSeen} of ${LETTERS_ALL.length} ${LW.many} started · ${lettersKnown} known or mastered`;
   }
   function renderVoiceInfo() {
     const el = document.getElementById('voiceInfo');
     if (!el) return;
-    if (Object.keys(window.AUDIO || {}).length) { el.textContent = ''; el.className = ''; return; } // recordings cover Thai
+    if (Object.keys(window.AUDIO || {}).length) { el.textContent = ''; el.className = ''; return; } // recordings cover it
     if (!synth) { el.textContent = 'Your browser can’t speak. Use Chrome, Edge or Safari.'; el.className = 'warn'; return; }
     if (!voices.th) {
-      el.innerHTML = 'No Thai voice found on this device. For the best voices open this page in <b>Microsoft Edge</b>, or install Thai speech: Windows Settings → Time & language → Speech; Android/iOS: add Thai text-to-speech.';
+      el.innerHTML = `No ${L.name} voice found on this device. For the best voices open this page in <b>Microsoft Edge</b>, or install ${L.name} speech: Windows Settings → Time & language → Speech; Android/iOS: add ${L.name} text-to-speech.`;
       el.className = 'warn';
     } else {
-      el.textContent = `Thai voice: ${voices.th.name}`;
+      el.textContent = `${L.name} voice: ${voices.th.name}`;
       el.className = 'muted';
     }
   }
@@ -2151,7 +2177,7 @@
   };
   $('setPeek').onchange = e => { S.peek = e.target.checked; save(); };
   $('setFollow').onchange = e => { S.follow = e.target.checked; save(); if (!S.follow) hideLyric(); };
-  $('testVoice').onclick = () => { silence(); sayRaw('สวัสดี{P}', voiceFolder()).catch(() => {}); };
+  $('testVoice').onclick = () => { silence(); sayRaw(L.sample, voiceFolder()).catch(() => {}); };
   // Search once typing pauses, not on every key.
   $('vocabSearch').oninput = () => { clearTimeout(vocabTimer); vocabTimer = setTimeout(renderVocab, 250); };
   $('vocabLearned').onchange = renderVocab;
@@ -2182,9 +2208,10 @@
   };
 
   // ---------- the learner's folder: users/<name>.json ----------
-  const myLink = () => new URL(`${profile}`, new URL('./', location.href)).href;
+  // Thai's link is the bare name, as it always was; another language's link says which language.
+  const myLink = () => new URL(profile + (L.code === 'th' ? '' : `?l=${L.code}`), new URL('./', location.href)).href;
   async function pullFolder() {
-    if (!profile) return;
+    if (!profile || !L.usersFolder) return;
     try {
       const r = await fetch(`users/${profile}.json`, { cache: 'no-store' });
       if (!r.ok) return;
@@ -2209,7 +2236,10 @@
   // Every learner is synced by the name in their link: nothing to connect. Each save is pushed a
   // moment later; a WebSocket to the learner's object says when another device saved, and we pull.
   const SYNC_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : 'https://learn-thai-sync.wonilsart.workers.dev'; // local: `npx wrangler dev` in worker/
-  const SYNC_KEY = 'learn-thai-sync';
+  const SYNC_KEY = `${L.store}-sync`;
+  // One saved copy per learner and language. Thai's is under the bare name, as it always was; the
+  // others add the language (wonil--zh), which the server takes as just another name.
+  const syncName = () => (L.code === 'th' ? profile : `${profile.slice(0, 26)}--${L.code}`);
   const DEVICE = Math.random().toString(36).slice(2, 8);
   let sync;
   try { sync = JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch { sync = {}; }
@@ -2241,7 +2271,7 @@
   }
   const snapshot = () => JSON.stringify({ name: S.name, items: store.items, log: store.log, secs: store.secs, lessons: store.lessons, songs: store.songs, settings: S });
   async function api(method, body) {
-    const r = await fetch(`${SYNC_URL}/u/${encodeURIComponent(profile)}`, {
+    const r = await fetch(`${SYNC_URL}/u/${encodeURIComponent(syncName())}`, {
       method, cache: 'no-store',
       headers: { 'X-Device': DEVICE, ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body,
@@ -2290,7 +2320,7 @@
   function connectLive() {
     if (!profile || ws) return;
     try {
-      ws = new WebSocket(`${SYNC_URL.replace(/^http/, 'ws')}/u/${encodeURIComponent(profile)}/ws`);
+      ws = new WebSocket(`${SYNC_URL.replace(/^http/, 'ws')}/u/${encodeURIComponent(syncName())}/ws`);
       ws.onmessage = e => {
         if (e.data === 'pong') return;
         try { const d = JSON.parse(e.data); if (d.from !== DEVICE && !run) pullNow(); } catch {}
@@ -2387,6 +2417,7 @@
   if (urlUser) $('nameInput').value = S.name || titleCase(urlUser);
   $('whoName').textContent = S.name || profile || '';
   $('whoName').onclick = () => $('switchUser').click(); // tap your name to switch learner
+  $('langName').onclick = $('switchLang').onclick = () => window.pickLanguage();
   $('switchUser').onclick = () => {
     try { localStorage.removeItem(PROFILE_KEY); } catch {}
     location.reload();
@@ -2439,10 +2470,20 @@
   function setVoice(v) {
     S.voice = v; save();
     const label = VOICE_NAMES[v];
-    $('voiceBtn').textContent = { male: '♂ Niwat', female: '♀ Premwadee', both: '♂♀ Both' }[v];
+    $('voiceBtn').textContent = { male: `♂ ${L.voices.male}`, female: `♀ ${L.voices.female}`, both: '♂♀ Both' }[v];
     $('voiceBtn').setAttribute('aria-label', `Voice: ${label}`);
     $('setVoice').value = v;
   }
+  // The choice of voice: each speaker with the forms they use, where the language has such forms.
+  for (const v of VOICE_ORDER) {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = v === 'both' ? (L.voiceForms ? 'Both: hear each phrase in both forms' : 'Both: the two voices take turns')
+      : `${L.voices[v]} only` + (L.voiceForms ? ` (${L.voiceForms[v]})` : '');
+    $('setVoice').appendChild(o);
+  }
+  // Without recordings the device's own voice speaks, and there is only one of it.
+  if (!Object.keys(AUDIO).length) { $('voiceBtn').hidden = true; $('voiceField').dataset.off = ''; }
   $('voiceBtn').onclick = () => setVoice(VOICE_ORDER[(VOICE_ORDER.indexOf(S.voice) + 1) % VOICE_ORDER.length]);
   $('setVoice').onchange = e => setVoice(e.target.value);
   setVoice(VOICE_ORDER.includes(S.voice) ? S.voice : 'both');
@@ -2468,7 +2509,8 @@
   // ---------- tones in the spelling (app/tones.js) ----------
   // A word drawn with the letters that decide its tone in colour: first consonant by class, the tone
   // mark in its own colour, a dead ending underlined. See .tw in style.css for why it is three layers.
-  const TONES = window.TONES;
+  // A language without tone-from-spelling rules gets an empty set, so the code below has nothing to draw.
+  const TONES = window.TONES || { check: () => null, CONTRASTS: [], SOUNDS: [], CHART: { cols: [], rows: {} }, SIGN_NAMES: {}, CLASS_NAMES: {}, MARK_NAMES: {} };
   const TONE_LIST = ['mid', 'low', 'falling', 'high', 'rising'];
   const TONE_LABEL = { mid: 'Mid', low: 'Low', falling: 'Falling', high: 'High', rising: 'Rising' };
   const CONTOUR = { mid: 'M2 9 H22', low: 'M2 11 L22 14', falling: 'M2 6 Q12 -1 22 14', high: 'M2 9 Q14 9 22 2', rising: 'M2 8 Q9 17 22 2' };
@@ -2605,7 +2647,7 @@
   }
   let tonesDrawn = false;
   function renderTones() {
-    if (tonesDrawn) return;
+    if (tonesDrawn || !window.TONES) return;
     tonesDrawn = true;
     const chart = $('toneChart'), detail = $('toneDetail');
     chart.append(h('span'));
@@ -3049,7 +3091,7 @@
 
   // Letters › Read: a phrase already known by ear, in Thai script; read it, then pick its meaning.
   const readId = id => 'T:' + id;
-  const canRead = it => !it.letter && /[ก-ฮ]/.test(thOf(it)) && thOf(it).replace(/[^฀-๿]/g, '').length > 1;
+  const canRead = it => !it.letter && thOf(it).replace(L.wordChars, '').length > 1; // at least two letters of the script
   const readDue = () => ALL.filter(it => store.items[readId(it.id)] && store.items[readId(it.id)].due <= Date.now())
     .sort((a, b) => store.items[readId(a.id)].due - store.items[readId(b.id)].due);
   const readFresh = () => ALL.filter(it => store.items[it.id] && !store.items[readId(it.id)] && canRead(it))
@@ -3261,6 +3303,7 @@
     });
   }
   function renderSounds() {
+    if (!SOUND_CARDS.length) return;
     const tried = SOUND_CARDS.filter(soundTried);
     const sum = cards => cards.map(c => tallyOf(c.key)).reduce((a, b) => ({ n: a.n + b.n, ok: a.ok + b.ok }), { n: 0, ok: 0 });
     const all = sum(SOUND_CARDS);
@@ -3420,7 +3463,7 @@
   if (!standalone()) setTimeout(() => { if (!installEvt) $('installHint').hidden = false; }, 3000);
 
   const audioUrls = () => [...new Set(Object.values(AUDIO))]
-    .flatMap(id => ['male', 'female'].map(v => new URL(`audio/${v}/${id}.mp3`, location.href).href));
+    .flatMap(id => ['male', 'female'].map(v => new URL(`${L.audio}${v}/${id}.mp3`, location.href).href));
   async function offlineState() {
     if (!('caches' in window)) return null;
     const c = await caches.open(AUDIO_CACHE);

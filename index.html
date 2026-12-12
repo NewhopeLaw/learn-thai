@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Learn Thai by Ear</title>
-  <meta name="description" content="Free audio-first Thai course: listen, recall out loud, and review with spaced repetition. No reading required.">
+  <title>Learn a language</title>
+  <meta name="description" content="Free audio-first language practice for Thai, Chinese and Japanese: listen, recall out loud, and review with spaced repetition.">
   <link rel="stylesheet" href="app/style.css?v=65">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
@@ -14,11 +14,20 @@
 </head>
 <body>
   <main>
+    <!-- Which language (app/boot.js): shown until one is chosen, and again from More › Settings -->
+    <section id="picker" class="view" hidden>
+      <header class="brand">
+        <h1>What are you learning?</h1>
+        <p class="muted">Each language keeps its own progress. You can switch any time.</p>
+      </header>
+      <div id="langList" class="lang-list"></div>
+    </section>
+
     <!-- First run -->
     <section id="setup" class="view" hidden>
       <header class="brand">
-        <h1>Learn Thai by Ear</h1>
-        <p class="muted">Listen. Recall out loud. Repeat. No reading needed.</p>
+        <h1 data-text="title">Learn Thai by Ear</h1>
+        <p class="muted" data-text="tagline">Listen. Recall out loud. Repeat. No reading needed.</p>
       </header>
       <div class="card">
         <div id="existing" hidden>
@@ -29,10 +38,13 @@
         <label class="field">Your name
           <input id="nameInput" type="text" autocomplete="given-name" maxlength="30">
         </label>
-        <p>Thai uses different polite words for men and women. Which should the course teach you?</p>
-        <div class="row">
+        <p data-if="gendered">Thai uses different polite words for men and women. Which should the course teach you?</p>
+        <div class="row" data-if="gendered">
           <button class="big" data-gender="male">Speak as a man</button>
           <button class="big" data-gender="female">Speak as a woman</button>
+        </div>
+        <div class="row" data-unless="gendered">
+          <button class="big primary" data-gender="none">Start</button>
         </div>
         <p class="muted small">No password needed. Your name is just for greetings; your progress is saved automatically.</p>
       </div>
@@ -45,7 +57,7 @@
         <button role="tab" data-pane="progress">Progress</button>
       </nav>
       <div class="pane" data-pane="learn" role="tabpanel">
-        <p class="eyebrow"><button id="whoName" class="link who" title="Switch learner" aria-label="Switch learner"></button> · <span id="statStreak">0</span>-day streak</p>
+        <p class="eyebrow"><button id="whoName" class="link who" title="Switch learner" aria-label="Switch learner"></button> · <button id="langName" class="link who" title="Switch language" aria-label="Switch language" data-text="name"></button> · <span id="statStreak">0</span>-day streak</p>
         <h1 class="next-title" id="nextUp"></h1>
         <div class="stats">
           <div><b id="statDue">0</b><span>reviews due</span></div>
@@ -123,11 +135,11 @@
         <button role="tab" data-pane="progress">Progress</button>
       </nav>
       <div class="pane" data-pane="learn" role="tabpanel">
-        <p class="eyebrow">Letters · reading and writing</p>
+        <p class="eyebrow" data-letters="{Many} · reading and writing">Letters · reading and writing</p>
         <h1 class="next-title" id="lettersNext"></h1>
         <div class="stats">
           <div><b id="statLettersDue">0</b><span>reviews due</span></div>
-          <div><b id="statLettersNew">0</b><span>new letters</span></div>
+          <div><b id="statLettersNew">0</b><span data-letters="new {many}">new letters</span></div>
           <div><b id="statLettersLearned">0</b><span>learned</span></div>
         </div>
         <button id="startLetters" class="primary start">▶&nbsp; Start</button>
@@ -136,9 +148,11 @@
           <button id="startLettersNew">New letters only</button>
         </div>
         <p id="lettersEstimate" class="muted small center"></p>
-        <p class="muted small">Each letter pops up big on screen while you hear its name, its sound and its class. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see which tones it gives. <b>Tones</b> shows how the spelling decides the tone; <b>Read</b> gives you phrases you already know by ear, in Thai script. The rules are also written up in the <a href="lessons/">reading lessons</a>.</p>
+        <p class="muted small" data-if="ja">Each kanji pops up big on screen while you hear one reading and its meaning, then a word that uses it. Its readings are listed under it: on readings in katakana, kun readings in hiragana. Two cards each: <i>How is it read?</i> for reading, <i>Which kanji is this?</i> for writing. The words that use each group are in <b>Words</b> under the same name, as spoken flashcards; once you know a word by ear, <b>Read</b> shows it in kanji to read aloud.</p>
+        <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
+        <p class="muted small" data-if="th">Each letter pops up big on screen while you hear its name, its sound and its class. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see which tones it gives. <b>Tones</b> shows how the spelling decides the tone; <b>Read</b> gives you phrases you already know by ear, in Thai script. The rules are also written up in the <a href="lessons/">reading lessons</a>.</p>
 
-        <h2 class="card-title section-title">All letters</h2>
+        <h2 class="card-title section-title" data-letters="All {many}">All letters</h2>
         <div id="lettersHome">
           <div id="letterPanel">
             <div id="letterList"></div>
@@ -185,11 +199,11 @@
         </div>
         <button id="startRead" class="primary start">▶&nbsp; Start</button>
         <p id="readEstimate" class="muted small center"></p>
-        <p class="muted small">You see a phrase you have already learned by ear, in Thai script only. Read it aloud, then pick what it means: the app checks your answer, plays the phrase and lights it up word by word. The shortest phrases come first. What you read correctly comes back after a few days, then weeks; a miss comes back tomorrow.</p>
+        <p class="muted small">You see a phrase you have already learned by ear, in its own script only. Read it aloud, then pick what it means: the app checks your answer, plays the phrase and lights it up word by word. The shortest phrases come first. What you read correctly comes back after a few days, then weeks; a miss comes back tomorrow.</p>
       </div>
       <div class="pane" data-pane="progress" role="tabpanel" hidden>
         <div class="card">
-          <h2 class="card-title">Letters</h2>
+          <h2 class="card-title" data-letters="{Many}">Letters</h2>
           <p id="letterTotals" class="muted small"></p>
           <p class="legend small"><i class="mastered"></i> mastered <i class="known"></i> known <i class="learning"></i> learning</p>
           <div id="letterUnits"></div>
@@ -231,17 +245,13 @@
       <div class="pane" data-pane="settings" role="tabpanel">
         <div class="card">
           <h2 class="card-title">Settings</h2>
-          <label class="field">Polite speech
+          <label class="field" data-if="gendered">Polite speech
             <select id="setGender"><option value="male">Speak as a man</option><option value="female">Speak as a woman</option></select>
           </label>
-          <label class="field">Thai voice for words
-            <select id="setVoice">
-              <option value="male">Niwat only (male forms: khráp, phǒm)</option>
-              <option value="female">Premwadee only (female forms: khâ, chǎn)</option>
-              <option value="both">Both: hear each phrase in both forms</option>
-            </select>
+          <label class="field" id="voiceField">Voice for words
+            <select id="setVoice"></select>
           </label>
-          <label class="field">Thai speaking speed <output id="rateVal"></output>
+          <label class="field"><span data-text="name">Thai</span> speaking speed <output id="rateVal"></output>
             <input id="setRate" type="range" min="0.5" max="1.2" step="0.05">
           </label>
           <label class="field">Thinking pause <output id="pauseVal"></output>
@@ -249,10 +259,17 @@
           </label>
           <label class="check"><input id="setMic" type="checkbox"> Check my answer with the microphone <span id="micNote" class="muted small"></span></label>
           <label class="check"><input id="setHands" type="checkbox"> Auto mode for words: mark every card OK and keep going</label>
-          <label class="check"><input id="setFollow" type="checkbox"> Follow along: show the Thai and romanization as they're spoken, word by word</label>
+          <label class="check"><input id="setFollow" type="checkbox"> Follow along: show the text and its romanization as they're spoken, word by word</label>
           <label class="check"><input id="setPeek" type="checkbox"> Show romanization during sessions</label>
           <div class="row">
             <button id="testVoice">Test voice</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Language</h2>
+          <p class="small">You are learning <b data-text="name">Thai</b>. Each language keeps its own progress.</p>
+          <div class="row">
+            <button id="switchLang">Switch language</button>
           </div>
         </div>
         <div class="card">
@@ -304,30 +321,31 @@
         <div class="card">
           <h2 class="card-title">How it works</h2>
           <p class="small"><b>Words</b> is audio flashcards with spaced repetition. Every phrase has two cards: <i>What does this mean?</i> trains your ear, <i>How do you say…?</i> trains your mouth. Each card comes back just before you'd forget it. Rate it Again, Good or Easy; <b>Auto</b> hides the buttons, marks everything OK and keeps going. <b>I know this</b> skips a phrase for a week. <b>Learn</b> next to a unit in the list starts that unit now (and the daily Start carries on with it); <b>Replay</b> runs a finished unit again as practice, without changing when its words come back.</p>
-          <p class="small"><b>Letters</b> is the same kind of flashcards for the Thai script: each consonant, vowel and tone mark pops up big on screen while you hear its name. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). With <b>Auto</b> on it keeps going by itself.</p>
-          <p class="small"><b>Letters › Sounds</b> is flashcards for the sound each letter makes, rather than its name: see the letter, say its sound, turn the card over to check and hear it.</p>
-          <p class="small"><b>Letters › Tones</b> shows how the spelling gives the tone: the first consonant is coloured by its class, the tone mark has its own colour, and a dead ending is underlined. Tap any word in the chart to hear it. <b>Letters › Read</b> shows phrases you already know by ear in Thai script: read one aloud, then pick its meaning.</p>
-          <p class="small"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one word and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means. Nothing here is rated by you; the app keeps score and brings back what you miss.</p>
-          <p class="small"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
-          <ol class="small">
+          <p class="small" data-if="script"><b>Letters</b> is the same kind of flashcards for the script: each letter pops up big on screen while you hear its name and its sound. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). <b>Letters › Read</b> then shows phrases you already know by ear in their own script: read one aloud and pick its meaning.</p>
+          <p class="small" data-if="th"><b>Letters</b> is the same kind of flashcards for the Thai script: each consonant, vowel and tone mark pops up big on screen while you hear its name. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). With <b>Auto</b> on it keeps going by itself.</p>
+          <p class="small" data-if="th"><b>Letters › Sounds</b> is flashcards for the sound each letter makes, rather than its name: see the letter, say its sound, turn the card over to check and hear it.</p>
+          <p class="small" data-if="th"><b>Letters › Tones</b> shows how the spelling gives the tone: the first consonant is coloured by its class, the tone mark has its own colour, and a dead ending is underlined. Tap any word in the chart to hear it. <b>Letters › Read</b> shows phrases you already know by ear in Thai script: read one aloud, then pick its meaning.</p>
+          <p class="small" data-if="th"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one word and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means. Nothing here is rated by you; the app keeps score and brings back what you miss.</p>
+          <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
+          <ol class="small" data-if="th">
             <li><b>Opening conversation</b> between Niwat and Premwadee at natural speed. Just listen.</li>
             <li><b>Breakdown and reverse building.</b> Each line is explained and built from its last piece backwards, so the rhythm and tones come out right.</li>
             <li><b>Anticipation.</b> You're asked to say a line or its meaning before you hear the answer. Use the pause.</li>
             <li><b>Graduated recall.</b> Lines come back at growing intervals through the lesson, and a few from the previous lesson return at the start of the next.</li>
             <li><b>Closing conversation</b> at natural speed. Notice how much more you catch.</li>
           </ol>
-          <h3 class="card-title" style="margin-top:12px">Learning Thai fast</h3>
+          <h3 class="card-title" style="margin-top:12px">Learning fast</h3>
           <ul class="small">
             <li><b>Always out loud.</b> Whispering or thinking the answer doesn't build the mouth memory you'll need.</li>
-            <li><b>Copy the tone exactly,</b> even exaggerate it. A wrong tone is a different word.</li>
+            <li data-if="tones"><b>Copy the tone exactly,</b> even exaggerate it. A wrong tone is a different word.</li>
             <li><b>Ears before mouth.</b> Understanding comes first; that's why the meaning card comes before the speaking card.</li>
             <li><b>15 minutes every day</b> beats 2 hours on Sunday. Keep the streak.</li>
-            <li><b>Use it immediately.</b> Say today's phrases to a Thai person, a friend, or yourself in the mirror.</li>
+            <li><b>Use it immediately.</b> Say today's phrases to someone who speaks it, a friend, or yourself in the mirror.</li>
           </ul>
           <p class="muted small">Keys: <kbd>1</kbd> Again · <kbd>2</kbd> Good · <kbd>3</kbd> Easy · <kbd>N</kbd> next · <kbd>K</kbd> know it · <kbd>A</kbd> auto · <kbd>V</kbd> voice · <kbd>R</kbd> replay · <kbd>Space</kbd> pause · <kbd>Esc</kbd> end</p>
         </div>
         <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Check for updates</button> <span id="updateStatus"></span></p>
-        <p class="center small"><a href="lessons/">Reading and writing Thai →</a> &nbsp;·&nbsp; <a href="printables/">Printable worksheets →</a></p>
+        <p class="center small" data-if="th"><a href="lessons/">Reading and writing Thai →</a> &nbsp;·&nbsp; <a href="printables/">Printable worksheets →</a></p>
       </div>
     </section>
 
@@ -401,7 +419,7 @@
     <button data-tab="talk"><span aria-hidden="true">❝</span>Talk</button>
     <button data-tab="ear"><span aria-hidden="true">∿</span>Listen</button>
     <button data-tab="song"><span aria-hidden="true">♪</span>Song</button>
-    <button data-tab="letters"><span aria-hidden="true" lang="th">ก</span>Letters</button>
+    <button data-tab="letters"><span aria-hidden="true" lang="th" data-text="glyph">ก</span>Letters</button>
     <button data-tab="more"><span aria-hidden="true">⋯</span>More</button>
   </nav>
   <!-- Word card: a tapped word's meaning and where it comes from (app/etymology.js) -->
@@ -410,16 +428,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/course.js?v=65"></script>
-  <script src="app/dialogues.js?v=65"></script>
-  <script src="app/songs.js?v=65"></script>
-  <script src="app/letters.js?v=65"></script>
-  <script src="app/audio-manifest.js?v=65"></script>
-  <script src="app/audio-timing.js?v=65"></script>
-  <script src="app/etymology.js?v=65"></script>
-  <script src="app/lexicon.js?v=65"></script>
-  <script src="app/tones.js?v=65"></script>
-  <script src="app/drills.js?v=65"></script>
-  <script src="app/app.js?v=65"></script>
+  <script src="app/langs.js?v=65"></script>
+  <script src="app/boot.js?v=65"></script>
 </body>
 </html>

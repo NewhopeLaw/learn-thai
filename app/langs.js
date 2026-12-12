@@ -1,0 +1,91 @@
+// The languages this site teaches. Each one is a "pack": its content files, its voices and the parts of
+// the app it uses. app/boot.js picks one (or shows the picker) and then loads its files and app/app.js,
+// which reads everything language-specific from window.LANG.
+//
+//   name / native  – shown on the picker and in labels ("Thai speaking speed")
+//   glyph          – one character of the script, for the picker and the Letters tab
+//   speech         – the code the browser's voice and speech recognition use (th-TH)
+//   store          – prefix of this language's saved progress in the browser. Thai keeps the names it
+//                    always had, so nobody's progress moves.
+//   files          – content scripts, loaded in this order before app/app.js
+//   audio          – folder of recordings (<audio>male/<id>.mp3, <audio>female/<id>.mp3), made by
+//                    tools/generate_pack_audio.py; anything without one is said by the browser's own voice
+//   voices         – the two recorded speakers' names
+//   tabs           – which tabs the pack has content for
+//   letterPanes    – which parts of the Letters tab it uses (all of them when left out)
+//   letterWords    – what the Letters tab's things are called, when they aren't letters (kanji)
+//   flags          – switches page elements on and off: <p data-if="gendered">, <p data-unless="gendered">
+//   strip          – what speech recognition ignores when comparing an answer (punctuation, polite endings)
+//   sample         – what "Test voice" says
+//
+// Content files use the same shape in every language (see app/course.js): `th` is the text in the
+// language being learned, `rom` its romanization, `en` the meaning. The names are Thai's for history's sake.
+window.LANGS = {
+  th: {
+    code: 'th', name: 'Thai', native: 'ไทย', glyph: 'ก', speech: 'th-TH',
+    title: 'Learn Thai by Ear',
+    tagline: 'Listen. Recall out loud. Repeat. No reading needed.',
+    about: 'A full audio course: words, conversations, songs, listening drills and the script.',
+    store: 'learn-thai',
+    files: ['app/course.js', 'app/dialogues.js', 'app/songs.js', 'app/letters.js', 'app/audio-manifest.js',
+      'app/audio-timing.js', 'app/etymology.js', 'app/lexicon.js', 'app/tones.js', 'app/drills.js'],
+    audio: 'audio/',
+    voices: { male: 'Niwat', female: 'Premwadee' },
+    voiceForms: { male: 'male forms: khráp, phǒm', female: 'female forms: khâ, chǎn' },
+    tabs: ['words', 'talk', 'ear', 'song', 'letters', 'more'],
+    flags: ['th', 'gendered', 'tones'],
+    strip: /[\s.,!?ๆ]/g, stripEnd: /(ครับ|ค่ะ|คะ|ค่า|คับ)$/,
+    wordChars: /[^\u0E00-\u0E7F]/g,
+    sample: 'สวัสดี{P}',
+    usersFolder: true,
+  },
+  zh: {
+    code: 'zh', name: 'Chinese', native: '中文', glyph: '中', speech: 'zh-CN',
+    title: 'Learn Chinese',
+    tagline: 'Mandarin, simplified characters.',
+    about: 'For people who speak it and want to read it: characters, and spoken flashcards. Just started.',
+    store: 'learn-zh',
+    files: ['packs/zh/course.js', 'packs/zh/audio-manifest.js'],
+    audio: 'packs/zh/audio/',
+    voices: { male: 'Yunxi', female: 'Xiaoxiao' },
+    tabs: ['words', 'more'],
+    flags: ['zh'],
+    strip: /[\s.,!?。，！？、]/g,
+    wordChars: /[^\u3400-\u9FFF]/g,
+    sample: '你好',
+  },
+  ko: {
+    code: 'ko', name: 'Korean', native: '한국어', glyph: '한', speech: 'ko-KR',
+    title: 'Learn Korean',
+    tagline: 'Hangul first, then first words.',
+    about: 'The alphabet letter by letter, basic words by ear, then reading what you can already say.',
+    store: 'learn-ko',
+    files: ['packs/ko/course.js', 'packs/ko/letters.js', 'packs/ko/audio-manifest.js'],
+    audio: 'packs/ko/audio/',
+    voices: { male: 'InJoon', female: 'SunHi' },
+    tabs: ['words', 'letters', 'more'],
+    letterPanes: ['learn', 'read', 'progress'],
+    flags: ['ko', 'script'],
+    strip: /[\s.,!?]/g,
+    wordChars: /[^\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/g,
+    sample: '안녕하세요',
+  },
+  ja: {
+    code: 'ja', name: 'Japanese', native: '日本語', glyph: 'あ', speech: 'ja-JP',
+    title: 'Learn Japanese',
+    tagline: 'Kanji and vocabulary.',
+    about: 'Kanji with the words that use them, as spoken flashcards: N5 and N4 so far, N3 to come.',
+    store: 'learn-ja',
+    files: ['packs/ja/kanji.js', 'packs/ja/audio-manifest.js'],
+    audio: 'packs/ja/audio/',
+    voices: { male: 'Keita', female: 'Nanami' },
+    tabs: ['words', 'letters', 'more'],
+    letterPanes: ['learn', 'read', 'progress'],
+    letterWords: { one: 'kanji', many: 'kanji', meaning: true, sayIt: 'Say how it is read',
+      intro: 'This kanji is read:', ask: 'How is this kanji read, and what does it mean?' },
+    flags: ['ja'],
+    strip: /[\s.,!?。、！？]/g,
+    wordChars: /[^\u3040-\u30FF\u3400-\u9FFF]/g,
+    sample: 'こんにちは',
+  },
+};

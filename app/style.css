@@ -587,3 +587,13 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .letter-tip b { font-size: 1.15rem; color: var(--text); font-weight: 500; }
 .wc-tone .letter-row { justify-content: flex-start; }
 .wc-tone .letter-tip { text-align: left; }
+
+/* ---------- languages ---------- */
+/* Parts of the page a language doesn't use (app/boot.js: data-if / data-unless). */
+[data-off] { display: none !important; }
+.lang-list { display: grid; gap: 10px; margin-top: 16px; }
+.lang-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; background: var(--surface); }
+.lang-glyph { flex: none; width: 56px; height: 56px; display: grid; place-items: center; font-size: 1.9rem; border-radius: 14px; background: var(--accent-soft); color: var(--accent); }
+.lang-text { display: grid; gap: 2px; }
+.lang-text b { font-size: 1.1rem; }
+.lang-text b .muted { font-weight: 400; }
