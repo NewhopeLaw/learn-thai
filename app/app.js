@@ -230,9 +230,13 @@
   const TIMING = window.TIMING || {};
   // Romanization of a "from the end" piece: Thai lines are split at spaces, their romanization at
   // the matching punctuation (สบายดี ขอบคุณ = sa-baai dii, khɔ̀ɔp-khun).
+  // Chinese has no spaces: its lines are cut after each ，。？！ instead (packs/zh/dialogues.js).
+  const CUT = /\s+|(?<=[，。？！；：])/;
+  const piecesOf = t => t.split(CUT).filter(Boolean);
+  const joinPieces = ps => ps.reduce((a, p) => (a ? a + (/[，。？！；：]$/.test(a) ? '' : ' ') + p : p), '');
   function suffixRom(th, rom, piece) {
-    const ths = th.split(' ').filter(Boolean), roms = rom.split(/(?<=[,.…!?])\s+/);
-    const n = piece.split(' ').filter(Boolean).length;
+    const ths = piecesOf(th), roms = rom.split(/(?<=[,.…!?])\s+/);
+    const n = piecesOf(piece).length;
     if (ths.length === roms.length && n <= ths.length) return roms.slice(-n).join(' ');
     // Languages romanized word for word (Korean): one romanized word for each word of the text.
     const words = rom.split(/\s+/).filter(Boolean);
@@ -243,8 +247,8 @@
   const addRom = (th, rom) => { if (th && rom && !ROM_OF.has(th)) ROM_OF.set(th, rom); };
   const addLine = (th, rom) => {
     addRom(th, rom);
-    const ps = th.split(' ').filter(Boolean);
-    for (let i = 1; i < ps.length; i++) { const p = ps.slice(i).join(' '); addRom(p, suffixRom(th, rom, p)); }
+    const ps = piecesOf(th);
+    for (let i = 1; i < ps.length; i++) { const p = joinPieces(ps.slice(i)); addRom(p, suffixRom(th, rom, p)); }
   };
   for (const f of [false, true]) {
     for (const it of ALL) {
@@ -1315,13 +1319,13 @@
   // Lines are split at spaces; if the last piece is a course phrase with parts, those come first.
   function buildSteps(line) {
     const text = fill(line.th);
-    const chunks = text.split(' ').filter(Boolean);
+    const chunks = piecesOf(text);
     const steps = [];
     const strip = t => t.replace(/(ครับ|ค่ะ|คะ)$/, ''); // match a course phrase whichever polite particle it ends with
     const lastIt = ALL.find(i => strip(thOf(i)) === strip(chunks[chunks.length - 1]));
     if (lastIt?.parts?.length) for (const p of lastIt.parts) steps.push({ th: fill(p.th), rom: fill(p.rom, true) });
     for (let i = chunks.length - 1; i >= 0; i--) {
-      const th = chunks.slice(i).join(' ');
+      const th = joinPieces(chunks.slice(i));
       steps.push({ th, rom: i === 0 ? fill(line.rom, true) : suffixRom(text, fill(line.rom, true), th) });
     }
     return steps.filter((st, k) => !k || st.th !== steps[k - 1].th);
@@ -2524,13 +2528,18 @@
   // mark in its own colour, a dead ending underlined. See .tw in style.css for why it is three layers.
   // A language without tone-from-spelling rules gets an empty set, so the code below has nothing to draw.
   const TONES = window.TONES || { check: () => null, CONTRASTS: [], SOUNDS: [], CHART: { cols: [], rows: {} }, SIGN_NAMES: {}, CLASS_NAMES: {}, MARK_NAMES: {} };
-  const TONE_LIST = ['mid', 'low', 'falling', 'high', 'rising'];
+  // A pack may bring its own tones (packs/zh/tones.js: Mandarin's four, read from the pinyin). Its
+  // check() then gives { tone, word, why } with no letters to colour, and words are drawn plain.
+  const TONE_LIST = TONES.LIST || ['mid', 'low', 'falling', 'high', 'rising'];
   // Listen › Tricky sounds: a language without tones brings its own pairs (window.SOUNDS, same shape as
-  // TONES.SOUNDS) and the names of their kinds (window.SOUND_KINDS).
+  // TONES.SOUNDS) and the names of their kinds (window.SOUND_KINDS, or TONES.SOUND_KINDS).
   const SOUND_SETS = window.SOUNDS || TONES.SOUNDS;
-  const SOUND_KINDS = window.SOUND_KINDS || { puff: 'Puff of air', start: 'First sound', length: 'Short or long', vowel: 'Vowels', end: 'Last sound' };
-  const TONE_LABEL = { mid: 'Mid', low: 'Low', falling: 'Falling', high: 'High', rising: 'Rising' };
-  const CONTOUR = { mid: 'M2 9 H22', low: 'M2 11 L22 14', falling: 'M2 6 Q12 -1 22 14', high: 'M2 9 Q14 9 22 2', rising: 'M2 8 Q9 17 22 2' };
+  const SOUND_KINDS = window.SOUND_KINDS || TONES.SOUND_KINDS || { puff: 'Puff of air', start: 'First sound', length: 'Short or long', vowel: 'Vowels', end: 'Last sound' };
+  const TONE_LABEL = TONES.LABEL || { mid: 'Mid', low: 'Low', falling: 'Falling', high: 'High', rising: 'Rising' };
+  const TONE_NAME = t => TONES.NAME?.[t] || t;
+  const CONTOUR = TONES.CONTOUR || { mid: 'M2 9 H22', low: 'M2 11 L22 14', falling: 'M2 6 Q12 -1 22 14', high: 'M2 9 Q14 9 22 2', rising: 'M2 8 Q9 17 22 2' };
+  // Recorded, or (for a pack without recordings yet) anything the device's voice can say.
+  const canPlay = th => !!AUDIO[th] || !!TONES.anyVoice;
   const COMBINING = /[ัิ-ฺ็-๎]/; // written above or below another letter
   const h = (tag, cls, text, lang) => {
     const e = document.createElement(tag);
@@ -2550,6 +2559,7 @@
   }
   const toneTag = tone => { const t = h('span', 'tone-tag'); t.append(toneIcon(tone), TONE_LABEL[tone]); return t; };
   function toneWord(a, cls = '') {
+    if (!a.chars) return h('span', 'tw ' + cls, a.word, 'th');
     const w = h('span', 'tw ' + cls, null, 'th');
     const base = h('span', `tw-base cls-${a.cls} ${a.mark ? 'has-mark' : a.live ? 'live' : 'dead'}`);
     for (const c of a.chars) if (!COMBINING.test(c.ch)) base.append(h('span', 'r-' + (c.role || 'vowel'), c.ch === 'ำ' ? 'า' : c.ch));
@@ -2635,6 +2645,8 @@
     box.append(row, tip);
     return box;
   }
+  // Why a word has its tone: the sum of its letters (Thai), or a description of the tone.
+  const toneWhy = a => (a.chars ? [toneChips(a), toneLetters(a)] : [h('p', 'small', a.why)]);
   const toneEntry = ([th, rom, en]) => ({ th, rom, en, a: TONES.check(th, rom) });
   for (const set of [...TONES.CONTRASTS, ...SOUND_SETS]) for (const [th, rom] of set.words) addRom(th, rom);
   // One word of the chart or of a contrast: tap to hear it and see its sum.
@@ -2651,7 +2663,7 @@
   }
   function showToneDetail(box, e) {
     box.textContent = '';
-    box.append(toneWord(e.a, 'tw-xl'), h('p', 'rom', `${e.rom} · ${e.en}`), toneChips(e.a), toneLetters(e.a));
+    box.append(toneWord(e.a, 'tw-xl'), h('p', 'rom', `${e.rom} · ${e.en}`), ...toneWhy(e.a));
     box.hidden = false;
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -2766,7 +2778,7 @@
   const TONE_POOL = (() => {
     const seen = new Map();
     const add = (th, rom, en) => {
-      if (!th || seen.has(th) || !AUDIO[th] || /[{\s]/.test(th)) return;
+      if (!th || seen.has(th) || !canPlay(th) || /[{\s]/.test(th)) return;
       const a = TONES.check(th, rom);
       if (a) seen.set(th, { th, rom, en: en || LEXICON[th]?.en || MEANING.get(th) || '', a });
     };
@@ -2914,7 +2926,7 @@
   }
   function showWordReveal(e) {
     ui.reveal.textContent = '';
-    ui.reveal.append(toneWord(e.a, 'tw-xl'), h('p', 'rom', [e.rom, e.en].filter(Boolean).join(' · ')), toneChips(e.a), toneLetters(e.a));
+    ui.reveal.append(toneWord(e.a, 'tw-xl'), h('p', 'rom', [e.rom, e.en].filter(Boolean).join(' · ')), ...toneWhy(e.a));
     ui.reveal.hidden = false;
   }
   // Another word of a contrast set with the tone that was picked by mistake, to hear the difference.
@@ -2931,7 +2943,7 @@
   function startEarTone() {
     return runDrill('Hear the tone', async () => {
       const byTone = t => TONE_POOL.filter(e => e.a.tone === t);
-      const sets = TONES.CONTRASTS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => e.a && AUDIO[e.th]) })).filter(s => s.entries.length > 1);
+      const sets = TONES.CONTRASTS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => e.a && canPlay(e.th)) })).filter(s => s.entries.length > 1);
       const trials = [], used = new Set();
       for (let k = 0; k < 20; k++) {
         if (k % 5 >= 3 && sets.length) {
@@ -2981,8 +2993,8 @@
         const picked = TONE_LIST[res.got];
         const other = res.ok ? null : sameSoundWithTone(t.e.th, picked);
         showWordReveal(t.e);
-        verdict(res.ok, res.ok ? `${TONE_LABEL[t.e.a.tone]} tone` : `It was ${t.e.a.tone}, not ${picked}`);
-        ask(other ? `${TONE_LABEL[picked]} would be ${other.th} ${other.rom}, ${other.en}. Listen to both.` : '');
+        verdict(res.ok, res.ok ? (TONES.NAME ? cap(TONE_NAME(t.e.a.tone)) : `${TONE_LABEL[t.e.a.tone]} tone`) : `It was ${TONE_NAME(t.e.a.tone)}, not ${TONE_NAME(picked)}`);
+        ask(other ? `${TONES.NAME ? cap(TONE_NAME(picked)) : TONE_LABEL[picked]} would be ${other.th} ${other.rom}, ${other.en}. Listen to both.` : '');
         await sayHidden(t.e.th, res.folder);
         if (other) { await wait(400); await sayHidden(other.th, res.folder); await wait(400); await sayHidden(t.e.th, res.folder); }
       });
@@ -2993,9 +3005,9 @@
   // Listen › Tricky sounds: which word of a pair that differs in one sound.
   function startEarSound() {
     // The pairs are told apart by their recordings; a pack whose recordings aren't made yet has none to play.
-    if (!SOUND_SETS.some(s => s.words.filter(w => AUDIO[w[0]]).length > 1)) return alert('The recordings for these words are not ready yet. Try again after the next update.');
+    if (!SOUND_SETS.some(s => s.words.filter(w => canPlay(w[0])).length > 1)) return alert('The recordings for these words are not ready yet. Try again after the next update.');
     return runDrill('Tricky sounds', async () => {
-      const sets = SOUND_SETS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => AUDIO[e.th]) })).filter(s => s.entries.length > 1);
+      const sets = SOUND_SETS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => canPlay(e.th)) })).filter(s => s.entries.length > 1);
       const trials = [];
       let prev = null;
       for (let k = 0; k < 20; k++) {

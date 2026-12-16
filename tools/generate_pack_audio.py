@@ -51,12 +51,16 @@ for (const L of (window.HANGUL || { lessons: [] }).lessons) for (const w of L.wo
 for (const j of Object.values((window.HANGUL || { jamo: {} }).jamo)) texts.add(j.name);
 for (const d of Object.values(window.DIALOGUES || {})) for (const l of d.lines) {
   texts.add(l.th);
-  // Talk's reverse building plays a line from its last piece backwards (pieces split at spaces).
-  const ps = l.th.split(' ').filter(Boolean);
-  for (let i = 1; i < ps.length; i++) texts.add(ps.slice(i).join(' '));
+  // Talk's reverse building plays a line from its last piece backwards: pieces split at spaces, or
+  // after Chinese punctuation (joined back without a space), as in app/app.js.
+  const ps = l.th.split(/\s+|(?<=[，。？！；：])/).filter(Boolean);
+  const join = xs => xs.reduce((a, p) => (a ? a + (/[，。？！；：]$/.test(a) ? '' : ' ') + p : p), '');
+  for (let i = 1; i < ps.length; i++) texts.add(join(ps.slice(i)));
 }
 for (const set of window.SENTENCES || []) for (const [th] of set.items) texts.add(th);
 for (const set of window.SOUNDS || []) for (const [th] of set.words) texts.add(th);
+// A pack's own tones (packs/zh/tones.js): the same-sound sets and sound pairs of Listen.
+if (window.TONES) for (const set of [...(window.TONES.CONTRASTS || []), ...(window.TONES.SOUNDS || [])]) for (const [th] of set.words) texts.add(th);
 for (const song of window.SONGS || []) {
   for (const sec of song.sections || []) for (const l of sec.lines) {
     texts.add(l.th);
