@@ -60,6 +60,9 @@ app/style.css
 hangul/           Hangul through words: the Korean alphabet in 12 lessons (data: packs/ko/hangul.js,
                   checked by tools/check_hangul.js)
 lessons/          Stage 2 reading lessons (Markdown, built by Jekyll / Just the Docs)
+packs/zh/         Chinese (Mandarin): course.js (51 units), dialogues.js (Talk), drills.js (new
+                  sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–2);
+                  checked by tools/check_zh.js
 ```
 
 GitHub Pages serves everything from `main`, so pushing a change publishes it.

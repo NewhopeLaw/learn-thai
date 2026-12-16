@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese and Japanese: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=68">
+  <link rel="stylesheet" href="app/style.css?v=69">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -156,7 +156,7 @@
           <button id="startLettersNew">New letters only</button>
         </div>
         <p id="lettersEstimate" class="muted small center"></p>
-        <p class="muted small" data-if="ja">Each kanji pops up big on screen while you hear one reading and its meaning, then a word that uses it. Its readings are listed under it: on readings in katakana, kun readings in hiragana. Two cards each: <i>How is it read?</i> for reading, <i>Which kanji is this?</i> for writing. The words that use each group are in <b>Words</b> under the same name, as spoken flashcards; once you know a word by ear, <b>Read</b> shows it in kanji to read aloud.</p>
+        <p class="muted small" data-if="ja">Hiragana first, then katakana, then kanji. Each character pops up big on screen while you hear how it is read, with a word that uses it; a kanji also gives its meaning, and its readings are listed under it (on readings in katakana, kun readings in hiragana). Two cards each: <i>How is it read?</i> for reading, <i>Which one is this?</i> for writing (picture it, or trace it in the air). Turn on <b>Auto</b> to listen hands-free. The words that use each kanji group are in <b>Words</b> under the same name; once you know a phrase by ear, <b>Read</b> shows it in Japanese to read aloud.</p>
         <p class="card small" data-if="ko"><b>New to Hangul?</b> <a href="hangul/">Hangul through words</a> teaches the alphabet in twelve short lessons, a few letters at a time, each read straight away in common Korean words. The letters here follow the same order.</p>
         <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
         <p class="muted small" data-if="zh">Each character pops up big on screen while you hear how it is read and what it means, with a word that uses it. Two cards each: <i>How is it read?</i> for reading, <i>Which character is this?</i> for writing (picture it, or trace it in the air). Most of them you will already know by ear from <b>Words</b>. Once you know a phrase by ear, <b>Read</b> shows it in characters to read aloud.</p>
@@ -225,7 +225,7 @@
     <section id="ear" class="view" hidden>
       <p class="eyebrow">Listen · the app checks every answer</p>
       <h1>Train your ear</h1>
-      <div class="card">
+      <div class="card" data-if="tones">
         <h2 class="card-title">Hear the tone</h2>
         <p class="small" data-if="th">A word plays, in one of the two voices. Pick its tone, or pick which of two or three look-alike words it was. Then see the spelling that gives that tone.</p>
         <p class="small" data-if="zh">One syllable plays. Pick its tone: high, rising, low or falling. Or pick which of three or four words with the same sound it was (mā, má, mǎ, mà).</p>
@@ -236,6 +236,7 @@
         <h2 class="card-title">Tricky sounds</h2>
         <p class="small" data-if="th">Pairs that sound alike to an English ear: p and ph, short and long vowels, n and ng, the cut-off k, t, p at the end of a word. Which one did you hear?</p>
         <p class="small" data-if="zh">Sounds that are hard for an English ear: b and p, z and zh and j, s and sh and x, u and ü, n and ng at the end. Which one did you hear?</p>
+        <p class="small" data-if="ja">Pairs that sound alike to an English ear: a short or a long vowel (obasan, aunt; obāsan, grandmother), with or without the small tsu pause (kite, kitte), a small yo or a full one (byōin, biyōin), and words told apart only by their pitch (ame, rain; ame, candy). Which one did you hear?</p>
         <div id="earSoundStats" class="drill-stats"></div>
         <button id="startEarSound" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
       </div>
@@ -341,6 +342,9 @@
           <p class="small" data-if="zh"><b>Characters</b> is the same kind of flashcards for Chinese characters: each one pops up big on screen while you hear how it is read and what it means. <i>How is it read?</i> trains reading; <i>Which character is this?</i> trains writing. <b>Characters › Read</b> shows phrases you already know by ear in characters only: read one aloud and pick its meaning.</p>
           <p class="small" data-if="zh"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one syllable and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="zh"><b>Talk</b> is a Pimsleur-style lesson for each unit, with a conversation between Yunxi and Xiaoxiao: first at natural speed, then each line built up from its end, then said by you before you hear it, then the whole conversation again. About 20–30 minutes, no buttons needed.</p>
+          <p class="small" data-if="ja"><b>Script</b> is the same kind of flashcards for writing: hiragana, then katakana, then kanji. Each character pops up big on screen while you hear how it is read, with a word that uses it. <i>How is it read?</i> trains reading; <i>Which one is this?</i> trains writing. <b>Script › Read</b> shows phrases you already know by ear in Japanese: read one aloud, then pick its meaning.</p>
+          <p class="small" data-if="ja"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which of a pair it was: short or long vowels, the small tsu, small ya, yu, yo, and pitch. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
+          <p class="small" data-if="ja"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–20 minutes, no buttons needed: a conversation between Keita and Nanami at natural speed, each line explained and built from its last piece backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
           <ol class="small" data-if="th">
             <li><b>Opening conversation</b> between Niwat and Premwadee at natural speed. Just listen.</li>
@@ -353,6 +357,7 @@
           <ul class="small">
             <li><b>Always out loud.</b> Whispering or thinking the answer doesn't build the mouth memory you'll need.</li>
             <li data-if="tones"><b>Copy the tone exactly,</b> even exaggerate it. A wrong tone is a different word.</li>
+            <li data-if="ja"><b>Give every beat its time.</b> A long vowel and the small tsu pause each take a full beat: obasan is four beats, obāsan five. Get the length wrong and it is a different word.</li>
             <li><b>Ears before mouth.</b> Understanding comes first; that's why the meaning card comes before the speaking card.</li>
             <li><b>15 minutes every day</b> beats 2 hours on Sunday. Keep the streak.</li>
             <li><b>Use it immediately.</b> Say today's phrases to someone who speaks it, a friend, or yourself in the mirror.</li>
@@ -443,7 +448,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=68"></script>
-  <script src="app/boot.js?v=68"></script>
+  <script src="app/langs.js?v=69"></script>
+  <script src="app/boot.js?v=69"></script>
 </body>
 </html>

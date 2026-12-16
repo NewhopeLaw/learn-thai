@@ -25,12 +25,16 @@ VOICES = {
 }
 RATE = '-15%'  # the app compensates with playbackRate, see THAI_BASE_RATE in app.js
 
-# Every text the app can speak in this pack: phrases, their parts and notes, letter names, example words.
+# Every text the app can speak in this pack: phrases, their parts and notes, letter names, example words,
+# Talk conversations (and the pieces reverse building plays), Listen's sentences and sound pairs, songs.
 LIST_TEXTS = r"""
 const fs = require('fs'), path = require('path');
 global.window = {};
-const dir = process.argv[1];
-for (const f of fs.readdirSync(dir)) if (f.endsWith('.js') && f !== 'audio-manifest.js') require(path.resolve(dir, f));
+const [dir, root, code] = process.argv.slice(1);
+// The pack's files in the order the app loads them (app/langs.js): a later file can build on an earlier one.
+require(path.resolve(root, 'app/langs.js'));
+const files = (window.LANGS[code] || {}).files || fs.readdirSync(dir).filter(f => f.endsWith('.js')).map(f => path.join('packs', code, f));
+for (const f of files) if (!f.endsWith('audio-manifest.js')) require(path.resolve(root, f));
 const texts = new Set();
 for (const u of (window.COURSE || { units: [] }).units) for (const it of u.items) {
   texts.add(it.th);
@@ -43,6 +47,26 @@ for (const g of (window.LETTERS || { groups: [] }).groups) for (const it of g.it
 }
 for (const L of (window.HANGUL || { lessons: [] }).lessons) for (const w of L.words) texts.add(w.th);
 for (const j of Object.values((window.HANGUL || { jamo: {} }).jamo)) texts.add(j.name);
+for (const d of Object.values(window.DIALOGUES || {})) for (const l of d.lines) {
+  texts.add(l.th);
+  // Talk's reverse building plays a line from its last piece backwards: pieces split at spaces, or
+  // after Chinese punctuation (joined back without a space), as in app/app.js.
+  const ps = l.th.split(/\s+|(?<=[，。？！；：])/).filter(Boolean);
+  const join = xs => xs.reduce((a, p) => (a ? a + (/[，。？！；：]$/.test(a) ? '' : ' ') + p : p), '');
+  for (let i = 1; i < ps.length; i++) texts.add(join(ps.slice(i)));
+}
+for (const set of window.SENTENCES || []) for (const [th] of set.items) texts.add(th);
+for (const set of window.SOUNDS || []) for (const [th] of set.words) texts.add(th);
+// A pack's own tones (packs/zh/tones.js): the same-sound sets and sound pairs of Listen.
+if (window.TONES) for (const set of [...(window.TONES.CONTRASTS || []), ...(window.TONES.SOUNDS || [])]) for (const [th] of set.words) texts.add(th);
+for (const song of window.SONGS || []) {
+  for (const sec of song.sections || []) for (const l of sec.lines) {
+    texts.add(l.th);
+    const ps = l.th.split(' ').filter(Boolean);
+    for (let i = 1; i < ps.length; i++) texts.add(ps.slice(i).join(' '));
+  }
+  for (const w of [...(song.words || []), ...(song.more || [])]) texts.add(w.th);
+}
 process.stdout.write(JSON.stringify([...texts]));
 """
 
@@ -78,7 +102,7 @@ async def generate(sem, voice, out, text, failures):
 async def main(code):
     pack = ROOT / 'packs' / code
     voices = VOICES[code]
-    texts = json.loads(subprocess.check_output(['node', '-e', LIST_TEXTS, str(pack)], encoding='utf-8'))
+    texts = json.loads(subprocess.check_output(['node', '-e', LIST_TEXTS, str(pack), str(ROOT), code], encoding='utf-8'))
     sem = asyncio.Semaphore(8)
     failures = []
     await asyncio.gather(*(generate(sem, v, pack / 'audio' / f / f'{key(t)}.mp3', t, failures) for f, v in voices.items() for t in texts))
