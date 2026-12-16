@@ -997,8 +997,9 @@
     b: 'b', p: 'p, like in spin', ph: 'p with a puff of air, like in pin', f: 'f', m: 'm', y: 'y, like in yes',
     r: 'r', l: 'l', w: 'w', h: 'h', silent: 'silent: it carries a vowel',
   };
-  // What this language calls the things on the Letters tab (Japanese: kanji), and how the narrator
-  // introduces and asks for one.
+  // What this language calls the things on the Letters tab (Japanese: characters), and how the narrator
+  // introduces and asks for one. A letter can override intro, ask and meaning for itself (a kanji asks
+  // for its meaning too, a kana does not); `tab` names the tab when the plural is too long for it.
   const LW = { one: 'letter', many: 'letters', intro: 'This {kind} is called:', ask: 'What is this {kind} called?', sayIt: 'Say its name', ...(L.letterWords || {}) };
   const cap = w => w[0].toUpperCase() + w.slice(1);
   const letterKind = it => it.kind || (it.cls ? 'letter' : LETTER_GROUPS[it.group].key === 'tones' ? 'tone mark' : 'vowel');
@@ -1047,7 +1048,7 @@
     }
     const v = voiceFolder();
     stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
-    await en(LW.intro.replace('{kind}', letterKind(it)));
+    await en((it.intro || LW.intro).replace('{kind}', letterKind(it)));
     await sayLetter(it, v); await wait(500);
     await en(letterSay(it));
     await sayExample(it, v);
@@ -1069,7 +1070,7 @@
     if (dir === 'r') {
       // Reading card: see it, say its name.
       stageLetter('listen', 'Listen', it.th, '', '');
-      await en(LW.ask.replace('{kind}', kind));
+      await en((it.ask || LW.ask).replace('{kind}', kind));
       stageLetter('speak', LW.sayIt, it.th, '', '');
       await wait(S.pause * 1000);
       stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
@@ -1083,7 +1084,7 @@
       stageLetter('listen', 'Listen', '?', '', '');
       await en(`Which ${kind} is this? Picture it, or trace it in the air.`);
       await sayLetter(it, v);
-      if (LW.meaning) await en(it.en); // several kanji share a reading: the meaning says which one
+      if (it.meaning ?? LW.meaning) await en(it.en); // several kanji share a reading: the meaning says which one
       stageLetter('speak', 'Picture it', '?', it.rom, '');
       await wait(S.pause * 1000);
       stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
@@ -1550,7 +1551,7 @@
   const TABS = ALL_TABS.filter(t => L.tabs.includes(t)); // the ones this language has content for
   document.querySelectorAll('#tabbar [data-tab]').forEach(b => { if (!TABS.includes(b.dataset.tab)) b.dataset.off = ''; });
   if (L.letterWords) { // the tab's own name: its last piece of text, after the icon
-    $('tabbar').querySelector('[data-tab="letters"]').lastChild.textContent = cap(LW.many);
+    $('tabbar').querySelector('[data-tab="letters"]').lastChild.textContent = LW.tab || cap(LW.many);
     document.querySelectorAll('[data-letters]').forEach(el => { el.textContent = el.dataset.letters.replace('{Many}', cap(LW.many)).replace('{many}', LW.many); });
   }
   let tab = 'words';
@@ -2521,6 +2522,10 @@
   // A language without tone-from-spelling rules gets an empty set, so the code below has nothing to draw.
   const TONES = window.TONES || { check: () => null, CONTRASTS: [], SOUNDS: [], CHART: { cols: [], rows: {} }, SIGN_NAMES: {}, CLASS_NAMES: {}, MARK_NAMES: {} };
   const TONE_LIST = ['mid', 'low', 'falling', 'high', 'rising'];
+  // Listen › Tricky sounds: a language without tones brings its own pairs (window.SOUNDS, same shape as
+  // TONES.SOUNDS) and the names of their kinds (window.SOUND_KINDS).
+  const SOUND_SETS = window.SOUNDS || TONES.SOUNDS;
+  const SOUND_KINDS = window.SOUND_KINDS || { puff: 'Puff of air', start: 'First sound', length: 'Short or long', vowel: 'Vowels', end: 'Last sound' };
   const TONE_LABEL = { mid: 'Mid', low: 'Low', falling: 'Falling', high: 'High', rising: 'Rising' };
   const CONTOUR = { mid: 'M2 9 H22', low: 'M2 11 L22 14', falling: 'M2 6 Q12 -1 22 14', high: 'M2 9 Q14 9 22 2', rising: 'M2 8 Q9 17 22 2' };
   const COMBINING = /[ัิ-ฺ็-๎]/; // written above or below another letter
@@ -2628,7 +2633,7 @@
     return box;
   }
   const toneEntry = ([th, rom, en]) => ({ th, rom, en, a: TONES.check(th, rom) });
-  for (const set of [...TONES.CONTRASTS, ...TONES.SOUNDS]) for (const [th, rom] of set.words) addRom(th, rom);
+  for (const set of [...TONES.CONTRASTS, ...SOUND_SETS]) for (const [th, rom] of set.words) addRom(th, rom);
   // One word of the chart or of a contrast: tap to hear it and see its sum.
   function playEntry(e, btn, rate) {
     if (run && !run.paused) togglePause();
@@ -2984,8 +2989,10 @@
 
   // Listen › Tricky sounds: which word of a pair that differs in one sound.
   function startEarSound() {
+    // The pairs are told apart by their recordings; a pack whose recordings aren't made yet has none to play.
+    if (!SOUND_SETS.some(s => s.words.filter(w => AUDIO[w[0]]).length > 1)) return alert('The recordings for these words are not ready yet. Try again after the next update.');
     return runDrill('Tricky sounds', async () => {
-      const sets = TONES.SOUNDS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => AUDIO[e.th]) })).filter(s => s.entries.length > 1);
+      const sets = SOUND_SETS.map(s => ({ ...s, entries: s.words.map(toneEntry).filter(e => AUDIO[e.th]) })).filter(s => s.entries.length > 1);
       const trials = [];
       let prev = null;
       for (let k = 0; k < 20; k++) {
@@ -3408,9 +3415,8 @@
     for (const t of TONE_LIST) et.append(statChip(TONE_LABEL[t], 'et:' + t, toneIcon(t)));
     const es = $('earSoundStats');
     es.textContent = '';
-    const kinds = { puff: 'Puff of air', start: 'First sound', length: 'Short or long', vowel: 'Vowels', end: 'Last sound' };
-    for (const [kind, label] of Object.entries(kinds)) {
-      const tot = TONES.SOUNDS.filter(s => s.kind === kind).map(s => tallyOf('es:' + s.key)).reduce((a, b) => ({ n: a.n + b.n, ok: a.ok + b.ok }), { n: 0, ok: 0 });
+    for (const [kind, label] of Object.entries(SOUND_KINDS)) {
+      const tot = SOUND_SETS.filter(s => s.kind === kind).map(s => tallyOf('es:' + s.key)).reduce((a, b) => ({ n: a.n + b.n, ok: a.ok + b.ok }), { n: 0, ok: 0 });
       const c = h('span', 'drill-stat' + (tot.n >= 4 && tot.ok / tot.n < 0.6 ? ' weak' : ''));
       c.append(label, h('b', null, tot.n ? Math.round((tot.ok / tot.n) * 100) + '%' : '–'));
       es.append(c);
