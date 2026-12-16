@@ -57,6 +57,8 @@ app/tones.js      tone from spelling: the rules, the chart, tone and sound contr
 app/drills.js     new sentences for the listening drill  ← add sets here
 app/app.js        player, scheduling, speech, drills
 app/style.css
+hangul/           Hangul through words: the Korean alphabet in 12 lessons (data: packs/ko/hangul.js,
+                  checked by tools/check_hangul.js)
 lessons/          Stage 2 reading lessons (Markdown, built by Jekyll / Just the Docs)
 ```
 
