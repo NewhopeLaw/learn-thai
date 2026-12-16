@@ -35,6 +35,8 @@ const [dir, root, code] = process.argv.slice(1);
 require(path.resolve(root, 'app/langs.js'));
 const files = (window.LANGS[code] || {}).files || fs.readdirSync(dir).filter(f => f.endsWith('.js')).map(f => path.join('packs', code, f));
 for (const f of files) if (!f.endsWith('audio-manifest.js')) require(path.resolve(root, f));
+// Pages of their own that the app doesn't load (Korean: hangul/, from packs/ko/hangul.js).
+if (fs.existsSync(path.join(dir, 'hangul.js'))) require(path.resolve(dir, 'hangul.js'));
 const texts = new Set();
 for (const u of (window.COURSE || { units: [] }).units) for (const it of u.items) {
   texts.add(it.th);

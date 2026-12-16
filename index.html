@@ -5,8 +5,8 @@
   <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
-  <meta name="description" content="Free audio-first language practice for Thai, Chinese and Japanese: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=69">
+  <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
+  <link rel="stylesheet" href="app/style.css?v=70">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -233,6 +233,7 @@
       <div class="card">
         <h2 class="card-title">Tricky sounds</h2>
         <p class="small" data-if="th">Pairs that sound alike to an English ear: p and ph, short and long vowels, n and ng, the cut-off k, t, p at the end of a word. Which one did you hear?</p>
+        <p class="small" data-if="ko">Words that differ in one sound an English ear tends to merge: plain, puffed and tense consonants (불 bul fire, 풀 pul grass, 뿔 ppul horn), ㅓ and ㅗ, ㅡ and ㅜ, and the ending consonant (각, 간, 강). Which one did you hear?</p>
         <p class="small" data-if="ja">Pairs that sound alike to an English ear: a short or a long vowel (obasan, aunt; obāsan, grandmother), with or without the small tsu pause (kite, kitte), a small yo or a full one (byōin, biyōin), and words told apart only by their pitch (ame, rain; ame, candy). Which one did you hear?</p>
         <div id="earSoundStats" class="drill-stats"></div>
         <button id="startEarSound" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
@@ -339,6 +340,9 @@
           <p class="small" data-if="ja"><b>Script</b> is the same kind of flashcards for writing: hiragana, then katakana, then kanji. Each character pops up big on screen while you hear how it is read, with a word that uses it. <i>How is it read?</i> trains reading; <i>Which one is this?</i> trains writing. <b>Script › Read</b> shows phrases you already know by ear in Japanese: read one aloud, then pick its meaning.</p>
           <p class="small" data-if="ja"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which of a pair it was: short or long vowels, the small tsu, small ya, yu, yo, and pitch. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="ja"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–20 minutes, no buttons needed: a conversation between Keita and Nanami at natural speed, each line explained and built from its last piece backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
+          <p class="small" data-if="ko"><b>Letters</b> follows <a href="hangul/">Hangul through words</a>: a few letters at a time, each with a word you can already read. <b>Letters › Read</b> shows phrases you already know by ear in Hangul: read one aloud, then pick its meaning.</p>
+          <p class="small" data-if="ko"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which it was: plain, puffed or tense consonants, look-alike vowels, and the ending consonant. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
+          <p class="small" data-if="ko"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–25 minutes, no buttons needed: a conversation between InJoon and SunHi at natural speed, each line explained and built from its last word backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
           <ol class="small" data-if="th">
             <li><b>Opening conversation</b> between Niwat and Premwadee at natural speed. Just listen.</li>
@@ -442,7 +446,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=69"></script>
-  <script src="app/boot.js?v=69"></script>
+  <script src="app/langs.js?v=70"></script>
+  <script src="app/boot.js?v=70"></script>
 </body>
 </html>
