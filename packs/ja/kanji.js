@@ -1,4 +1,4 @@
-// Japanese: kanji for the Kanji tab, and the words that use them for the Words tab.
+// Japanese: kanji for the Script tab (after the kana), and the words that use them for the Words tab.
 //
 // One line per kanji, in the order they are learned:
 //   kanji | the reading the voice says (kana) | that reading in romaji | meaning | readings | word | word …
@@ -300,12 +300,14 @@
     for (const line of table.trim().split('\n')) {
       const [th, kana, rom, en, readings, ...ws] = line.split('|');
       const list = ws.map(w => { const [wth, wrom, wen] = w.split('='); return { th: wth, rom: wrom, en: wen }; });
-      kanji.push({ id: 'J:' + th, th, name: kana, rom, kind: 'kanji', en, say: `It means: ${en}`, readings, example: list[0] });
+      kanji.push({ id: 'J:' + th, th, name: kana, rom, kind: 'kanji', en, say: `It means: ${en}`, readings, example: list[0],
+        ask: 'How is this kanji read, and what does it mean?', meaning: true }); // several share a reading
       for (const w of list) if (!seen.has(w.th)) { seen.add(w.th); words.push({ id: 'jw:' + w.th, en: w.en, th: w.th, rom: w.rom }); }
     }
     letters.push({ key: `${level}-${n}`.toLowerCase(), title, items: kanji });
     units.push({ key: `${level}-${n}`.toLowerCase(), level, title, items: words });
   }
-  window.LETTERS = { groups: letters };
-  window.COURSE = { units };
+  // After the kana (kana.js) and the spoken course (course.js), which load first.
+  window.LETTERS = { groups: [...((window.LETTERS || {}).groups || []), ...letters] };
+  window.COURSE = { units: [...((window.COURSE || {}).units || []), ...units] };
 })();
