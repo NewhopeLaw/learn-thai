@@ -41,6 +41,8 @@ for (const g of (window.LETTERS || { groups: [] }).groups) for (const it of g.it
   texts.add(it.name);
   if (it.example) texts.add(it.example.th);
 }
+for (const L of (window.HANGUL || { lessons: [] }).lessons) for (const w of L.words) texts.add(w.th);
+for (const j of Object.values((window.HANGUL || { jamo: {} }).jamo)) texts.add(j.name);
 process.stdout.write(JSON.stringify([...texts]));
 """
 

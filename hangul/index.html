@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hangul through words · Learn Korean</title>
+  <meta name="description" content="Learn to read Korean in twelve short lessons: a few letters at a time, read through the most common Korean words.">
+  <link rel="stylesheet" href="../app/style.css?v=1">
+  <link rel="icon" type="image/png" href="../app/icons/icon-192.png">
+  <meta name="theme-color" content="#b5452b">
+  <style>
+    main { padding-bottom: 48px; }
+    .ko { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .top a, .top button.link { font-size: 0.9rem; }
+    .lesson-list { display: grid; gap: 10px; }
+    .lesson {
+      display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; text-align: left;
+      width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .lesson .num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; }
+    .lesson.done .num { background: var(--ok); color: #fff; }
+    .lesson.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .lesson .t { font-weight: 600; line-height: 1.25; }
+    .lesson .jamo { font-size: 1.35rem; letter-spacing: 0.12em; color: var(--accent); }
+    .lesson .score { font-size: 0.8rem; color: var(--muted); text-align: right; white-space: nowrap; }
+    .steps { display: flex; gap: 6px; margin: 4px 0 14px; }
+    .steps button { flex: 1; min-height: 38px; padding: 6px; font-size: 0.9rem; }
+    .steps button[aria-selected="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+    .letter-card { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
+    .glyph {
+      font-size: 64px; line-height: 1; width: 96px; height: 96px; display: grid; place-items: center;
+      border-radius: 16px; background: var(--accent-soft); color: var(--accent); border: none; padding: 0;
+    }
+    .letter-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .letter-card p { margin: 4px 0; }
+    .letter-card .samples { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin-top: 8px; }
+    .chip { min-height: 40px; padding: 4px 12px; font-size: 1.3rem; border-radius: 10px; }
+    .grid { display: grid; gap: 4px; overflow-x: auto; }
+    .grid button { min-height: 44px; padding: 2px; font-size: 1.3rem; border-radius: 8px; }
+    .grid .h { font-size: 1rem; color: var(--muted); display: grid; place-items: center; }
+    .grid .new { background: var(--accent-soft); }
+    .notes { background: var(--surface-2); border-radius: 12px; padding: 4px 14px; margin: 12px 0; }
+    .notes li { margin: 6px 0; }
+    .word {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .word:last-child { border-bottom: none; }
+    .word .w { font-size: 1.7rem; background: none; border: none; padding: 0; min-height: 0; text-align: left; }
+    .word .w mark { background: none; color: var(--accent); }
+    .word .info { color: var(--muted); font-size: 0.95rem; }
+    .word .info b { color: var(--text); font-weight: 600; }
+    .word .said { font-size: 0.85rem; }
+    .word .info[hidden] { display: none; }
+    .q-prompt { text-align: center; margin: 8px 0 4px; color: var(--muted); }
+    .q-big { text-align: center; font-size: 3.4rem; line-height: 1.2; margin: 6px 0 10px; }
+    .q-big button { font-size: inherit; background: none; border: none; padding: 0 8px; min-height: 0; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .options button { min-height: 58px; font-size: 1.15rem; }
+    .options button.ko { font-size: 1.6rem; }
+    .options button.right { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .options button.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .feedback { min-height: 3.2em; text-align: center; margin: 12px 0 4px; }
+    .bar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin: 4px 0 12px; }
+    .bar i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+    .result { text-align: center; }
+    .result .score-big { font-size: 3rem; font-weight: 700; margin: 8px 0 0; }
+    .chart { width: 100%; border-collapse: collapse; }
+    .chart td { padding: 4px; text-align: center; }
+    .chart button { width: 100%; min-height: 56px; padding: 2px; display: grid; place-items: center; line-height: 1.1; }
+    .chart .g { font-size: 1.5rem; }
+    .chart .r { font-size: 0.72rem; color: var(--muted); }
+    .chart .l { font-size: 0.65rem; color: var(--accent); }
+    .hero { text-align: center; margin: 12px 0 4px; }
+    .hero .ko { font-size: 2.6rem; color: var(--accent); letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<script src="../packs/ko/hangul.js?v=1"></script>
+<script src="../packs/ko/audio-manifest.js?v=1"></script>
+<script>
+(() => {
+  'use strict';
+  const H = window.HANGUL, AUDIO = window.AUDIO || {};
+  const LESSONS = H.lessons;
+  const KEY = 'learn-ko-hangul';
+  const PASS = 0.8;
+  const S = Object.assign({ done: {}, voice: 'female' }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+  const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+  const app = document.getElementById('app');
+
+  // ---------- Hangul ----------
+  const I = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.split('');
+  const V = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'.split('');
+  const F = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const SPLIT = { 'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ' };
+  const isVowel = j => V.includes(j);
+  const syl = ch => { const c = ch.codePointAt(0) - 0xAC00; if (c < 0 || c > 11171) return null; return { i: I[Math.floor(c / 588)], v: V[Math.floor(c % 588 / 28)], f: F[c % 28] }; };
+  const make = (i, v, f = '') => String.fromCharCode(0xAC00 + (I.indexOf(i) * 21 + V.indexOf(v)) * 28 + F.indexOf(f));
+  const jamoOf = ch => { const s = syl(ch); return s ? [s.i, s.v, ...(SPLIT[s.f] || s.f)].filter(Boolean) : []; };
+  const knownBy = n => LESSONS.slice(0, n + 1).flatMap(L => L.letters);
+  const lessonOf = j => LESSONS.findIndex(L => L.letters.includes(j));
+
+  // ---------- sound ----------
+  // A recording if the pack has one (packs/ko/audio), otherwise the browser's own Korean voice.
+  let player = null;
+  function say(text) {
+    if (player) { player.pause(); player = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    const id = AUDIO[text];
+    if (id) {
+      player = new Audio(`../packs/ko/audio/${S.voice}/${id}.mp3`);
+      player.play().catch(() => speak(text));
+      return;
+    }
+    speak(text);
+  }
+  function speak(text) {
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 0.8;
+    const v = speechSynthesis.getVoices().filter(v => v.lang && v.lang.replace('_', '-').startsWith('ko'));
+    if (v.length) u.voice = v.find(x => S.voice === 'male' ? /male|injoon|minsu/i.test(x.name) && !/female/i.test(x.name) : /female|sunhi|yuna|heami/i.test(x.name)) || v[0];
+    speechSynthesis.speak(u);
+  }
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  // What to say for a letter: a vowel by itself (아), a consonant by its name (기역).
+  const letterSound = j => H.jamo[j].name;
+
+  // ---------- helpers ----------
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f);
+      else if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  };
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sample = (a, n) => shuffle(a).slice(0, n);
+  const top = (back) => h('div', { class: 'top' },
+    back ? h('button', { class: 'link', on: { click: back } }, '← Lessons') : h('a', { href: '../?l=ko' }, '← Learn Korean app'),
+    h('button', { class: 'link', on: { click: () => { S.voice = S.voice === 'female' ? 'male' : 'female'; save(); render(); } } }, `Voice: ${S.voice === 'female' ? 'SunHi' : 'InJoon'}`));
+  // A word with the syllables that hold this lesson's new letters picked out.
+  function marked(word, fresh) {
+    const span = h('span', { class: 'ko', lang: 'ko' });
+    for (const ch of word) {
+      const isNew = fresh.length && jamoOf(ch).some(j => fresh.includes(j));
+      span.append(isNew ? h('mark', {}, ch) : ch);
+    }
+    return span;
+  }
+
+  // ---------- routing ----------
+  let view = { name: 'home' };
+  const go = v => { view = v; render(); window.scrollTo(0, 0); };
+  window.addEventListener('popstate', () => { view = { name: 'home' }; render(); });
+  function render() {
+    app.replaceChildren();
+    ({ home, lesson, quiz, chart }[view.name])();
+  }
+
+  // ---------- home ----------
+  function nextLesson() { const n = LESSONS.findIndex(L => !S.done[L.key]); return n < 0 ? null : n; }
+  function home() {
+    const next = nextLesson();
+    const doneCount = LESSONS.filter(L => S.done[L.key]).length;
+    app.append(top(),
+      h('header', { class: 'hero' },
+        h('div', { class: 'ko', lang: 'ko' }, '한글'),
+        h('h1', {}, 'Hangul through words'),
+        h('p', { class: 'muted' }, 'Learn to read Korean in twelve short lessons. Each one adds a few letters, and you read them straight away in real, everyday words, the most common ones in the language, using only letters you already know.')),
+      h('div', { class: 'row', style: 'justify-content:center' },
+        h('button', { class: 'primary big', on: { click: () => go({ name: 'lesson', n: next ?? 0, step: 'letters' }) } },
+          next == null ? '↺ Start again from lesson 1' : next === 0 ? '▶ Start lesson 1' : `▶ Continue: lesson ${next + 1}`)),
+      h('p', { class: 'muted small center' }, `${doneCount} of ${LESSONS.length} lessons done · ${LESSONS.reduce((n, L) => n + L.words.length, 0)} words · 40 letters`));
+    const list = h('div', { class: 'lesson-list' });
+    LESSONS.forEach((L, n) => {
+      const best = S.done[L.key];
+      list.append(h('button', { class: 'lesson' + (best ? ' done' : '') + (n === next ? ' next' : ''), on: { click: () => go({ name: 'lesson', n, step: 'letters' }) } },
+        h('span', { class: 'num' }, best ? '✓' : String(n + 1)),
+        h('span', {},
+          h('span', { class: 'jamo ko', lang: 'ko' }, L.letters.length ? L.letters.join(' ') : 'ㅆ ㄶ ㅄ …'), h('br'),
+          h('span', { class: 't' }, L.title)),
+        h('span', { class: 'score' }, best ? `best ${Math.round(best * 100)}%` : `${L.words.length} words`)));
+    });
+    app.append(h('h2', { class: 'section-title', style: 'margin-top:24px' }, 'Lessons'), list,
+      h('div', { class: 'row' },
+        h('button', { class: 'big', on: { click: () => go({ name: 'chart' }) } }, 'All letters'),
+        h('button', { class: 'big', disabled: doneCount ? false : true, on: { click: () => go({ name: 'quiz', review: true }) } }, 'Review words')),
+      h('p', { class: 'muted small' }, 'The words come from the National Institute of Korean Language’s list of the words learners should know first (한국어 학습용 어휘 목록), mostly its basic level. Verbs are shown in their dictionary form, ending in -다. Romanization is the official Revised Romanization, which spells words the way they sound.'),
+      h('p', { class: 'muted small' }, 'Your progress is saved in this browser. Tap any Korean to hear it.'));
+  }
+
+  // ---------- a lesson ----------
+  function lesson() {
+    const n = view.n, L = LESSONS[n], known = knownBy(n);
+    app.append(top(() => go({ name: 'home' })),
+      h('p', { class: 'eyebrow muted small', style: 'margin:0' }, `Lesson ${n + 1} of ${LESSONS.length}`),
+      h('h1', {}, L.title));
+    const steps = [['letters', L.letters.length ? 'New letters' : 'The rules'], ['words', 'Read words'], ['practice', 'Practice']];
+    app.append(h('div', { class: 'steps', role: 'tablist' }, steps.map(([k, t], i) =>
+      h('button', { role: 'tab', 'aria-selected': String(view.step === k), on: { click: () => k === 'practice' ? go({ name: 'quiz', n }) : go({ ...view, step: k }) } }, `${i + 1}. ${t}`))));
+
+    if (view.step === 'letters') {
+      for (const j of L.letters) {
+        const J = H.jamo[j];
+        const samples = isVowel(j)
+          ? [...new Set(['ㅇ', ...known.filter(c => !isVowel(c))])].slice(0, 6).map(c => make(c, j))
+          : [...new Set(known.filter(isVowel))].slice(0, 6).map(v => make(j, v));
+        app.append(h('div', { class: 'card letter-card' },
+          h('button', { class: 'glyph ko', lang: 'ko', 'aria-label': `Hear ${J.name}`, on: { click: () => say(letterSound(j)) } }, j),
+          h('div', {},
+            h('h3', {}, isVowel(j) ? `Vowel · ${J.rom}` : `Consonant · ${J.rom}`),
+            h('p', {}, h('b', {}, 'Sound: '), J.sound),
+            h('p', { class: 'muted small' }, J.shape),
+            isVowel(j) ? null : h('p', { class: 'muted small' }, 'Its name: ', h('span', { class: 'ko', lang: 'ko' }, J.name)),
+            h('div', { class: 'samples' }, samples.map(s => h('button', { class: 'chip ko', lang: 'ko', on: { click: () => say(s) } }, s))))));
+      }
+      if (L.letters.length) app.append(syllableGrid(n));
+      app.append(h('ul', { class: 'notes' }, L.notes.map(t => h('li', {}, t))),
+        h('button', { class: 'primary big', style: 'width:100%', on: { click: () => go({ ...view, step: 'words' }) } }, 'Next: read words →'));
+    }
+
+    if (view.step === 'words') {
+      app.append(h('p', { class: 'muted' }, 'Read each word aloud first, then tap it to hear it and see what it means. The syllables with this lesson’s new letters are in colour.'));
+      const card = h('div', { class: 'card' });
+      for (const w of L.words) {
+        const info = h('div', { class: 'info', hidden: true },
+          h('b', {}, w.rom), ' · ', w.en,
+          w.say ? h('div', { class: 'said' }, 'said ', h('span', { class: 'ko', lang: 'ko' }, `[${w.say}]`)) : null);
+        const btn = h('button', { class: 'w', 'aria-label': `${w.th}: show and hear`, on: { click: () => { info.hidden = false; say(w.th); } } }, marked(w.th, L.letters));
+        card.append(h('div', { class: 'word' }, h('div', {}, btn, info),
+          h('button', { class: 'ghost', 'aria-label': `Hear ${w.rom}`, on: { click: () => say(w.th) } }, '🔊')));
+      }
+      app.append(card,
+        h('div', { class: 'row' },
+          h('button', { class: 'big', on: { click: () => card.querySelectorAll('.info').forEach(e => { e.hidden = false; }) } }, 'Show all'),
+          h('button', { class: 'primary big', on: { click: () => go({ name: 'quiz', n }) } }, 'Practice →')));
+    }
+  }
+
+  // Every consonant known so far against this lesson's new vowels, or the new consonants against every vowel known.
+  function syllableGrid(n) {
+    const L = LESSONS[n], known = knownBy(n);
+    const newV = L.letters.filter(isVowel), newC = L.letters.filter(j => !isVowel(j));
+    let cons = [...new Set(['ㅇ', ...known.filter(j => !isVowel(j))])].filter(c => I.includes(c));
+    let vows = known.filter(isVowel);
+    if (n > 0) {
+      if (newV.length && !newC.length) vows = newV;
+      else if (newC.length && !newV.length) cons = newC;
+    }
+    vows = vows.slice(0, 7);
+    const grid = h('div', { class: 'grid', style: `grid-template-columns: 2.2em repeat(${vows.length}, minmax(2.6em, 1fr))` });
+    grid.append(h('span'), ...vows.map(v => h('span', { class: 'h ko', lang: 'ko' }, v)));
+    for (const c of cons.slice(0, 10)) {
+      grid.append(h('span', { class: 'h ko', lang: 'ko' }, c));
+      for (const v of vows) {
+        const s = make(c, v);
+        grid.append(h('button', { class: 'ko' + (L.letters.includes(c) || L.letters.includes(v) ? ' new' : ''), lang: 'ko', on: { click: () => say(s) } }, s));
+      }
+    }
+    return h('div', { class: 'card' }, h('h2', { class: 'card-title' }, 'Put them together'),
+      h('p', { class: 'muted small' }, 'Consonant down the side, vowel along the top. Tap a syllable to hear it.'), grid);
+  }
+
+  // ---------- practice ----------
+  // Question kinds: a letter's sound, a word's romanization, a word heard (pick the Hangul), a word's meaning.
+  function makeQuestions(n, review) {
+    const pool = review ? LESSONS.filter(L => S.done[L.key]).flatMap(L => L.words) : LESSONS.slice(0, n + 1).flatMap(L => L.words);
+    const mine = review ? sample(pool, 14) : LESSONS[n].words;
+    const qs = [];
+    if (!review) for (const j of LESSONS[n].letters) {
+      const others = sample(knownBy(n).filter(k => k !== j && H.jamo[k].rom !== H.jamo[j].rom), 3);
+      qs.push({ kind: 'letter', prompt: 'What sound does this letter make?', big: j, hear: letterSound(j),
+        answer: H.jamo[j].rom, options: shuffle([j, ...others]).map(k => H.jamo[k].rom), koOptions: false });
+    }
+    const kinds = ['rom', 'hear', 'rom', 'meaning'];
+    const words = sample(mine, Math.min(mine.length, review ? 14 : 10));
+    words.forEach((w, i) => {
+      const kind = kinds[i % kinds.length];
+      const near = shuffle(pool.filter(o => o.th !== w.th)).sort((a, b) => Math.abs(a.th.length - w.th.length) - Math.abs(b.th.length - w.th.length)).slice(0, 6);
+      const pick = (f) => { const out = []; for (const o of near) if (out.length < 3 && f(o) !== f(w) && !out.includes(f(o))) out.push(f(o)); return shuffle([f(w), ...out]); };
+      if (kind === 'rom') qs.push({ kind, prompt: 'How do you read this?', big: w.th, word: w, answer: w.rom, options: pick(o => o.rom) });
+      if (kind === 'hear') qs.push({ kind, prompt: 'Listen. Which word is it?', hear: w.th, word: w, answer: w.th, options: pick(o => o.th), koOptions: true });
+      if (kind === 'meaning') qs.push({ kind, prompt: 'Read it. What does it mean?', big: w.th, word: w, answer: w.en, options: pick(o => o.en) });
+    });
+    return review ? shuffle(qs) : [...qs.slice(0, LESSONS[n].letters.length), ...shuffle(qs.slice(LESSONS[n].letters.length))];
+  }
+  function quiz() {
+    const review = !!view.review, n = view.n;
+    const qs = view.qs || (view.qs = makeQuestions(n, review));
+    view.i = view.i || 0; view.right = view.right || 0;
+    app.append(top(() => go({ name: 'home' })),
+      h('h1', {}, review ? 'Review' : `Lesson ${n + 1} · Practice`));
+    if (view.i >= qs.length) return finish(qs);
+    const q = qs[view.i];
+    app.append(h('div', { class: 'bar' }, h('i', { style: `width:${view.i / qs.length * 100}%` })),
+      h('p', { class: 'q-prompt' }, `${view.i + 1} / ${qs.length} · ${q.prompt}`));
+    const big = h('div', { class: 'q-big ko', lang: 'ko' },
+      q.big ? (q.kind === 'letter' ? h('button', { on: { click: () => say(q.hear) } }, q.big) : q.big)
+        : h('button', { 'aria-label': 'Play again', on: { click: () => say(q.hear) } }, '🔊'));
+    const fb = h('div', { class: 'feedback' });
+    const opts = h('div', { class: 'options' });
+    let answered = false;
+    q.options.forEach(o => opts.append(h('button', { class: q.koOptions ? 'ko' : '', lang: q.koOptions ? 'ko' : null, on: { click: e => {
+      if (answered) return;
+      answered = true;
+      const ok = o === q.answer;
+      if (ok) view.right++;
+      e.currentTarget.classList.add(ok ? 'right' : 'wrong');
+      [...opts.children].forEach(b => { if (b.textContent === q.answer) b.classList.add('right'); });
+      if (q.word) {
+        say(q.word.th);
+        fb.replaceChildren(h('b', {}, ok ? 'Right. ' : 'Not quite. '),
+          h('span', { class: 'ko', lang: 'ko' }, q.word.th), ` · ${q.word.rom} · ${q.word.en}`,
+          q.word.say ? h('span', { class: 'muted small ko', lang: 'ko' }, ` (said ${q.word.say})`) : '');
+      } else {
+        say(q.hear);
+        fb.replaceChildren(h('b', {}, ok ? 'Right. ' : 'Not quite. '), `${q.big} sounds like ${H.jamo[q.big].sound}.`);
+      }
+      next.hidden = false; next.focus();
+    } } }, o)));
+    const next = h('button', { class: 'primary big', style: 'width:100%', hidden: true, on: { click: () => { view.i++; render(); } } }, view.i + 1 < qs.length ? 'Next →' : 'See your score');
+    app.append(big, opts, fb, next);
+    if (q.kind === 'hear') setTimeout(() => say(q.hear), 250);
+  }
+  function finish(qs) {
+    const score = view.right / qs.length, n = view.n, review = !!view.review;
+    const passed = score >= PASS;
+    if (!review && passed) { const L = LESSONS[n]; S.done[L.key] = Math.max(S.done[L.key] || 0, score); save(); }
+    const hasNext = !review && n + 1 < LESSONS.length;
+    app.append(h('div', { class: 'card result' },
+      h('p', { class: 'score-big' }, `${view.right} / ${qs.length}`),
+      h('p', {}, review ? 'Words you missed are worth another look in their lessons.'
+        : passed ? (hasNext ? `Lesson ${n + 1} done. On to the next letters.` : 'You can read every letter of Hangul. 축하해요! (Congratulations!)')
+        : `Get ${Math.ceil(PASS * qs.length)} right to finish the lesson. Read the words again, then have another go.`),
+      h('div', { class: 'row' },
+        h('button', { class: 'big', on: { click: () => go(review ? { name: 'quiz', review: true } : { name: 'quiz', n }) } }, 'Try again'),
+        !review && !passed ? h('button', { class: 'big', on: { click: () => go({ name: 'lesson', n, step: 'words' }) } }, 'Read the words') : null,
+        hasNext && passed ? h('button', { class: 'primary big', on: { click: () => go({ name: 'lesson', n: n + 1, step: 'letters' }) } }, `Lesson ${n + 2} →`) : null,
+        h('button', { class: 'big', on: { click: () => go({ name: 'home' }) } }, 'All lessons'))));
+  }
+
+  // ---------- chart ----------
+  function chart() {
+    app.append(top(() => go({ name: 'home' })), h('h1', {}, 'All 40 letters'),
+      h('p', { class: 'muted' }, 'Tap a letter to hear it. The small number is the lesson that teaches it.'));
+    const table = (title, letters, cols) => {
+      const t = h('table', { class: 'chart' });
+      for (let r = 0; r < letters.length; r += cols) t.append(h('tr', {}, letters.slice(r, r + cols).map(j => h('td', {},
+        h('button', { on: { click: () => say(letterSound(j)) }, 'aria-label': `${j}, ${H.jamo[j].rom}` },
+          h('span', { class: 'g ko', lang: 'ko' }, j), h('span', { class: 'r' }, H.jamo[j].rom), h('span', { class: 'l' }, `L${lessonOf(j) + 1}`))))));
+      return h('div', { class: 'card' }, h('h2', { class: 'card-title' }, title), t);
+    };
+    app.append(
+      table('Plain consonants', ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅎ'], 5),
+      table('With a puff of air', ['ㅋ', 'ㅌ', 'ㅍ', 'ㅊ'], 4),
+      table('Tense (doubled)', ['ㄲ', 'ㄸ', 'ㅃ', 'ㅆ', 'ㅉ'], 5),
+      table('Simple vowels', ['ㅏ', 'ㅓ', 'ㅗ', 'ㅜ', 'ㅡ', 'ㅣ', 'ㅐ', 'ㅔ'], 4),
+      table('Vowels with y', ['ㅑ', 'ㅕ', 'ㅛ', 'ㅠ', 'ㅒ', 'ㅖ'], 3),
+      table('Combined vowels', ['ㅘ', 'ㅙ', 'ㅚ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅢ'], 4),
+      h('ul', { class: 'notes' }, LESSONS[LESSONS.length - 1].notes.map(t => h('li', {}, t))));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
