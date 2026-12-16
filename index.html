@@ -159,6 +159,7 @@
         <p class="muted small" data-if="ja">Each kanji pops up big on screen while you hear one reading and its meaning, then a word that uses it. Its readings are listed under it: on readings in katakana, kun readings in hiragana. Two cards each: <i>How is it read?</i> for reading, <i>Which kanji is this?</i> for writing. The words that use each group are in <b>Words</b> under the same name, as spoken flashcards; once you know a word by ear, <b>Read</b> shows it in kanji to read aloud.</p>
         <p class="card small" data-if="ko"><b>New to Hangul?</b> <a href="hangul/">Hangul through words</a> teaches the alphabet in twelve short lessons, a few letters at a time, each read straight away in common Korean words. The letters here follow the same order.</p>
         <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
+        <p class="muted small" data-if="zh">Each character pops up big on screen while you hear how it is read and what it means, with a word that uses it. Two cards each: <i>How is it read?</i> for reading, <i>Which character is this?</i> for writing (picture it, or trace it in the air). Most of them you will already know by ear from <b>Words</b>. Once you know a phrase by ear, <b>Read</b> shows it in characters to read aloud.</p>
         <p class="muted small" data-if="th">Each letter pops up big on screen while you hear its name, its sound and its class. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see which tones it gives. <b>Tones</b> shows how the spelling decides the tone; <b>Read</b> gives you phrases you already know by ear, in Thai script. The rules are also written up in the <a href="lessons/">reading lessons</a>.</p>
 
         <h2 class="card-title section-title" data-letters="All {many}">All letters</h2>
@@ -226,13 +227,15 @@
       <h1>Train your ear</h1>
       <div class="card">
         <h2 class="card-title">Hear the tone</h2>
-        <p class="small">A word plays, in one of the two voices. Pick its tone, or pick which of two or three look-alike words it was. Then see the spelling that gives that tone.</p>
+        <p class="small" data-if="th">A word plays, in one of the two voices. Pick its tone, or pick which of two or three look-alike words it was. Then see the spelling that gives that tone.</p>
+        <p class="small" data-if="zh">One syllable plays. Pick its tone: high, rising, low or falling. Or pick which of three or four words with the same sound it was (mā, má, mǎ, mà).</p>
         <div id="earToneStats" class="drill-stats"></div>
         <button id="startEarTone" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
       </div>
       <div class="card">
         <h2 class="card-title">Tricky sounds</h2>
-        <p class="small">Pairs that sound alike to an English ear: p and ph, short and long vowels, n and ng, the cut-off k, t, p at the end of a word. Which one did you hear?</p>
+        <p class="small" data-if="th">Pairs that sound alike to an English ear: p and ph, short and long vowels, n and ng, the cut-off k, t, p at the end of a word. Which one did you hear?</p>
+        <p class="small" data-if="zh">Sounds that are hard for an English ear: b and p, z and zh and j, s and sh and x, u and ü, n and ng at the end. Which one did you hear?</p>
         <div id="earSoundStats" class="drill-stats"></div>
         <button id="startEarSound" class="primary wide-btn">▶&nbsp; Start · 20 questions</button>
       </div>
@@ -335,6 +338,9 @@
           <p class="small" data-if="th"><b>Letters › Sounds</b> is flashcards for the sound each letter makes, rather than its name: see the letter, say its sound, turn the card over to check and hear it.</p>
           <p class="small" data-if="th"><b>Letters › Tones</b> shows how the spelling gives the tone: the first consonant is coloured by its class, the tone mark has its own colour, and a dead ending is underlined. Tap any word in the chart to hear it. <b>Letters › Read</b> shows phrases you already know by ear in Thai script: read one aloud, then pick its meaning.</p>
           <p class="small" data-if="th"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one word and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means. Nothing here is rated by you; the app keeps score and brings back what you miss.</p>
+          <p class="small" data-if="zh"><b>Characters</b> is the same kind of flashcards for Chinese characters: each one pops up big on screen while you hear how it is read and what it means. <i>How is it read?</i> trains reading; <i>Which character is this?</i> trains writing. <b>Characters › Read</b> shows phrases you already know by ear in characters only: read one aloud and pick its meaning.</p>
+          <p class="small" data-if="zh"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one syllable and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
+          <p class="small" data-if="zh"><b>Talk</b> is a Pimsleur-style lesson for each unit, with a conversation between Yunxi and Xiaoxiao: first at natural speed, then each line built up from its end, then said by you before you hear it, then the whole conversation again. About 20–30 minutes, no buttons needed.</p>
           <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
           <ol class="small" data-if="th">
             <li><b>Opening conversation</b> between Niwat and Premwadee at natural speed. Just listen.</li>
