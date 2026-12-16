@@ -237,7 +237,10 @@
   function suffixRom(th, rom, piece) {
     const ths = piecesOf(th), roms = rom.split(/(?<=[,.…!?])\s+/);
     const n = piecesOf(piece).length;
-    return ths.length === roms.length && n <= ths.length ? roms.slice(-n).join(' ') : '';
+    if (ths.length === roms.length && n <= ths.length) return roms.slice(-n).join(' ');
+    // Languages romanized word for word (Korean): one romanized word for each word of the text.
+    const words = rom.split(/\s+/).filter(Boolean);
+    return ths.length === words.length && n <= ths.length ? words.slice(-n).join(' ') : '';
   }
   // Romanization of everything the app speaks, by the exact Thai text (both polite forms).
   const ROM_OF = new Map();
