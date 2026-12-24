@@ -1049,6 +1049,21 @@
     await wait(300);
     await en(it.example.en);
   }
+  async function groupTitle(s, it) {
+    if (it.group === s.unit) return;
+    s.unit = it.group;
+    ui.unit.textContent = LETTER_GROUPS[it.group].title;
+    await en(LETTER_GROUPS[it.group].title.replace('·', '.'));
+  }
+  // The start and the end of every letter card.
+  const cardWait = async (s, a) => { if (a.nextAt > Date.now() && s.active.length === 1) await wait(Math.min(a.nextAt - Date.now(), 4000)); };
+  function openGrades(text, folder) {
+    currentText = text; currentFolder = folder;
+    run.canGrade = true;
+    setBar('grade');
+    ui.feedback.textContent = '';
+  }
+  const finishCard = async (s, a) => grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
   // A pack can have cards of its own for its script (packs/zh/write.js: tracing), set as
   // window.LETTER_CARDS = api => ({ handles(it), load(), intro(it), recall(it, dir) }).
   //   handles – is this one taught that way?   load – fetches what the cards need, when a session starts
@@ -1064,11 +1079,8 @@
   const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
 
   async function introLetter(s, it) {
-    if (it.group !== s.unit) {
-      s.unit = it.group;
-      ui.unit.textContent = LETTER_GROUPS[it.group].title;
-      await en(LETTER_GROUPS[it.group].title.replace('·', '.'));
-    }
+    if (await practice.introLetter?.(s, it)) return; // the language has its own card for this one
+    await groupTitle(s, it);
     if (marksItself(it)) { await letterCards().intro(it); return introduced(s, it.id); }
     const v = voiceFolder();
     stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
@@ -1084,13 +1096,11 @@
   }
   async function recallLetter(s, a) {
     const { it, dir } = cardOf(a.id);
-    if (a.nextAt > Date.now() && s.active.length === 1) await wait(Math.min(a.nextAt - Date.now(), 4000));
+    if (await practice.recallLetter?.(s, a, it, dir)) return;
+    await cardWait(s, a);
     if (marksItself(it)) return grade(s, a, await letterCards().recall(it, dir));
     const v = voiceFolder();
-    currentText = it.name; currentFolder = v;
-    run.canGrade = true;
-    setBar('grade');
-    ui.feedback.textContent = '';
+    openGrades(it.name, v);
     const kind = letterKind(it);
     if (dir === 'r') {
       // Reading card: see it, say its name.
@@ -1117,7 +1127,7 @@
       await en(letterSay(it));
       await wait(500);
     }
-    grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
+    await finishCard(s, a);
   }
   const hasNewLetters = g => LETTERS_ALL.some(i => i.group === g && !store.items[i.id]);
   // One group of letters from the list, like startUnit for words.
@@ -3489,12 +3499,17 @@
   }, true);
 
   // ---------- a pack's own practice ----------
-  // A language whose script needs its own kind of practice brings it in a pack file that sets
-  // window.PRACTICE (Korean: packs/ko/spell.js). It gets the drill tools above and gives back what the
-  // app calls: render(), to fill in its screen whenever the tabs are drawn.
+  // A language whose script needs its own kind of practice brings it in a file that sets window.PRACTICE
+  // (Korean: packs/ko/spell.js, Thai: app/thai-practice.js). It gets the tools below and gives back what
+  // the app calls, each optional: render(), to fill in its screens whenever the tabs are drawn, and
+  // introLetter() / recallLetter(), which replace a letter's flashcards and return true for the ones they handled.
   const practice = window.PRACTICE ? window.PRACTICE({
-    $, h, ui, store, DAY, stage, ask, tick, checkpoint, silence, voiceFolder, sayHidden, commit, tally, tallyOf, need,
-    rand, weighted, shuffle, pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
+    $, h, S, ui, store, DAY, stage, ask, en, wait, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
+    commit, tally, tallyOf, need, stored: id => store.items[id], rand, weighted, shuffle,
+    pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
+    LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL, toneCase, toneOption, showWordReveal,
+    showGlyph, stageLetter, groupTitle, introduced, cardWait, openGrades, finishCard,
+    setCurrent: (text, folder = null) => { currentText = text; currentFolder = folder; },
     setSound: text => { currentText = text; }, // what Replay plays; null for nothing
     // Whether a text can be heard here: recorded, or said by a voice of this language on the device. Some
     // browsers list no voices at all but do speak, so only a list without the language counts as no.

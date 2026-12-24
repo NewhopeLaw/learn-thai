@@ -687,3 +687,35 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 #haveLink { margin-top: 12px; }
 #haveLink summary { cursor: pointer; color: var(--accent); }
 #haveLink .row input[type=text] { flex: 1; min-width: 0; }
+
+/* ---------- Thai practice (app/thai-practice.js) ---------- */
+/* Six tabs on the Letters screen: they share a phone's width. */
+html[data-lang="th"] #letters > .seg { gap: clamp(1px, .8vw, 4px); }
+html[data-lang="th"] #letters > .seg button { padding: 6px 2px; font-size: clamp(.66rem, 3.4vw, .95rem); flex: 1 1 auto; }
+.choice .cls-mid, .class-line .cls-mid, .glyph .char.cls-mid { color: var(--listen); }
+.choice .cls-high, .class-line .cls-high, .glyph .char.cls-high { color: var(--grade); }
+.choice .cls-low, .class-line .cls-low, .glyph .char.cls-low { color: var(--speak); }
+.class-line b { font-size: 1.3rem; font-weight: 500; line-height: 1.6; }
+.choices.classes { grid-template-columns: repeat(3, 1fr); }
+.choices.sounds { grid-template-columns: repeat(2, 1fr); }
+.choices.tiles { grid-template-columns: repeat(4, 1fr); }
+.choices.classes .choice, .choices.sounds .choice, .choices.tiles .choice { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 6px 4px; }
+.choices.pair .choice .en { display: block; font-weight: 400; }
+.big-sound { font-size: 1.35rem; line-height: 1.25; }
+.tile-th, .build-word { font-family: "Leelawadee UI", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", system-ui, sans-serif; }
+.tile-th { font-size: 1.8rem; line-height: 1.6; white-space: nowrap; }
+.choices.tiles .choice .en { font-size: .72rem; color: var(--muted); }
+.reveal .build-word { font-size: 4.4rem; line-height: 1.6; }
+.recipe { display: flex; justify-content: center; gap: 6px; }
+.piece { flex: 1 1 0; max-width: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); line-height: 1.25; }
+.piece b { font-size: 1.2rem; }
+.piece b.th-name { font-size: .9rem; line-height: 1.65; }
+.piece small { font-size: .74rem; color: var(--muted); }
+.piece.now { border-color: var(--accent); background: var(--accent-soft); }
+.piece.done { border-color: var(--ok); background: var(--right-bg); }
+.build-level { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border); }
+.build-level .vocab-text { flex: 1; display: flex; flex-direction: column; }
+.build-level.on b { color: var(--accent); }
+.stage.quiet #orb { display: none; }
+.reveal:has(.recipe) { width: 100%; }
+.build-en { margin-bottom: 8px !important; }
