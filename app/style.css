@@ -406,6 +406,74 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .wc-label-inline { color: var(--muted); }
 .wc-usage { color: var(--text); opacity: .85; }
 
+/* ---------- Korean: syllable blocks and spelling (packs/ko/spell.js) ---------- */
+.ko-stage #orb { width: 76px !important; height: 76px !important; font-size: .72rem !important; }
+.ko-stage #orb .icon::before { font-size: 1.2rem !important; }
+.ko-stage .prompt { font-weight: 600; }
+.ko-stage .reveal { width: 100%; }
+.ko-stage :lang(ko), .ko-block text { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+.ko-model { display: flex; gap: 10px; align-items: baseline; justify-content: center; min-height: 2.6rem; }
+.ko-word { font-size: 1.7rem; line-height: 1.4; }
+.ko-word.big { font-size: 3.2rem; line-height: 1.25; }
+.ko-word.small-word { font-size: 1.15rem; }
+.ko-word .diff { color: var(--accent); }
+.ko-word.big .diff { color: var(--ok); }
+.ko-blocks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0; }
+.ko-blocks { --b: min(120px, 21vw); }
+.ko-blocks.many { --b: min(104px, 16vw); }
+.ko-block { position: relative; width: var(--b); aspect-ratio: 1; border: 2px dashed var(--border); border-radius: 14px; background: var(--surface); }
+.ko-block.on { border-color: var(--accent); }
+.ko-block.whole { border-style: solid; border-color: var(--ok); }
+.ko-block svg { display: block; width: 100%; height: 100%; }
+.ko-block text { font-size: 100px; transition: transform .28s ease-out; animation: ko-in .2s ease-out; }
+.ko-block text.first { fill: var(--listen); }
+.ko-block text.vowel { fill: var(--accent); }
+.ko-block text.last { fill: var(--grade); }
+.ko-block.whole svg { visibility: hidden; }
+.whole-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--b) * .74); line-height: 1; }
+@keyframes ko-in { from { opacity: 0; } }
+.ko-hint { min-height: 3em; max-width: 26em; margin: 4px auto 0 !important; font-size: .95rem; }
+.choices.ko-write { margin-top: 4px; }
+.ko-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ko-tile { width: 64px; height: 64px; padding: 0; font-size: 1.9rem; line-height: 1; color: var(--listen); }
+.ko-tile.vowel { color: var(--accent); }
+.ko-tile.no { animation: ko-no .3s; border-color: var(--accent); background: var(--wrong-bg); }
+@keyframes ko-no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ko-cell { width: min(60px, 13vw); aspect-ratio: 1; display: grid; place-items: center; font-size: min(2.4rem, 9vw); line-height: 1; border-bottom: 3px solid var(--border); border-radius: 8px 8px 0 0; background: var(--surface); }
+.ko-cell.on { border-bottom-color: var(--accent); }
+.ko-cell.bad { background: var(--wrong-bg); border-bottom-color: var(--accent); }
+.ko-keys { display: grid; gap: 6px; margin: 0 -8px; }
+.ko-keyrow { display: flex; justify-content: center; gap: 4px; }
+.ko-key { flex: 1 1 0; max-width: 50px; min-width: 0; min-height: 48px; padding: 0; font-size: 1.3rem; line-height: 1; border-radius: 8px; }
+.ko-key.wide { flex-grow: 1.4; max-width: 72px; background: var(--surface-2); }
+.ko-key.wide.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.ko-key.unmet { color: var(--muted); background: none; opacity: .55; }
+.ko-acts { display: flex; gap: 8px; margin-top: 4px; }
+.ko-acts .grow { flex: 1; }
+.ko-acts button:disabled { opacity: .5; cursor: default; }
+.ko-said { font-size: 1.3rem; }
+.ko-change { display: flex; align-items: baseline; justify-content: center; gap: 10px; }
+.ko-change .arrow { color: var(--muted); }
+.ko-why { max-width: 30em; margin: 8px auto 0 !important; }
+.ko-rule { max-width: 30em; margin: 0 auto 12px !important; text-align: left; }
+.ko-examples, .ko-newletters { display: grid; gap: 8px; margin: 8px 0; }
+.ko-newletter { display: grid; grid-template-columns: 56px 64px 1fr; align-items: center; gap: 8px; text-align: left; padding: 6px 12px; }
+.ko-newletter .g { font-size: 2rem; line-height: 1.2; color: var(--accent); }
+.ko-notes { text-align: left; padding-left: 20px; }
+.ko-notes li { margin: 6px 0; }
+/* A small phone: keep the whole keyboard on the screen. */
+@media (max-height: 700px) {
+  .ko-stage #orb { width: 52px !important; height: 52px !important; }
+  .ko-stage #orbLabel { display: none; }
+  .ko-stage .prompt { margin-top: 4px; }
+  .stage.ko-stage { padding-top: 0; }
+  .ko-stage .peek { display: none; }
+  .ko-hint { min-height: 2.9em; font-size: .88rem; line-height: 1.35; }
+  .ko-model { min-height: 0; }
+  .ko-key { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { .ko-block text, .ko-tile.no { transition: none; animation: none; } }
+
 /* ---------- tones: the letters that decide the tone, in colour ---------- */
 :root { --mark: #0a8a5c; --right-bg: #dff3e6; --wrong-bg: #f8dedb; }
 @media (prefers-color-scheme: dark) {

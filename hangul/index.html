@@ -344,6 +344,7 @@
       h('div', { class: 'row' },
         h('button', { class: 'big', on: { click: () => go(review ? { name: 'quiz', review: true } : { name: 'quiz', n }) } }, 'Try again'),
         !review && !passed ? h('button', { class: 'big', on: { click: () => go({ name: 'lesson', n, step: 'words' }) } }, 'Read the words') : null,
+        !review && passed ? h('a', { class: 'link-btn', href: '../?l=ko#letters/spell' }, 'Spell these words') : null,
         hasNext && passed ? h('button', { class: 'primary big', on: { click: () => go({ name: 'lesson', n: n + 1, step: 'letters' }) } }, `Lesson ${n + 2} →`) : null,
         h('button', { class: 'big', on: { click: () => go({ name: 'home' }) } }, 'All lessons'))));
   }
