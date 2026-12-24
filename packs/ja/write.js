@@ -233,10 +233,10 @@
   // ---------- Script › Lookalikes ----------
   const ROUND = 16;
   window.PRACTICE = api => {
-    const { ui, h, $, ask, stage, pickChoice, markChoices, verdict, shuffle, weighted, need, tally, tallyOf, runDrill, drillRound, drillEnd, sayHidden, voiceFolder, stored } = api;
+    const { ui, h, $, ask, stage, pickChoice, markChoices, verdict, shuffle, weighted, need, tally, tallyOf, runDrill, drillRound, drillEnd, sayHidden, voiceFolder, store } = api;
     const trace = tracer(api);
     const key = c => 'al:' + c;
-    const known = c => !!stored(BY_CHAR.get(c).id);
+    const known = c => !!store.items[BY_CHAR.get(c).id];
     const open = () => ALIKE.sets.map(s => ({ ...s, chars: s.chars.filter(known) })).filter(s => s.chars.length > 1);
 
     // The set side by side, each stroke numbered where it starts: that is what tells シ from ツ.
@@ -289,14 +289,14 @@
           if (t.kind === 'write') {
             stage('speak', 'Write it', '');
             ask(`Write ${it.rom} in ${it.kind}`);
-            api.setCurrent(null);
+            api.setSound(null);
             try { ok = wrote(await trace(t.c, { guide: 'none' })); } finally { ui.stageBox.classList.remove('ja-on'); }
           } else {
             const chars = shuffle(t.set.chars);
             const see = t.kind === 'see';
             stage(see ? 'speak' : 'listen', see ? 'Read it' : 'Listen', '');
             ask(see ? 'Which sound is it?' : `Which one is ${it.rom}?`);
-            if (see) api.setCurrent(null), ui.reveal.replaceChildren(h('p', 'ja-big framed', t.c, 'ja')), ui.reveal.hidden = false;
+            if (see) api.setSound(null), ui.reveal.replaceChildren(h('p', 'ja-big framed', t.c, 'ja')), ui.reveal.hidden = false;
             else await sayHidden(it.name, v);
             const got = await pickChoice(chars.map(c => (see ? BY_CHAR.get(c).rom : h('span', 'ja-pick', c, 'ja'))), 'pair');
             ok = chars[got] === t.c;

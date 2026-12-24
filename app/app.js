@@ -3446,7 +3446,7 @@
   function renderDrills() {
     renderTones();
     renderSounds();
-    PRACTICE?.render?.();
+    practice.render?.();
     const et = $('earToneStats');
     et.textContent = '';
     for (const t of TONE_LIST) et.append(statChip(TONE_LABEL[t], 'et:' + t, toneIcon(t)));
@@ -3489,14 +3489,18 @@
     if (b && !b.disabled) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); }
   }, true);
 
-  // ---------- practice of a language's own ----------
-  // A pack can bring practice made for its script: it sets window.PRACTICE to a function, which gets the
-  // tools below and gives back { render }, which draws its home screens.
-  const PRACTICE = window.PRACTICE?.({
-    $, h, S, ui, LETTERS_ALL, tallyOf, tally, need, weighted, shuffle, rand, stored: id => store.items[id],
-    runDrill, drillRound, drillEnd, pickChoice, markChoices, verdict, waitNext, sayHidden, showGlyph,
-    stage, ask, en, wait, tick, checkpoint, voiceFolder, setCurrent: (text, folder = null) => { currentText = text; currentFolder = folder; },
-  });
+  // ---------- a pack's own practice ----------
+  // A language whose script needs its own kind of practice brings it in a pack file that sets
+  // window.PRACTICE (Korean: packs/ko/spell.js, Japanese: packs/ja/write.js). It gets the drill tools above and gives back what the
+  // app calls: render(), to fill in its screen whenever the tabs are drawn.
+  const practice = window.PRACTICE ? window.PRACTICE({
+    $, h, ui, store, DAY, stage, ask, tick, wait, waitNext, checkpoint, silence, voiceFolder, sayHidden, commit, tally, tallyOf, need,
+    rand, weighted, shuffle, pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
+    setSound: text => { currentText = text; }, // what Replay plays; null for nothing
+    // Whether a text can be heard here: recorded, or said by a voice of this language on the device. Some
+    // browsers list no voices at all but do speak, so only a list without the language counts as no.
+    canHear: text => !!AUDIO[text] || !!voices.th || !!(synth && !synth.getVoices().length),
+  }) || {} : {};
 
   // ---------- install & offline ----------
   const AUDIO_CACHE = 'learn-thai-audio-v1'; // must match sw.js
