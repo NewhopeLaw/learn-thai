@@ -2,11 +2,13 @@
 //
 //   Letters › Learn   – the flashcards lead with a letter's sound and class; its name comes after
 //   Letters › Sounds  – "Sound and class": pick both for a consonant, checked by the app
+//                       "Look-alikes": write two letters that are easy to mix up (app/thai-lookalikes.js)
 //   Letters › Build   – put a syllable together from its sounds, then work out its tone
 //   Letters › Tones   – work a word's tone out one step at a time
 //
 // In all of these a wrong pick says why and the question stays up until it is right, but only a first
-// pick counts. Scores are kept like the other drills': "sc:<letter>", "sw:<word>", "rt:<square of the chart>".
+// pick counts. Scores are kept like the other drills': "sc:<letter>", "sw:<word>", "rt:<square of the chart>",
+// "lk:<letter>:<its look-alike>".
 window.PRACTICE = app => {
   const { $, h, S, ui, LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL } = app;
   const { toneCase, toneOption, tallyOf, tally, need, weighted, shuffle, rand } = app;
@@ -179,6 +181,77 @@ window.PRACTICE = app => {
         });
         await drillEnd(right, deck.length, right === deck.length ? 'All of them. Well done.' : 'The letters you missed will come up more often.');
       } finally { paintGlyph(null); }
+    });
+  }
+
+  // ---------- Sounds: look-alikes, written by hand ----------
+  const LOOK = window.LOOKALIKES;
+  const pairKeys = p => [`lk:${p.key}`, `lk:${[...p.key].reverse().join('')}`];
+  const pairStat = p => pairKeys(p).map(tallyOf).reduce((a, t) => ({ n: a.n + t.n, ok: a.ok + t.ok }), { n: 0, ok: 0 });
+  const isNamed = it => `${it.sound} · ${CLASS[it.cls]} class · ${it.word}`;
+  // Two pairs a round: the next untried one, then whatever needs it most.
+  function pickPairs() {
+    const pool = [...LOOK.PAIRS], out = [];
+    while (out.length < 2) {
+      const fresh = pool.find(p => !pairStat(p).n);
+      const p = fresh || weighted(pool, x => pairKeys(x).reduce((n, k) => n + need(k), 0));
+      out.push(pool.splice(pool.indexOf(p), 1)[0]);
+    }
+    return out;
+  }
+  // Each pair: both letters over a guide, then both from memory, in either order.
+  function lookDeck(pair) {
+    return (pair ? [pair] : pickPairs()).flatMap(p => [
+      ...p.letters.map(ch => ({ p, ch, guide: true })),
+      ...shuffle(p.letters).map(ch => ({ p, ch, guide: false })),
+    ]).map(t => ({ ...t, twin: t.p.letters.find(c => c !== t.ch) }));
+  }
+  function startLook(pair) {
+    return quietDrill('Look-alikes', async () => {
+      const deck = lookDeck(pair);
+      const right = await drillRound(deck, async t => {
+        const it = letter(t.ch);
+        let pad = null, done = null, twin = 0;
+        app.setCurrent(null);
+        stage('speak', 'Write it', '');
+        ask(t.guide ? `Trace ${t.ch}, starting at the ${t.ch === 'ก' ? 'bottom left' : 'loop'}` : 'Now write it from memory');
+        const box = h('div', 'look-pad'), show = h('button', 'link', 'Show me how');
+        $('replay').hidden = true; // nothing to hear until it is written
+        ui.reveal.replaceChildren(h('p', 'look-name', isNamed(it)), box, show);
+        ui.reveal.hidden = false;
+        try {
+          pad = LOOK.mount(box, t.ch, t.twin, {
+            guide: t.guide ? 'full' : 'none',
+            onStroke: () => { ui.feedback.textContent = ''; },
+            onTwin: () => { twin++; verdict(false, `That looks like ${t.twin}. ${t.p.note}`); },
+            onMiss: () => { if (!ui.feedback.textContent) verdict(false, 'Not quite. Watch how it goes, then try again'); },
+            onDone: r => { done = r; },
+          });
+          show.onclick = () => (t.guide ? pad.demo() : pad.hint());
+          while (!done) await wait(60);
+          await wait(450);
+        } finally { pad?.destroy(); }
+        const ok = t.guide || (!done.hints && !twin);
+        if (!t.guide) tally(`lk:${t.ch}${t.twin}`, ok);
+        return { ok };
+      }, async (t, res) => {
+        const it = letter(t.ch);
+        stage('listen', 'Listen');
+        verdict(res.ok, res.ok ? (t.guide ? 'Good' : 'From memory. Well done') : `That is ${t.ch}. It comes back in a later round`);
+        ask(t.p.note);
+        const row = h('div', 'look-row');
+        for (const ch of t.p.letters) {
+          const x = letter(ch), c = h('div', 'look-letter' + (ch === t.ch ? ' on' : ''));
+          c.append(h('span', 'tile-th cls-' + x.cls, ch, 'th'), h('b', null, x.sound), h('small', null, `${CLASS[x.cls]} class`));
+          row.append(c);
+        }
+        ui.reveal.replaceChildren(row, h('p', 'rom', `${it.rom} · ${it.word}`));
+        const v = voiceFolder();
+        await sayHidden(saidOf(it), v);
+        await wait(300);
+        await sayHidden(it.name, v);
+      });
+      await drillEnd(right, deck.length, right === deck.length ? 'All of them. Well done.' : 'The letters you missed will come up again.');
     });
   }
 
@@ -406,6 +479,15 @@ window.PRACTICE = app => {
     $('soundClassStats').textContent = tried.length
       ? `${tried.length} of ${inUse.length} letters started · ${Math.round((sum.ok / sum.n) * 100)}% right first time`
       : 'The app checks your answer · a few new letters each round';
+    const pairs = $('lookList');
+    pairs.textContent = '';
+    for (const p of LOOK.PAIRS) {
+      const t = pairStat(p), b = h('button', 'look-pair');
+      b.append(h('span', 'tile-th', p.letters.join(' '), 'th'), h('small', null, t.n ? `${Math.round((t.ok / t.n) * 100)}%` : 'new'));
+      b.setAttribute('aria-label', `Practise ${p.letters.join(' and ')}`);
+      b.onclick = () => startLook(p);
+      pairs.append(b);
+    }
     const next = nextLevel();
     $('buildNext').textContent = next ? next.title : 'All four steps, mixed';
     const list = $('buildLevels');
@@ -425,6 +507,7 @@ window.PRACTICE = app => {
     }
   }
   $('startSoundClass').onclick = startSoundClass;
+  $('startLook').onclick = () => startLook();
   $('startBuild').onclick = () => startBuild();
   $('startToneSteps').onclick = startToneSteps;
   return { render, introLetter, recallLetter };
