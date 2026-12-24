@@ -406,6 +406,29 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .wc-label-inline { color: var(--muted); }
 .wc-usage { color: var(--text); opacity: .85; }
 
+/* ---------- Japanese: tracing kana and kanji (packs/ja/write.js) ---------- */
+.ja-trace { display: flex; justify-content: center; gap: 8px; margin: 8px auto; }
+.ja-cell { width: min(300px, 78vw, 46vh); aspect-ratio: 1; }
+.ja-trace.pair .ja-cell { width: min(240px, 43vw, 46vh); }
+.ja-above { text-align: center; }
+.ja-big { margin: 4px 0; font-size: 6.5rem; line-height: 1.25; }
+.ja-word { margin: 4px 0; font-size: 2.8rem; line-height: 1.3; }
+.ja-word .mark { color: var(--accent); }
+.ja-word .blank { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; border: 2px dashed var(--accent); border-radius: 8px; }
+.ja-pick { font-size: 2.4rem; line-height: 1.2; }
+.ja-compare { display: flex; justify-content: center; gap: 10px; margin: 8px 0; }
+.ja-compare div { flex: 0 1 130px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-align: center; }
+.ja-compare .on { border-color: var(--accent); }
+.ja-compare svg { display: block; width: 100%; }
+.ja-compare path { fill: var(--text); opacity: .75; }
+.ja-compare circle { fill: var(--accent); }
+.ja-compare text { fill: var(--accent-text); font: 700 80px system-ui, sans-serif; text-anchor: middle; }
+.ja-set { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.ja-set.off { opacity: .55; }
+.ja-set-chars { flex: none; width: 5.6rem; font-size: 1.5rem; line-height: 1.3; }
+.ja-set .small { flex: 1; }
+.ja-set b.small { flex: none; }
+
 /* ---------- tones: the letters that decide the tone, in colour ---------- */
 :root { --mark: #0a8a5c; --right-bg: #dff3e6; --wrong-bg: #f8dedb; }
 @media (prefers-color-scheme: dark) {
