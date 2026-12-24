@@ -7,23 +7,28 @@
 //          reading card: pick how a word written with it is read; the word changes from review to review.
 //          writing card: write the kanji missing from a word, from memory. A miss goes back to the parts.
 //
-// Tracing is app/trace.js; shapes are packs/ja/strokes.json, fetched when a session first needs them.
+// Tracing is app/trace.js; the shapes are packs/ja/strokes.js, fetched when a session first needs them
+// because it is large. Without it the app falls back to its listening cards.
 (() => {
-  const SRC = document.currentScript?.src || '';
-  let shapes = null, loading = null;
-  const load = () => loading ||= fetch(new URL('strokes.json' + (SRC.split('?')[1] ? '?' + SRC.split('?')[1] : ''), SRC))
-    .then(r => { if (!r.ok) throw new Error('strokes ' + r.status); return r.json(); })
-    .then(d => { shapes = d; })
-    .catch(e => { loading = null; console.warn(e); }); // offline before it was ever saved: the listening cards are used
+  'use strict';
+  const V = document.currentScript?.src.split('?')[1];
+  let loading = null;
+  const load = () => (window.STROKES ? Promise.resolve() : (loading ??= new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = 'packs/ja/strokes.js' + (V ? '?' + V : '');
+    s.onload = done;
+    s.onerror = () => { loading = null; s.remove(); fail(new Error('strokes did not load')); };
+    document.body.appendChild(s);
+  })));
 
   const PARTS = window.KANJI_PARTS, READ = window.JA_READ, ALIKE = window.LOOKALIKES;
-  const has = it => !!shapes && [...it.th].every(c => shapes[c]);
+  const has = it => !!window.TRACE && !!window.STROKES && [...it.th].every(c => STROKES[c]);
   const SIGNS = { っ: 'It doubles the next sound', ッ: 'It doubles the next sound', ー: 'It makes the vowel before it long' };
   const SIGN_WRONG = ['It is read tsu', 'It is read ichi', 'It makes the word a question', ...Object.values(SIGNS)];
   const KANA = window.LETTERS.groups.flatMap(g => g.items).filter(i => i.kind !== 'kanji');
   const BY_CHAR = new Map(KANA.map(i => [i.th, i]));
   // A slip or two is still knowing it; a long kanji is allowed a few more.
-  const wrote = r => !r.hints && r.misses <= 1 + Math.floor(r.strokes / 6);
+  const wrote = r => !r.hints && r.misses <= 1 + Math.floor(r.strokes / 4);
 
   // ---------- tracing, shared by the cards and the drill ----------
   const tracer = api => {
@@ -32,39 +37,28 @@
     async function trace(text, { guide, only, done, demo } = {}) {
       const row = h('div', 'ja-trace' + ([...text].length > 1 ? ' pair' : ''));
       const cells = [...text].map(() => { const c = h('div', 'ja-cell'); row.append(c); return c; });
-      const help = h('button', 'link', 'Show me the next stroke');
+      const help = h('button', 'choice ja-help', demo ? 'Watch again' : 'Show me the next stroke');
       ui.reveal.replaceChildren(row, help);
       ui.reveal.hidden = false;
+      ui.stageBox.classList.add('ja-on');
       const total = { misses: 0, hints: 0, strokes: 0 }, open = [];
       try {
         for (const [k, c] of [...text].entries()) {
           let res = null;
-          const t = TRACE.mount(cells[k], { ...shapes[c], guide, only, done, hintAfter: guide === 'none' ? 3 : 2, onDone: r => { res = r; } });
+          const t = TRACE.mount(cells[k], { ...STROKES[c], guide, only, done, hintAfter: guide === 'none' ? 3 : 2, onDone: r => { res = r; } });
           open.push(t);
-          help.onclick = () => t.hint();
+          help.onclick = () => (demo ? t.demo() : t.hint());
           if (demo) t.demo();
           while (!res) { checkpoint(); await tick(50); }
           total.misses += res.misses; total.hints += res.hints;
-          total.strokes += only ? only.length : shapes[c].strokes.length;
+          total.strokes += only ? only.length : STROKES[c].strokes.length;
         }
         help.hidden = true;
         await wait(500);
-      } finally { open.forEach(t => t.destroy()); }
+      } catch (e) { open.forEach(t => t.destroy()); throw e; } // done: the ink stays up until the next screen
       return total;
     }
-    // Part by part, each inked on top of the ones before, then the whole.
-    async function traceParts(c) {
-      const parts = PARTS[c];
-      if (!parts) return;
-      const done = [];
-      for (const [k, p] of parts.entries()) {
-        api.stage('speak', 'Trace', '');
-        api.ask(`Part ${k + 1} of ${parts.length}: ${p.name}`);
-        await trace(c, { guide: 'full', only: p.strokes, done: [...done] });
-        done.push(...p.strokes);
-      }
-    }
-    return { trace, traceParts };
+    return trace;
   };
   // A word with one kanji marked, or left out as an empty box.
   const wordLine = (api, word, c, blank) => {
@@ -75,166 +69,180 @@
 
   // ---------- the cards ----------
   window.LETTER_CARDS = api => {
-    const { ui, h, ask, stage, say, voiceFolder, pickChoice, markChoices, verdict, waitNext, shuffle, wait, clearDrill, store } = api;
-    const { trace, traceParts } = tracer(api);
-    const seen = it => !!store.items[it.id];
-    const above = node => { const box = h('div', 'ja-above'); box.append(...[].concat(node)); ui.stageBox.querySelector('.ja-above')?.remove(); ui.reveal.before(box); };
-    const clean = () => { ui.stageBox.querySelector('.ja-above')?.remove(); clearDrill(); };
-    const big = it => h('p', 'ja-big', it.th, 'ja');
+    const { ui, h, PAUSE, ask, stage, showGlyph, hideLyric, sayHidden, voiceFolder, pickChoice, markChoices, verdict, waitNext, shuffle, wait, clearDrill, stored, setCurrent } = api;
+    const trace = tracer(api);
+    const seen = it => !!stored(it.id);
+    const en = it => it.en.replace(/;/g, ',');
+    const dropAbove = () => ui.stageBox.querySelector('.ja-above')?.remove();
+    const above = node => { const box = h('div', 'ja-above'); box.append(node); dropAbove(); ui.reveal.before(box); };
+    const clean = () => { dropAbove(); clearDrill(); ui.stageBox.classList.remove('ja-on'); };
+    // One screen: what is asked, a line under it, and the character or word (or nothing) above the pad.
+    function face(kind, title, sub, node) {
+      showGlyph(null);
+      stage(kind, '', '', '');
+      hideLyric();
+      ui.feedback.textContent = ''; ui.reveal.hidden = true; ui.choices.hidden = true;
+      ui.stageBox.classList.add('ja-on');
+      ask(title); ui.peek.textContent = sub || '';
+      if (node) above(node); else dropAbove();
+    }
+    // The kana in the square it is written in, so that small っ looks small.
+    const big = it => h('p', 'ja-big framed', it.th, 'ja');
+
+    // A pause starts a card again (step in app/app.js). Each finished part of it is kept, so that it goes on
+    // where it was: `part` gives back what it gave the first time.
+    let going = null;
+    const card = (kind, fn) => async it => {
+      const at = going?.id === it.id && going.kind === kind ? going : (going = { id: it.id, kind, done: [], v: voiceFolder() });
+      let i = 0;
+      const part = async f => { const k = i++; if (!(k in at.done)) at.done[k] = await f(); return at.done[k]; };
+      clean();
+      try { const r = await fn(it, part, at.v); going = null; return r; }
+      catch (e) { if (e !== PAUSE) going = null; throw e; }
+      finally { clean(); }
+    };
 
     // The words a kanji is tested in: ones whose other kanji have been met, a different one each time.
     function wordFor(it, cid) {
-      const words = READ.words(it.th), met = w => [...w.th].every(c => !READ.KANJI.has(c) || c === it.th || seen(READ.KANJI.get(c)));
-      const list = words.filter(met);
-      const from = list.length ? list : [it.example];
-      return from[(store.items[cid]?.reps || 0) % from.length];
-    }
-
-    async function introKana(it) {
-      const v = voiceFolder();
-      stage('listen', 'Listen', '');
-      above(big(it));
-      ask(it.rom);
-      ui.peek.textContent = it.say + '.';
-      await say(it.name, v);
-      await wait(1200);
-      ui.stageBox.querySelector('.ja-above')?.remove();
-      stage('speak', 'Trace', '');
-      ask(`${it.rom}: watch, then trace it`);
-      await trace(it.th, { guide: 'full', demo: true });
-      await say(it.name, v);
-      ask(`${it.rom}: once more, with less help`);
-      await trace(it.th, { guide: 'faint' });
-      await inWord(it, it.example, v);
-    }
-    async function introKanji(it) {
-      const v = voiceFolder();
-      stage('listen', 'Listen', '');
-      above(big(it));
-      ask(it.en);
-      ui.peek.textContent = it.readings;
-      await say(it.name, v);
-      await wait(1200);
-      ui.stageBox.querySelector('.ja-above')?.remove();
-      ui.peek.textContent = '';
-      await traceParts(it.th);
-      stage('speak', 'Trace', '');
-      ask(`${it.en}: the whole kanji`);
-      await trace(it.th, { guide: 'full', demo: !PARTS[it.th] });
-      ask(`${it.en}: once more, with less help`);
-      await trace(it.th, { guide: 'faint' });
-      await inWord(it, it.example, v);
+      const met = w => [...w.th].every(c => !READ.KANJI.has(c) || c === it.th || seen(READ.KANJI.get(c)));
+      const list = READ.words(it.th).filter(met), from = list.length ? list : [it.example];
+      return from[(stored(cid)?.reps || 0) % from.length];
     }
     async function inWord(it, word, v) {
-      clean();
-      stage('listen', 'In a word', '');
-      above(wordLine(api, word, it.th));
-      ask(`${word.rom} · ${word.en}`);
-      await say(word.th, v);
+      face('listen', `${word.rom} · ${word.en}`, it.kind === 'kanji' ? `${it.th}: ${en(it)} · ${it.readings}` : '', wordLine(api, word, it.th));
+      setCurrent(word.th, v);
+      await sayHidden(word.th, v);
       await waitNext();
-      clean();
+    }
+
+    const introKana = card('intro', async (it, part, v) => {
+      await part(async () => {
+        face('listen', it.rom, it.say + '.', big(it));
+        setCurrent(it.name, v);
+        await sayHidden(it.name, v);
+        await wait(1200);
+      });
+      await part(async () => { face('write', `${it.rom}: trace it`); await trace(it.th, { guide: 'full', demo: true }); await sayHidden(it.name, v); });
+      await part(async () => { face('write', `${it.rom}: once more, on a fainter guide`); await trace(it.th, { guide: 'faint' }); });
+      await part(() => inWord(it, it.example, v));
+    });
+    const introKanji = card('intro', async (it, part, v) => {
+      await part(async () => {
+        face('listen', en(it), it.readings, big(it));
+        setCurrent(it.name, v);
+        await sayHidden(it.name, v);
+        await wait(1200);
+      });
+      await build(it, part);
+      await part(async () => { face('write', `${en(it)}: once more, on a fainter guide`); await trace(it.th, { guide: 'faint' }); });
+      await part(() => inWord(it, it.example, v));
+    });
+    // Its parts one after another, each inked on top of the ones before, then the whole.
+    async function build(it, part, missed) {
+      const parts = PARTS[it.th] || [];
+      for (const [k, p] of parts.entries()) await part(async () => {
+        face('write', `Part ${k + 1} of ${parts.length}: ${p.name}`, missed);
+        await trace(it.th, { guide: 'full', only: p.strokes, done: parts.slice(0, k).flatMap(x => x.strokes), demo: true });
+      });
+      await part(async () => { face('write', `${en(it)}: ${parts.length ? 'now the whole kanji' : 'trace it'}`); await trace(it.th, { guide: 'full', demo: true }); });
     }
 
     // See it, pick the sound. The wrong answers are its lookalikes first, then kana already met.
-    async function readKana(it) {
-      const v = voiceFolder(), sign = SIGNS[it.th];
-      stage('speak', 'Read it', '');
-      above(big(it));
-      ask(sign ? 'What does this sign do?' : 'Which sound is it?');
-      let options;
-      if (sign) options = [sign, ...shuffle(SIGN_WRONG.filter(x => x !== sign)).slice(0, 3)];
-      else {
+    const readKana = card('read', async (it, part, v) => {
+      const sign = SIGNS[it.th], answer = sign || it.rom;
+      const options = await part(() => {
+        if (sign) return shuffle([sign, ...shuffle(SIGN_WRONG.filter(x => x !== sign)).slice(0, 3)]);
         const near = (ALIKE.of(it.th)?.chars || []).map(c => BY_CHAR.get(c));
         const same = KANA.filter(k => k.kind === it.kind && !SIGNS[k.th]);
-        const pool = [...near, ...shuffle(same.filter(seen)), ...shuffle(same)].filter(Boolean).map(k => k.rom);
-        options = [...new Set([it.rom, ...pool])].slice(0, 4);
-      }
-      const answer = options[0], t0 = Date.now();
-      options = shuffle(options);
-      const got = await pickChoice(options, sign ? 'list' : 'pair');
-      const ok = options[got] === answer, slow = Date.now() - t0 > 5000;
+        const pool = [...near, ...shuffle(same.filter(seen)), ...shuffle(same)].map(k => k.rom);
+        return shuffle([...new Set([it.rom, ...pool])].slice(0, 4));
+      });
+      face('speak', sign ? 'What does this sign do?' : 'Which sound is it?', '', big(it));
+      setCurrent(null); // Replay would give it away
+      const { got, slow } = await part(async () => { const t0 = Date.now(); return { got: await pickChoice(options, sign ? 'list' : 'pair'), slow: Date.now() - t0 > 5000 }; });
+      if (ui.choices.hidden) return options[got] === answer; // paused after the answer: it has been seen
+      const ok = options[got] === answer;
       markChoices(options.indexOf(answer), got);
       verdict(ok, ok ? (slow ? 'Right. Next time, try to know it at a glance' : 'Right') : sign ? 'Not quite' : `This is ${it.rom}`);
-      await say(it.name, v);
-      if (!ok) { ui.peek.textContent = ALIKE.of(it.th)?.tip || it.say + '.'; await waitNext(); } else await wait(400);
+      setCurrent(it.name, v);
+      if (!ok) ui.peek.textContent = ALIKE.of(it.th)?.tip || it.say + '.';
+      await sayHidden(it.name, v);
+      if (ok) await wait(300); else await waitNext();
       return ok;
-    }
-    async function writeKana(it) {
-      const v = voiceFolder();
-      stage('speak', 'Write it', '');
-      ask(`Write ${it.rom} in ${it.kind}`);
-      const sound = say(it.name, v).catch(() => {});
-      const r = await trace(it.th, { guide: 'none' });
-      await sound;
-      const ok = wrote(r);
-      verdict(ok, ok ? 'Right' : 'Not yet. Trace it once more');
-      if (!ok) await trace(it.th, { guide: 'full', demo: true }); else await wait(500);
-      return ok;
-    }
-    async function readKanji(it) {
-      const v = voiceFolder(), word = wordFor(it, it.id + '~r'), o = READ.options(word);
-      stage('speak', 'Read the word', '');
-      above(wordLine(api, word, it.th));
-      ask('How is this word read?');
-      const options = shuffle([o.right, ...o.wrong]);
-      const got = await pickChoice(options, 'pair');
-      const ok = options[got] === o.right;
-      markChoices(options.indexOf(o.right), got);
+    });
+    const readKanji = card('read', async (it, part, v) => {
+      const { word, options, right } = await part(() => {
+        const w = wordFor(it, it.id + '~r'), o = READ.options(w);
+        return { word: w, options: shuffle([o.right, ...o.wrong]), right: o.right };
+      });
+      face('speak', 'How is this word read?', '', wordLine(api, word, it.th));
+      setCurrent(null);
+      const got = await part(() => pickChoice(options, 'pair'));
+      const ok = options[got] === right;
+      if (ui.choices.hidden) return ok;
+      markChoices(options.indexOf(right), got);
       verdict(ok, ok ? 'Right' : `Here it is read ${word.rom}`);
       ask(`${word.rom} · ${word.en}`);
-      ui.peek.textContent = `${it.th}: ${it.en} · ${it.readings}`;
-      await say(word.th, v);
+      ui.peek.textContent = `${it.th}: ${en(it)} · ${it.readings}`;
+      setCurrent(word.th, v);
+      await sayHidden(word.th, v);
       await waitNext();
       return ok;
-    }
-    async function writeKanji(it) {
-      const v = voiceFolder(), word = wordFor(it, it.id);
-      stage('speak', 'Write it', '');
-      above(wordLine(api, word, it.th, true));
-      ask(`${word.rom} · ${word.en}`);
-      ui.peek.textContent = `Write the missing kanji: ${it.en}`;
-      const sound = say(word.th, v).catch(() => {});
-      const r = await trace(it.th, { guide: 'none' });
-      await sound;
-      const ok = wrote(r);
-      above(wordLine(api, word, it.th));
-      verdict(ok, ok ? 'Right' : PARTS[it.th] ? 'Not yet. Back to its parts' : 'Not yet. Trace it once more');
-      if (ok) { await wait(900); return ok; }
-      await wait(900);
-      ui.peek.textContent = '';
-      await traceParts(it.th);
-      ask('Now the whole kanji');
-      await trace(it.th, { guide: 'faint' });
-      return ok;
-    }
+    });
 
-    const run = fn => async (...a) => { clean(); try { return await fn(...a); } finally { clean(); } };
+    const writeKana = card('write', async (it, part, v) => {
+      const ok = await part(async () => {
+        face('write', `Write ${it.rom} in ${it.kind}`);
+        setCurrent(it.name, v);
+        sayHidden(it.name, v).catch(() => {}); // goes on while the hand works
+        const good = wrote(await trace(it.th, { guide: 'none' }));
+        verdict(good, good ? 'Right' : 'Not yet. Trace it once more');
+        await wait(900);
+        return good;
+      });
+      if (!ok) await part(async () => { face('write', `${it.rom}: trace it`); await trace(it.th, { guide: 'full', demo: true }); });
+      return ok;
+    });
+    const writeKanji = card('write', async (it, part, v) => {
+      const word = await part(() => wordFor(it, it.id));
+      const ok = await part(async () => {
+        face('write', `${word.rom} · ${word.en}`, `Write the missing kanji: ${en(it)}`, wordLine(api, word, it.th, true));
+        setCurrent(word.th, v);
+        sayHidden(word.th, v).catch(() => {});
+        const good = wrote(await trace(it.th, { guide: 'none' }));
+        above(wordLine(api, word, it.th));
+        verdict(good, good ? 'Right' : PARTS[it.th] ? 'Not yet. Back to its parts' : 'Not yet. Trace it once more');
+        await wait(1200);
+        return good;
+      });
+      if (!ok) await build(it, part);
+      return ok;
+    });
+
     return {
       load,
-      handles: it => has(it),
-      intro: run(it => (it.kind === 'kanji' ? introKanji(it) : introKana(it))),
-      recall: run(async (it, dir) => {
-        const card = it.kind === 'kanji' ? (dir === 'r' ? readKanji : writeKanji) : dir === 'r' ? readKana : writeKana;
-        return (await card(it)) ? 'good' : 'again';
-      }),
+      handles: has,
+      intro: it => (it.kind === 'kanji' ? introKanji : introKana)(it),
+      recall: async (it, dir) => {
+        const ask = it.kind === 'kanji' ? (dir === 'r' ? readKanji : writeKanji) : dir === 'r' ? readKana : writeKana;
+        return (await ask(it)) ? 'good' : 'again';
+      },
     };
   };
 
   // ---------- Script › Lookalikes ----------
   const ROUND = 16;
-  const former = window.PRACTICE;
   window.PRACTICE = api => {
-    const before = former?.(api);
-    const { ui, h, $, ask, stage, pickChoice, markChoices, verdict, shuffle, weighted, need, tally, tallyOf, runDrill, drillRound, drillEnd, sayHidden, voiceFolder, store } = api;
-    const { trace } = tracer(api);
+    const { ui, h, $, ask, stage, pickChoice, markChoices, verdict, shuffle, weighted, need, tally, tallyOf, runDrill, drillRound, drillEnd, sayHidden, voiceFolder, stored } = api;
+    const trace = tracer(api);
     const key = c => 'al:' + c;
-    const known = c => !!store.items[BY_CHAR.get(c).id];
+    const known = c => !!stored(BY_CHAR.get(c).id);
     const open = () => ALIKE.sets.map(s => ({ ...s, chars: s.chars.filter(known) })).filter(s => s.chars.length > 1);
 
     // The set side by side, each stroke numbered where it starts: that is what tells シ from ツ.
     const NS = 'http://www.w3.org/2000/svg';
     function numbered(c) {
-      const d = shapes[c], svg = document.createElementNS(NS, 'svg');
+      const d = STROKES[c], svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', '0 0 1024 1024');
       svg.setAttribute('role', 'img');
       svg.setAttribute('aria-label', c);
@@ -266,8 +274,8 @@
       const sets = open();
       if (!sets.length) return alert('Learn a few kana first. Lookalikes open up as you meet them.');
       return runDrill('Lookalikes', async () => {
-        await load();
-        if (!shapes) { ask('The stroke shapes could not be loaded. Check your connection and try again.'); await api.waitNext('Done'); return; }
+        await load().catch(() => {});
+        if (!window.STROKES) { ask('The stroke shapes could not be loaded. Check your connection and try again.'); await api.waitNext('Done'); return; }
         const pool = sets.flatMap(set => set.chars.map(c => ({ set, c })));
         const trials = [];
         while (trials.length < ROUND) {
@@ -281,13 +289,14 @@
           if (t.kind === 'write') {
             stage('speak', 'Write it', '');
             ask(`Write ${it.rom} in ${it.kind}`);
-            ok = wrote(await trace(t.c, { guide: 'none' }));
+            api.setCurrent(null);
+            try { ok = wrote(await trace(t.c, { guide: 'none' })); } finally { ui.stageBox.classList.remove('ja-on'); }
           } else {
             const chars = shuffle(t.set.chars);
             const see = t.kind === 'see';
             stage(see ? 'speak' : 'listen', see ? 'Read it' : 'Listen', '');
             ask(see ? 'Which sound is it?' : `Which one is ${it.rom}?`);
-            if (see) ui.reveal.replaceChildren(h('p', 'ja-big', t.c, 'ja')), ui.reveal.hidden = false;
+            if (see) api.setCurrent(null), ui.reveal.replaceChildren(h('p', 'ja-big framed', t.c, 'ja')), ui.reveal.hidden = false;
             else await sayHidden(it.name, v);
             const got = await pickChoice(chars.map(c => (see ? BY_CHAR.get(c).rom : h('span', 'ja-pick', c, 'ja'))), 'pair');
             ok = chars[got] === t.c;
@@ -305,7 +314,6 @@
     }
 
     function render() {
-      before?.render?.();
       const list = $('alikeList');
       if (!list) return;
       const sets = open();
@@ -321,6 +329,6 @@
       }
     }
     if ($('startAlike')) $('startAlike').onclick = start;
-    return { ...before, render };
+    return { render };
   };
 })();

@@ -1058,7 +1058,8 @@
   let ownCards;
   const letterCards = () => (ownCards ??= window.LETTER_CARDS?.({
     S, L, ui, $, h, LETTERS_ALL, PAUSE, stage, showGlyph, hideLyric, ask, clearDrill, pickChoice, markChoices, verdict, waitNext,
-    sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
+    sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, stored: id => store.items[id],
+    setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
   }) || null);
   const marksItself = it => !!it.letter && !S.handsFree && !!letterCards()?.handles(it);
   const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } }; // offline: the plain cards do
@@ -3445,6 +3446,7 @@
   function renderDrills() {
     renderTones();
     renderSounds();
+    PRACTICE?.render?.();
     const et = $('earToneStats');
     et.textContent = '';
     for (const t of TONE_LIST) et.append(statChip(TONE_LABEL[t], 'et:' + t, toneIcon(t)));
@@ -3486,6 +3488,15 @@
     const b = choiceBtns[+e.key - 1];
     if (b && !b.disabled) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); }
   }, true);
+
+  // ---------- practice of a language's own ----------
+  // A pack can bring practice made for its script: it sets window.PRACTICE to a function, which gets the
+  // tools below and gives back { render }, which draws its home screens.
+  const PRACTICE = window.PRACTICE?.({
+    $, h, S, ui, LETTERS_ALL, tallyOf, tally, need, weighted, shuffle, rand, stored: id => store.items[id],
+    runDrill, drillRound, drillEnd, pickChoice, markChoices, verdict, waitNext, sayHidden, showGlyph,
+    stage, ask, en, wait, tick, checkpoint, voiceFolder, setCurrent: (text, folder = null) => { currentText = text; currentFolder = folder; },
+  });
 
   // ---------- install & offline ----------
   const AUDIO_CACHE = 'learn-thai-audio-v1'; // must match sw.js

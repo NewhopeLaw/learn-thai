@@ -1,4 +1,4 @@
-packs/ja/strokes.json: stroke shapes for hiragana, katakana and kanji.
+packs/ja/strokes.js: stroke shapes for hiragana, katakana and kanji.
 
 Source: @k1low/hanzi-writer-data-jp 0.8.0 (https://github.com/k1LoW/hanzi-writer-data-jp), derived from
 AnimCJK, Copyright 2016-2019 Francois Mizessyn (https://github.com/parsimonhi/animCJK), and Make Me a Hanzi
@@ -9,5 +9,5 @@ Changed on 2026-12-24 by tools/build_ja_strokes.js: only the characters this cou
 file, and strokes the source splits for animation are joined again. Which pieces belong together comes from
 @k1low/kakitori-data 0.10.1 (MIT, https://github.com/k1LoW/kakitori).
 
-You may redistribute and modify strokes.json under the GNU Lesser General Public License, version 3 or later
+You may redistribute and modify strokes.js under the GNU Lesser General Public License, version 3 or later
 (LGPL.txt), and the Arphic Public License (ARPHICPL.TXT). The rest of this site is not covered by them.

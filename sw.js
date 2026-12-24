@@ -30,7 +30,7 @@ const SHELL = [
   'packs/ja/readings.js',
   'packs/ja/lookalikes.js',
   'packs/ja/write.js',
-  'packs/ja/strokes.json',
+  'packs/ja/strokes.js',
   'packs/ja/audio-manifest.js',
   'packs/ko/course.js',
   'packs/ko/dialogues.js',
