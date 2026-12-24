@@ -314,6 +314,8 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .glyph[data-stage="speak"] .label::before { content: "🗣️ "; }
 .glyph[data-stage="grade"] { --c: var(--grade); }
 .glyph[data-stage="grade"] .label::before { content: "⭐ "; }
+.glyph[data-stage="write"] { --c: var(--accent); }
+.glyph[data-stage="write"] .label::before { content: "✍️ "; }
 .glyph[data-stage="paused"] { --c: var(--muted); }
 .glyph[data-stage="paused"] .label::before { content: "⏸️ "; }
 @media (prefers-reduced-motion: reduce) { .glyph .char { animation: none !important; } }
@@ -333,6 +335,23 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .letter-glyph.cls-mid { color: var(--listen); }
 .letter-glyph.cls-high { color: var(--grade); }
 .letter-glyph.cls-low { color: var(--speak); }
+
+/* ---------- tracing (app/trace.js) ---------- */
+.trace-pad { display: none; width: min(300px, 78vw, 46dvh); }
+.stage.writing .trace-pad { display: block; }
+.stage.writing .glyph .char { display: none; }
+.trace { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; background: var(--surface); border: 3px solid var(--listen); border-radius: 24px; }
+.trace.done { border-color: var(--ok); cursor: default; }
+.trace-grid { fill: none; stroke: var(--border); stroke-width: 4; stroke-dasharray: 18 18; }
+.trace-fill { fill: var(--c); }
+.trace-line, .trace-pen { fill: none; stroke: var(--c); stroke-linecap: round; stroke-linejoin: round; }
+.trace-pen { --c: var(--text); stroke-width: 44; opacity: .75; transition: opacity .3s; }
+.trace-pen.wrong { --c: var(--accent); opacity: 0; }
+.trace .guide { --c: color-mix(in srgb, var(--muted) 42%, var(--surface)); }
+.trace .guide.faint { --c: color-mix(in srgb, var(--muted) 15%, var(--surface)); }
+.trace .rest { --c: color-mix(in srgb, var(--muted) 12%, var(--surface)); }
+.trace .ink { --c: var(--text); }
+.trace .show { --c: var(--accent); }
 
 /* A letter from the list, enlarged as a card over the page. */
 .sheet { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.45); }
