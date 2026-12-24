@@ -48,6 +48,7 @@ for (const g of (window.LETTERS || { groups: [] }).groups) for (const it of g.it
   if (it.example) texts.add(it.example.th);
 }
 for (const L of (window.HANGUL || { lessons: [] }).lessons) for (const w of L.words) texts.add(w.th);
+for (const r of window.SOUND_CHANGES || []) for (const w of r.words) texts.add(w.th); // Korean: Letters > Spell
 for (const j of Object.values((window.HANGUL || { jamo: {} }).jamo)) texts.add(j.name);
 for (const d of Object.values(window.DIALOGUES || {})) for (const l of d.lines) {
   texts.add(l.th);

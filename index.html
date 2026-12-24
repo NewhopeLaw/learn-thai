@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=73">
+  <link rel="stylesheet" href="app/style.css?v=74">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -137,6 +137,7 @@
     <section id="letters" class="view" hidden>
       <nav class="seg" role="tablist" aria-label="Letters">
         <button role="tab" data-pane="learn">Learn</button>
+        <button role="tab" data-pane="spell">Spell</button>
         <button role="tab" data-pane="sounds">Sounds</button>
         <button role="tab" data-pane="tones">Tones</button>
         <button role="tab" data-pane="read">Read</button>
@@ -168,6 +169,28 @@
             <div id="letterList"></div>
           </div>
         </div>
+      </div>
+      <!-- Spell: Korean's own practice (packs/ko/spell.js): build syllable blocks, spell by ear, sound changes -->
+      <div class="pane" data-pane="spell" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · build it, then spell it by ear</p>
+        <h1 class="next-title" id="spellNext"></h1>
+        <div class="stats">
+          <div><b id="statSpellDue">0</b><span>reviews due</span></div>
+          <div><b id="statSpellNew">0</b><span>new words</span></div>
+          <div><b id="statSpellDone">0</b><span>words spelled</span></div>
+        </div>
+        <button id="startSpell" class="primary start">▶&nbsp; Start</button>
+        <p id="spellEstimate" class="muted small center"></p>
+        <p class="muted small">Snap the letters of a new word into syllable blocks. A little later you hear the word and spell it on a Korean keyboard. Words you get right come back after longer and longer gaps; words you miss come back tomorrow.</p>
+        <div class="card">
+          <h2 class="card-title">Not said the way it's spelled</h2>
+          <p class="small">좋다 is said 조타. Nine rules cover the common cases. Each one is explained first; then you read words that use it, and spell them by ear. They are easiest after lesson 11, when you know every letter.</p>
+          <div id="ruleList"></div>
+          <button id="startRuleMix" class="primary wide-btn">▶&nbsp; Mixed practice · 12 questions</button>
+        </div>
+        <h2 class="card-title section-title">All lessons</h2>
+        <p class="muted small">Each lesson adds a few letters, and its words use only letters you have met.</p>
+        <div id="spellLessons"></div>
       </div>
       <!-- Sounds: flashcards for the sound each letter makes -->
       <div class="pane" data-pane="sounds" role="tabpanel" hidden>
@@ -347,6 +370,7 @@
           <p class="small" data-if="ja"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which of a pair it was: short or long vowels, the small tsu, small ya, yu, yo, and pitch. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="ja"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–20 minutes, no buttons needed: a conversation between Keita and Nanami at natural speed, each line explained and built from its last piece backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="ko"><b>Letters</b> follows <a href="hangul/">Hangul through words</a>: a few letters at a time, each with a word you can already read. <b>Letters › Read</b> shows phrases you already know by ear in Hangul: read one aloud, then pick its meaning.</p>
+          <p class="small" data-if="ko"><b>Letters › Spell</b> is for writing: snap a new word's letters into syllable blocks, then hear the word and type it on a Korean keyboard (on a computer, your own keys work too). <i>Not said the way it's spelled</i> teaches the rules behind words like 좋다, said 조타, one at a time.</p>
           <p class="small" data-if="ko"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which it was: plain, puffed or tense consonants, look-alike vowels, and the ending consonant. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="ko"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–25 minutes, no buttons needed: a conversation between InJoon and SunHi at natural speed, each line explained and built from its last word backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
@@ -452,7 +476,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=73"></script>
-  <script src="app/boot.js?v=73"></script>
+  <script src="app/langs.js?v=74"></script>
+  <script src="app/boot.js?v=74"></script>
 </body>
 </html>
