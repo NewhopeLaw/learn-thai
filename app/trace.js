@@ -12,6 +12,8 @@
 //     guide     – 'full' (the shape to trace), 'faint' (barely visible) or 'none' (from memory)
 //     hintAfter – misses on one stroke before it is shown
 //     grid      – false for no centre lines
+//     accept(points, index)                a last say on a stroke found right, given what was drawn (in a
+//                                          1024-wide box, y down): false makes it a miss (look-alike letters)
 //     onStroke({ index, left })            a stroke was right
 //     onMiss({ index, misses })            a stroke was wrong (misses: on this stroke)
 //     onDone({ misses, hints, strokes })   all written. hints: how many strokes had to be shown
@@ -203,7 +205,7 @@
       points = trail = null;
       if (e.type === 'pointercancel') return mark.remove();
       const i = todo[0];
-      if (judge(drawn, medians, todo, guide === 'none')) {
+      if (judge(drawn, medians, todo, guide === 'none') && opt.accept?.(drawn, i) !== false) {
         mark.remove();
         todo.shift();
         inked.add(i);
