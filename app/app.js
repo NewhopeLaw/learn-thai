@@ -1047,12 +1047,24 @@
     await wait(300);
     await en(it.example.en);
   }
+  async function groupTitle(s, it) {
+    if (it.group === s.unit) return;
+    s.unit = it.group;
+    ui.unit.textContent = LETTER_GROUPS[it.group].title;
+    await en(LETTER_GROUPS[it.group].title.replace('·', '.'));
+  }
+  // The start and the end of every letter card.
+  const cardWait = async (s, a) => { if (a.nextAt > Date.now() && s.active.length === 1) await wait(Math.min(a.nextAt - Date.now(), 4000)); };
+  function openGrades(text, folder) {
+    currentText = text; currentFolder = folder;
+    run.canGrade = true;
+    setBar('grade');
+    ui.feedback.textContent = '';
+  }
+  const finishCard = async (s, a) => grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
   async function introLetter(s, it) {
-    if (it.group !== s.unit) {
-      s.unit = it.group;
-      ui.unit.textContent = LETTER_GROUPS[it.group].title;
-      await en(LETTER_GROUPS[it.group].title.replace('·', '.'));
-    }
+    if (await PRACTICE?.introLetter?.(s, it)) return; // the language has its own card for this one
+    await groupTitle(s, it);
     const v = voiceFolder();
     stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
     await en((it.intro || LW.intro).replace('{kind}', letterKind(it)));
@@ -1067,12 +1079,10 @@
   }
   async function recallLetter(s, a) {
     const { it, dir } = cardOf(a.id);
-    if (a.nextAt > Date.now() && s.active.length === 1) await wait(Math.min(a.nextAt - Date.now(), 4000));
+    if (await PRACTICE?.recallLetter?.(s, a, it, dir)) return;
+    await cardWait(s, a);
     const v = voiceFolder();
-    currentText = it.name; currentFolder = v;
-    run.canGrade = true;
-    setBar('grade');
-    ui.feedback.textContent = '';
+    openGrades(it.name, v);
     const kind = letterKind(it);
     if (dir === 'r') {
       // Reading card: see it, say its name.
@@ -1099,7 +1109,7 @@
       await en(letterSay(it));
       await wait(500);
     }
-    grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
+    await finishCard(s, a);
   }
   const hasNewLetters = g => LETTERS_ALL.some(i => i.group === g && !store.items[i.id]);
   // One group of letters from the list, like startUnit for words.
@@ -3425,6 +3435,7 @@
   function renderDrills() {
     renderTones();
     renderSounds();
+    PRACTICE?.render?.();
     const et = $('earToneStats');
     et.textContent = '';
     for (const t of TONE_LIST) et.append(statChip(TONE_LABEL[t], 'et:' + t, toneIcon(t)));
@@ -3466,6 +3477,19 @@
     const b = choiceBtns[+e.key - 1];
     if (b && !b.disabled) { e.preventDefault(); e.stopImmediatePropagation(); b.click(); }
   }, true);
+
+  // ---------- practice of a language's own ----------
+  // A pack can bring practice made for its script: it sets window.PRACTICE to a function, which gets the
+  // tools below and gives back { render, introLetter, recallLetter }, each optional. render() draws its
+  // home screens; the other two replace a letter's flashcards and return true for the ones they handled.
+  const PRACTICE = window.PRACTICE?.({
+    $, h, S, ui, LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL, toneCase, toneOption,
+    tallyOf, tally, need, weighted, shuffle, rand, stored: id => store.items[id],
+    runDrill, drillRound, drillEnd, pickChoice, markChoices, verdict, showWordReveal, sayHidden, showGlyph,
+    stage, stageLetter, ask, en, wait, voiceFolder, repeatGap,
+    setCurrent: (text, folder = null) => { currentText = text; currentFolder = folder; },
+    groupTitle, introduced, cardWait, openGrades, finishCard,
+  });
 
   // ---------- install & offline ----------
   const AUDIO_CACHE = 'learn-thai-audio-v1'; // must match sw.js

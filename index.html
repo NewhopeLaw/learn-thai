@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=72">
+  <link rel="stylesheet" href="app/style.css?v=73">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -138,6 +138,7 @@
       <nav class="seg" role="tablist" aria-label="Letters">
         <button role="tab" data-pane="learn">Learn</button>
         <button role="tab" data-pane="sounds">Sounds</button>
+        <button role="tab" data-pane="syllables">Build</button>
         <button role="tab" data-pane="tones">Tones</button>
         <button role="tab" data-pane="read">Read</button>
         <button role="tab" data-pane="progress">Progress</button>
@@ -160,7 +161,7 @@
         <p class="card small" data-if="ko"><b>New to Hangul?</b> <a href="hangul/">Hangul through words</a> teaches the alphabet in twelve short lessons, a few letters at a time, each read straight away in common Korean words. The letters here follow the same order.</p>
         <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
         <p class="muted small" data-if="zh">Each character pops up big on screen while you hear how it is read and what it means, with a word that uses it. Two cards each: <i>How is it read?</i> for reading, <i>Which character is this?</i> for writing (picture it, or trace it in the air). Most of them you will already know by ear from <b>Words</b>. Once you know a phrase by ear, <b>Read</b> shows it in characters to read aloud.</p>
-        <p class="muted small" data-if="th">Each letter pops up big on screen while you hear its name, its sound and its class. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see which tones it gives. <b>Tones</b> shows how the spelling decides the tone; <b>Read</b> gives you phrases you already know by ear, in Thai script. The rules are also written up in the <a href="lessons/">reading lessons</a>.</p>
+        <p class="muted small" data-if="th">Each letter pops up big on screen while you hear its sound and its class, then its name. Two cards each: <i>What sound does it make, and what class is it?</i> for reading, <i>Which letter makes this sound?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see which tones it gives. <b>Build</b> puts the letters together into syllables; <b>Tones</b> shows how the spelling decides the tone; <b>Read</b> gives you phrases you already know by ear, in Thai script. The rules are also written up in the <a href="lessons/">reading lessons</a>.</p>
 
         <h2 class="card-title section-title" data-letters="All {many}">All letters</h2>
         <div id="lettersHome">
@@ -172,12 +173,26 @@
       <!-- Sounds: flashcards for the sound each letter makes -->
       <div class="pane" data-pane="sounds" role="tabpanel" hidden>
         <p class="eyebrow">Letters · the sound each one makes</p>
-        <h1 class="next-title">Letter sounds</h1>
-        <button id="startSounds" class="primary start">▶&nbsp; Start</button>
+        <h1 class="next-title">Sound and class</h1>
+        <button id="startSoundClass" class="primary start">▶&nbsp; Start</button>
+        <p id="soundClassStats" class="muted small center"></p>
+        <p class="small">See a consonant, then pick its sound and its class. Learn the two together: the class is half of every tone. A shortcut: remember the <span class="key k-mid">middle</span> letters <b lang="th">ก จ ด ต บ ป อ</b> and the <span class="key k-high">high</span> ones <b lang="th">ข ฉ ถ ผ ฝ ส ห</b>. Nearly everything else is <span class="key k-low">low</span>.</p>
+        <h2 class="card-title section-title">Flashcards</h2>
+        <button id="startSounds" class="wide-btn">▶&nbsp; Start</button>
         <p id="soundStats" class="muted small center"></p>
         <p class="muted small">A letter comes up. Say its sound, then tap the card to turn it over: you see the sound, hear it, and rate yourself <b>Again</b> or <b>Got it</b>. A consonant's card also shows what it turns into at the end of a syllable (ส is s at the start, t at the end). Vowels are written around อ, which stands in for any consonant, so the อ is dimmed and the vowel itself stands out; the example word shows the same vowel inside a real word. Tap the letter or the word to hear it again: the part that makes the sound lights up while it is said. Each round brings a few new letters and more of the ones you missed. The list below has every sound: tap a row to hear it, or press <b>Practise</b> to go through one group.</p>
         <h2 class="card-title section-title">All sounds</h2>
         <div id="soundList"></div>
+      </div>
+      <!-- Build: a syllable put together from its sounds (app/thai-practice.js) -->
+      <div class="pane" data-pane="syllables" role="tabpanel" hidden>
+        <p class="eyebrow">Letters · build a syllable, work out its tone</p>
+        <h1 class="next-title" id="buildNext"></h1>
+        <button id="startBuild" class="primary start">▶&nbsp; Start</button>
+        <p class="muted small center">8 words a round · the app checks every piece</p>
+        <p class="small">You get the sounds of a real word, one piece at a time: the first consonant with its class, the vowel, the ending, the tone mark. Pick the letters that write each one and watch the syllable come together. Then work out its tone, and hear it said.</p>
+        <h2 class="card-title section-title">Four steps</h2>
+        <div id="buildLevels"></div>
       </div>
       <!-- Tones: which letters decide the tone, shown in colour -->
       <div class="pane" data-pane="tones" role="tabpanel" hidden>
@@ -189,7 +204,8 @@
           <li><b>The tone mark</b> above it, if there is one: <span class="key k-mark" lang="th">◌่ ◌้ ◌๊ ◌๋</span></li>
           <li>With no mark, <b>how the syllable ends:</b> live (a long vowel, or n, m, ng, y, w) or <span class="key k-dead">dead</span> (a short vowel, or k, t, p; the last letter is underlined)</li>
         </ol>
-        <button id="startReadTone" class="primary start">▶&nbsp; Practise: read the tone</button>
+        <button id="startToneSteps" class="primary start">▶&nbsp; Work it out, step by step</button>
+        <button id="startReadTone" class="wide-btn">▶&nbsp; Quick: just name the tone</button>
         <p id="readToneStats" class="muted small center"></p>
         <h2 class="card-title section-title">The tone chart</h2>
         <p class="muted small">Find the class across the top and the mark down the side. Tap a word to hear it and see what decided its tone.</p>
@@ -336,8 +352,9 @@
           <h2 class="card-title">How it works</h2>
           <p class="small"><b>Words</b> is audio flashcards with spaced repetition. Every phrase has two cards: <i>What does this mean?</i> trains your ear, <i>How do you say…?</i> trains your mouth. Each card comes back just before you'd forget it. Rate it Again, Good or Easy; <b>Auto</b> hides the buttons, marks everything OK and keeps going. <b>I know this</b> skips a phrase for a week. <b>Learn</b> next to a unit in the list starts that unit now (and the daily Start carries on with it); <b>Replay</b> runs a finished unit again as practice, without changing when its words come back.</p>
           <p class="small" data-if="script"><b>Letters</b> is the same kind of flashcards for the script: each letter pops up big on screen while you hear its name and its sound. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). <b>Letters › Read</b> then shows phrases you already know by ear in their own script: read one aloud and pick its meaning.</p>
-          <p class="small" data-if="th"><b>Letters</b> is the same kind of flashcards for the Thai script: each consonant, vowel and tone mark pops up big on screen while you hear its name. <i>What is this letter?</i> trains reading; <i>Which letter is this?</i> trains writing (picture it, or trace it in the air). With <b>Auto</b> on it keeps going by itself.</p>
-          <p class="small" data-if="th"><b>Letters › Sounds</b> is flashcards for the sound each letter makes, rather than its name: see the letter, say its sound, turn the card over to check and hear it.</p>
+          <p class="small" data-if="th"><b>Letters</b> is the same kind of flashcards for the Thai script: each consonant and vowel pops up big on screen while you hear its sound (and a consonant's class), then its name. <i>What sound does it make?</i> trains reading; <i>Which letter makes this sound?</i> trains writing (picture it, or trace it in the air). With <b>Auto</b> on it keeps going by itself.</p>
+          <p class="small" data-if="th"><b>Letters › Sounds</b> asks for a consonant's sound and class and checks your answer. Below it are flashcards for every sound, vowels too: say it, then turn the card over to check and hear it.</p>
+          <p class="small" data-if="th"><b>Letters › Build</b> gives you the sounds of a word and you put its spelling together piece by piece, then work out the tone. It goes from a letter and a vowel up to tone marks and the silent ห.</p>
           <p class="small" data-if="th"><b>Letters › Tones</b> shows how the spelling gives the tone: the first consonant is coloured by its class, the tone mark has its own colour, and a dead ending is underlined. Tap any word in the chart to hear it. <b>Letters › Read</b> shows phrases you already know by ear in Thai script: read one aloud, then pick its meaning.</p>
           <p class="small" data-if="th"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one word and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means. Nothing here is rated by you; the app keeps score and brings back what you miss.</p>
           <p class="small" data-if="zh"><b>Characters</b> is the same kind of flashcards for Chinese characters: each one pops up big on screen while you hear how it is read and what it means. <i>How is it read?</i> trains reading; <i>Which character is this?</i> trains writing. <b>Characters › Read</b> shows phrases you already know by ear in characters only: read one aloud and pick its meaning.</p>
@@ -452,7 +469,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=72"></script>
-  <script src="app/boot.js?v=72"></script>
+  <script src="app/langs.js?v=73"></script>
+  <script src="app/boot.js?v=73"></script>
 </body>
 </html>
