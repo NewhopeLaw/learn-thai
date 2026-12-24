@@ -719,3 +719,15 @@ html[data-lang="th"] #letters > .seg button { padding: 6px 2px; font-size: clamp
 .stage.quiet #orb { display: none; }
 .reveal:has(.recipe) { width: 100%; }
 .build-en { margin-bottom: 8px !important; }
+/* Look-alikes: a pad to write on, then the two letters side by side. */
+.look-pad { width: min(300px, 78vw, 46dvh); margin: 8px auto 4px; }
+.look-name { font-weight: 600; }
+.look-row { display: flex; justify-content: center; gap: 10px; margin: 4px 0 10px; }
+.look-letter { display: flex; flex-direction: column; align-items: center; min-width: 110px; padding: 4px 10px 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.look-letter .tile-th { font-size: 4rem; line-height: 1.5; }
+.look-letter small { color: var(--muted); }
+.look-letter.on { border-color: var(--accent); }
+.look-letter .cls-mid { color: var(--listen); } .look-letter .cls-high { color: var(--grade); } .look-letter .cls-low { color: var(--speak); }
+.look-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; margin-top: 10px; }
+.look-pair { display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 12px; }
+.look-pair small { color: var(--muted); }

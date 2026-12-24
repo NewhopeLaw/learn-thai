@@ -30,7 +30,7 @@ window.LANGS = {
     store: 'learn-thai',
     files: ['app/course.js', 'app/dialogues.js', 'app/songs.js', 'app/letters.js', 'app/audio-manifest.js',
       'app/audio-timing.js', 'app/etymology.js', 'app/lexicon.js', 'app/tones.js', 'app/drills.js',
-      'app/syllables.js', 'app/thai-practice.js'],
+      'app/syllables.js', 'app/trace.js', 'app/thai-strokes.js', 'app/thai-lookalikes.js', 'app/thai-practice.js'],
     audio: 'audio/',
     voices: { male: 'Niwat', female: 'Premwadee' },
     voiceForms: { male: 'male forms: khráp, phǒm', female: 'female forms: khâ, chǎn' },
