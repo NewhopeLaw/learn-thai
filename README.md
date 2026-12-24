@@ -56,12 +56,15 @@ app/letters.js    the script: consonants, vowels, tone marks (Letters tab)
 app/tones.js      tone from spelling: the rules, the chart, tone and sound contrasts
 app/drills.js     new sentences for the listening drill  ← add sets here
 app/app.js        player, scheduling, speech, drills
+app/trace.js      the tracing pad, for any script: draws strokes and checks them (tools/check_trace.js)
 app/style.css
 hangul/           Hangul through words: the Korean alphabet in 12 lessons (data: packs/ko/hangul.js,
                   checked by tools/check_hangul.js)
 lessons/          Stage 2 reading lessons (Markdown, built by Jekyll / Just the Docs)
 packs/zh/         Chinese (Mandarin): course.js (51 units), dialogues.js (Talk), drills.js (new
-                  sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–2);
+                  sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–2),
+                  write.js (characters traced part by part, then written from memory) and strokes.js
+                  (their strokes, made by tools/build_zh_strokes.py);
                   checked by tools/check_zh.js
 ```
 
