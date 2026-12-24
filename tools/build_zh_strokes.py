@@ -202,7 +202,7 @@ GLOSS = dict(x.split('=') for x in """亻=person|尔=you (old word)|也=also|女
 
 # Written differently inside a character from how it stands alone: how the part is shown.
 SHOWN = {'阜': '阝', '肉': '月'}
-READ = {'刂': 'dāo', '艮': 'gèn', '斿': 'yóu', '夬': 'guài'}  # where the dictionary is unclear or silent
+READ = {'刂': 'dāo', '只': 'zhǐ', '艮': 'gèn', '斿': 'yóu', '夬': 'guài'}  # where the dictionary is unclear or silent
 IDS = '⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻'
 plain = lambda py: ''.join(c for c in unicodedata.normalize('NFD', py) if not unicodedata.combining(c) or c == '\u0308')
 

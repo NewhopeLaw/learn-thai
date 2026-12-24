@@ -116,7 +116,7 @@
         if (at.k === n + 1) {
           face(it, 'Once more, on a fainter guide', `${it.rom} · ${it.en}`, it.example ? `${it.example.th} ${it.example.rom}, ${it.example.en}` : '');
           say(() => sayHidden(it.name, at.v), ...(it.example ? [() => sayHidden(it.example.th, at.v), () => en(it.example.en)] : []));
-          await write(it, { guide: 'faint' });
+          await write(it, { guide: 'faint' }, { help: true });
         }
         going = null;
       } catch (e) { left(e); } finally { talk++; closePad(); }

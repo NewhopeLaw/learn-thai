@@ -1062,7 +1062,7 @@
     setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
   }) || null);
   const marksItself = it => !!it.letter && !S.handsFree && !!letterCards()?.handles(it);
-  const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } }; // offline: the plain cards do
+  const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
 
   async function introLetter(s, it) {
     if (it.group !== s.unit) {
@@ -1132,8 +1132,8 @@
     talkMode = false;
     try {
       ui.unit.textContent = LETTER_GROUPS[g].title;
-      setBar('line');
       await loadLetterCards();
+      setBar('line');
       await narrate(`${LETTER_GROUPS[g].title.replace('·', '.')}. ${fresh.length && practice.length ? `New ${LW.many}, and the ones you know for practice.` : fresh.length ? `New ${LW.many}.` : 'All of them again, for practice.'}`);
       await runCards(newRound(practice.map(id => ({ id, nextAt: 0, review: true, practice: true })), fresh, g));
       if (S.letterFocus === g && !hasNewLetters(g)) delete S.letterFocus;
