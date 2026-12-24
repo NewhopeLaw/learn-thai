@@ -907,9 +907,10 @@
   // Outside a quiz they just move ahead (Easy while a phrase is taught = I know this).
   let barMode = 'none';
   let talkMode = false; // Talk lessons have no self-rating
+  let selfMarked = false; // this card marks itself (letterCards)
   function setBar(mode) {
     barMode = mode;
-    ui.grades.hidden = !inSession || !!S.handsFree || mode === 'none' || talkMode;
+    ui.grades.hidden = !inSession || !!S.handsFree || mode === 'none' || talkMode || selfMarked;
     $('nextLink').hidden = mode === 'none';
     $('knowLink').hidden = !(mode === 'intro' || mode === 'grade');
   }
@@ -944,6 +945,7 @@
     for (;;) {
       const c = pick(s);
       if (!c) break;
+      selfMarked = marksItself(BY_ID[cardOf(c.id || c.a.id).id]);
       if (c.kind === 'intro') {
         setBar('intro');
         const r = await step(() => intro(s, c.id), {
@@ -959,7 +961,7 @@
         if (r === 'next') { c.a.nextAt = Date.now() + LADDER[1] * 1000; s.last = c.a.id; } // skipped: ask again a little later
       }
     }
-    sess = null;
+    sess = null; selfMarked = false;
   }
 
   // ----- Words: which unit's vocabulary comes next -----
@@ -1062,9 +1064,24 @@
     ui.feedback.textContent = '';
   }
   const finishCard = async (s, a) => grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
+  // A pack can have cards of its own for its script (packs/zh/write.js: tracing), set as
+  // window.LETTER_CARDS = api => ({ handles(it), load(), intro(it), recall(it, dir) }).
+  //   handles – is this one taught that way?   load – fetches what the cards need, when a session starts
+  //   intro   – teaches it                     recall – asks for it, dir 'r' (reading) or 'p' (writing),
+  //                                              and gives back 'good' or 'again': these mark themselves
+  // Scheduling stays here. Auto mode can't wait for a hand, so it keeps the cards below.
+  let ownCards;
+  const letterCards = () => (ownCards ??= window.LETTER_CARDS?.({
+    S, L, ui, $, h, LETTERS_ALL, PAUSE, stage, showGlyph, hideLyric, ask, clearDrill, pickChoice, markChoices, verdict, waitNext,
+    sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
+  }) || null);
+  const marksItself = it => !!it.letter && !S.handsFree && !!letterCards()?.handles(it);
+  const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
+
   async function introLetter(s, it) {
     if (await practice.introLetter?.(s, it)) return; // the language has its own card for this one
     await groupTitle(s, it);
+    if (marksItself(it)) { await letterCards().intro(it); return introduced(s, it.id); }
     const v = voiceFolder();
     stageLetter('listen', 'Listen', it.th, it.rom, letterDesc(it));
     await en((it.intro || LW.intro).replace('{kind}', letterKind(it)));
@@ -1081,6 +1098,7 @@
     const { it, dir } = cardOf(a.id);
     if (await practice.recallLetter?.(s, a, it, dir)) return;
     await cardWait(s, a);
+    if (marksItself(it)) return grade(s, a, await letterCards().recall(it, dir));
     const v = voiceFolder();
     openGrades(it.name, v);
     const kind = letterKind(it);
@@ -1123,6 +1141,7 @@
     talkMode = false;
     try {
       ui.unit.textContent = LETTER_GROUPS[g].title;
+      await loadLetterCards();
       setBar('line');
       await narrate(`${LETTER_GROUPS[g].title.replace('·', '.')}. ${fresh.length && practice.length ? `New ${LW.many}, and the ones you know for practice.` : fresh.length ? `New ${LW.many}.` : 'All of them again, for practice.'}`);
       await runCards(newRound(practice.map(id => ({ id, nextAt: 0, review: true, practice: true })), fresh, g));
@@ -1150,6 +1169,7 @@
     beginSession(true);
     talkMode = false;
     try {
+      await loadLetterCards();
       if (doReview) {
         ui.unit.textContent = 'Review';
         setBar('line');
@@ -1522,7 +1542,7 @@
     hideWordCard();
     if (!inSession) return;
     inSession = false;
-    talkMode = false;
+    talkMode = false; selfMarked = false;
     drillMode = false;
     ui.stageBox.classList.remove('drill');
     $('autoBtn').hidden = false;
@@ -1717,7 +1737,7 @@
     $('startLetters').textContent = lDue && lFresh ? `▶  Start: review + new ${LW.many}` : lDue ? '▶  Start review' : lFresh ? `▶  Learn new ${LW.many}` : '▶  Start';
     $('startLettersReview').textContent = lDue ? `Review only · ${lDue} cards` : 'No reviews due';
     $('startLettersNew').textContent = lFresh ? `New ${LW.many} only · ${lFresh}` : `No new ${LW.many}`;
-    $('lettersEstimate').textContent = lDue || lFresh ? `About ${Math.max(1, Math.round(lDue * 0.3 + lFresh * 0.7))} min` : 'All done for today. Come back tomorrow.';
+    $('lettersEstimate').textContent = lDue || lFresh ? `About ${Math.max(1, Math.round(lDue * 0.3 + lFresh * (window.LETTER_CARDS && !S.handsFree ? 1.8 : 0.7)))} min` : 'All done for today. Come back tomorrow.';
     renderLessons();
     renderSongs();
     renderProgress();
