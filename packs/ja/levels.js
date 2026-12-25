@@ -27,7 +27,11 @@
     leg: '足', tune: '曲', compare: '比', world: '世', correct: '正', attach: '付', origin: '元', source: '原', someone: '者', take: '取', most: '最', move: '動',
     ahead: '先', round: '丸', north: '北', what: '何', hundred: '百', dog: '犬', life: '生', capital: '京', talent: '才', spicy: '辛', right: '右', mutual: '相',
     now: '今', ancient: '古', husband: '夫', interval: '間', long: '長', friend: '友', not: '不', oneself: '自', build: '建', platform: '台', receive: '受', east: '東',
-    lose: '失', leave: '去', peaceful: '安', fruit: '果', 'older brother': '兄', happiness: '幸', sheaf: '束', vote: '票', heaven: '天', fun: '楽' };
+    lose: '失', leave: '去', peaceful: '安', fruit: '果', 'older brother': '兄', happiness: '幸', sheaf: '束', vote: '票', heaven: '天', fun: '楽',
+    support: '支', half: '半', phrase: '句', become: '成', middle: '中', same: '同', add: '加', autumn: '秋', divide: '分', extend: '延', hard: '固', tooth: '歯',
+    change: '化', leather: '革', 'go out': '出', justice: '義', inside: '内', meat: '肉', spine: '呂', duty: '任', left: '左', keep: '保', combine: '兼', red: '赤',
+    all: '皆', control: '制', think: '思', scenery: '景', river: '川', public: '公', festival: '祭', system: '系', prefecture: '県', ability: '能', way: '道', fish: '魚',
+    district: '区', guest: '客', flat: '平', strange: '奇', both: '両', well: '井', mountain: '山', next: '次' };
 
   const PARTS = `
 peaked roof|今0|A roof with two sloping sides, seen from the front.
@@ -237,7 +241,53 @@ hand holding a pole|争1|A hand like ヨ gripping a long pole.
 spear|戦2|A long spear with a crossbar and a tassel.
 round eye|環1|A wide eye over a robe: wide open with surprise.
 territory|惑0|A spear guarding a mouth and a line of ground.
-heart drops|添2|A heart squeezed flat, with drops at the sides.`;
+heart drops|添2|A heart squeezed flat, with drops at the sides.
+tree with a drop|術1|A tree with one drop of sap at its shoulder.
+bow and stick|第1|A bow wound round a stick, like a coil round a pole.
+collected pages|論1|Pages tied together under a roof: a book of strips.
+garden patch|薄2|A small patch of garden in a fence, one shoot sticking out.
+looking up|仰1|One person standing, one kneeling and looking up.
+halberd|務0|A long pole with a hooked blade at the top.
+held-back foot|延0|A foot lifted and held back by a stroke across the top.
+yellow clay|勤0|A block of yellow clay with straw mixed in, stacked in layers.
+emperor|締1|A tall hat over a robe with a sash hanging down: the emperor.
+lifting hands|興0|Two hands, one on each side, lifting something between them.
+elephant head|象0|An elephant's head with its trunk curling over.
+tall tower|橋1|A tower with a bent roof, a window and a gate below.
+grain bowl|節1|A bowl heaped with grain, on a stand.
+horned beast|離0|A beast with a crest, a crossed face and a curled tail.
+bent streams|拶1|Three streams, each bent in the middle.
+person in a window|換1|Someone bent over, seen through a window, with their legs apart below.
+bent leg|携2|A leg with the knee bent.
+buckled belt|帯0|A belt with a buckle in the middle and three loops.
+retainer|蔵2|A loyal retainer, eye wide open, watching over his lord.
+borrowed time|暇1|A stack of days on one side, a hand holding a clock hand on the other.
+four people|傘1|Four little people in two rows.
+tusk|邪0|A long tusk, curving down out of a jaw.
+drying pole|幹2|A pole with two crossbars, for drying clothes.
+battle-axe|越1|A battle-axe with a hooked blade.
+bonfire|僚1|Logs piled up big, sparks flying, the sun behind them.
+thorn|刺0|A tree with a frame of thorns round it.
+rolled up|藤2|Two hands rolling something up.
+squeezed|狭1|A big man with something squeezed in on both sides of him.
+granary door|倉1|A door with a bar across, under the roof of a barn.
+spinning top|恵0|A top spinning on its point.
+squeezed between|極1|Someone squeezed between a line above and a line below, mouth and hand calling for help.
+hooked post|収0|A post with a hook on its side, for hanging things up.
+pressing hand|印0|A hand pressing down from the left.
+trimmed tree|制0|A tree with its branches cut back.
+horn|解0|A horn with ridges across it.
+open shutters|留0|Two shutters standing open.
+loom|機1|A loom with two twists of thread hanging from a frame.
+tiger skin|慮0|The skin of a tiger, stripes and all, hung over a pole.
+branching stream|派1|A stream that splits into branches.
+bow with two sticks|費0|A bow with two sticks tied through it.
+red tree|株1|A tree cut across, its wood red inside.
+blood|衆0|A dish with one drop of blood falling into it.
+crowd|衆1|Three people pressed together.
+three-legged pot|融0|A pot on three legs, steam trapped under the lid.
+aimed arrow|候2|An arrow just below the mark it is aimed at.
+hilltop|兵0|A flat hilltop with an axe-cut edge.`;
 
   const LEVELS = [
     `
@@ -860,6 +910,316 @@ heart drops|添2|A heart squeezed flat, with drops at the sides.`;
 悔|くやしい|regret, vexing|Every day it comes back to your heart: regret.|COOl? YAh, SHE regrets it, "EEE!" く, や, し, い.|かい,く,くいる,くやむ,くや|悔しい=くやしい=frustrating, vexing=くちおしい;後悔=こうかい=regret
 添|テン|add, accompany|Water from heaven falls in drops, added to the sea.|Add TEN. It shares てん with 点.|そ,そえる,そう|添える=そえる=to attach, to add;添付=てんぷ=attachment
 隣|となり|next to, neighbour|In the evening the neighbour crosses the hill, rice in hand, down at heel.|TOe to toe, NAh, REad next to me. と, な, り.|りん,とな,となる|隣=となり=next to, neighbour;隣人=りんじん=neighbour`,
+    `
+能|ノウ|ability, talent|A private moon and two spoons: enough talent to cook dinner at midnight.|There is NO limit to my ability. NO-oo: のう.|よ,よく,あた,あたう|能力=のうりょく=ability=のうりき;可能=かのう=possible;能=のう=Noh (theatre)
+技|ギ|skill, technique|A hand that can support anything: real skill.|A black belt GEEk has skill. Say ギ.|わざ|技=わざ=skill, technique=ぎ;演技=えんぎ=acting, performance;競技=きょうぎ=contest, sport
+術|ジュツ|art, technique|Step by step around the sap tree, until you learn the art of tapping it.|The JUdo expert has the art, and it TSUits them. じゅ, つ.|すべ|技術=ぎじゅつ=technology, technique;手術=しゅじゅつ=surgery, operation=しゅずつ;芸術=げいじゅつ=art
+第|ダイ|number (in order)|Bamboo strips tied to a bow, numbered so they stay in order.|DIE number one, die number two.|てい|第一=だいいち=first, number one;次第に=しだいに=gradually;第二=だいに=second, number two
+条|ジョウ|clause, item|Slow feet walk along the branches of a tree, one clause after another.|JOE reads every clause. It shares じょう with 丈.|ちょう,でき,えだ,すじ|条件=じょうけん=condition, terms;条約=じょうやく=treaty
+否|ヒ|deny, no|A mouth that says "not!": it denies everything.|HE denies it.|いな,いや|否定=ひてい=denial;否定的=ひていてき=negative;安否=あんぴ=safety, whether someone is safe=あんぷ,あんぶ,あんび
+論|ロン|argument, theory|Words collected on page after page: a whole theory.|RON has a theory.|あげつら,あげつらう|理論=りろん=theory;議論=ぎろん=debate, argument;結論=けつろん=conclusion;論文=ろんぶん=thesis, academic paper
+伴|ハン|accompany|A person and their other half: they go along with each other.|HAN accompanies you everywhere. It shares はん with 半.|ばん,ともな,ともなう|伴う=ともなう=to accompany, to go with;同伴=どうはん=accompanying, going together
+従|ジュウ|obey, follow|Step where the horned leader plants a foot. You follow and obey.|JEW'll follow the law. It shares じゅう with 十.|しょう,じゅ,したが,したがう,したがえる,より|従う=したがう=to obey, to follow;従業員=じゅうぎょういん=employee;従って=したがって=therefore
+徐|ジョ|gradually, slowly|You step with the energy left over: slowly.|JOgging slowly. It shares じょ with 除.|おもむ,おもむろに|徐々に=じょじょに=gradually;徐行=じょこう=going slowly (vehicles)
+展|テン|unfold, display|Under a flag, a robe is unfolded on the cut grass for all to see.|TEN things on display.||発展=はってん=development, growth;展示=てんじ=display, exhibit;展開=てんかい=unfolding, development
+薄|ハク|thin, weak, pale|Grass in a watered garden patch, one inch high: still thin.|I can HACK through thin ice. はく.|うす,うすい,うすめる,うすまる,うすらぐ,うすら,うすれる,すすき|薄い=うすい=thin, weak (taste);薄暗い=うすぐらい=dim, gloomy
+井|い|well|The frame round the top of a well, seen from above.|An EEl lives in the well. This one is a Japanese reading.|せい,しょう|井戸=いど=well (for water);天井=てんじょう=ceiling
+囲|イ|surround|A wall round a well: it is surrounded.|EEls surround you. It shares い with 井.|かこ,かこむ,かこう,かこい|周囲=しゅうい=surroundings, circumference;囲む=かこむ=to surround=かごむ;範囲=はんい=range, extent
+募|ボ|recruit, raise (money)|Out on the grass in the big sun, they want more power: they recruit.|BOnus for those who recruit. ぼ.|つの,つのる|応募=おうぼ=applying (for a job or contest);募集=ぼしゅう=recruiting;募金=ぼきん=fund-raising
+懐|カイ|nostalgia, bosom|Your heart keeps ten memories in a net, tucked inside your robe.|My KItE from childhood: nostalgia. かい.|え,ふところ,なつ,なつかしい,なつかしむ,なつく,なつける,なず,なずける,いだ,いだく,おも,おもう|懐かしい=なつかしい=dear, nostalgic;懐中電灯=かいちゅうでんとう=torch, flashlight
+衣|イ|clothes, garment|A collar like a lid, and the folds of a robe below: clothes.|EEl-skin clothes. It shares い with 囲.|え,ころも,きぬ,ぎ|衣服=いふく=clothes;衣類=いるい=clothing;衣=ころも=robe, batter (on fried food)=きぬ,い
+周|シュウ|circumference, around|A frame round some earth and a mouth. Walk all the way around it.|Tie your SHOE, then run a lap around. It shares しゅう with 週.|まわ,まわり|周り=まわり=around, surroundings;周辺=しゅうへん=surroundings;一周=いっしゅう=one lap, once around
+仰|ギョウ|look up to|A person looking up, at someone they respect.|Look up at the GYOza on the top shelf. ぎょう.|こう,あお,あおぐ,おお,おおせ,お,おっしゃる,おっしゃ|仰ぐ=あおぐ=to look up at, to look up to;信仰=しんこう=religious faith;仰天=ぎょうてん=being amazed
+応|オウ|respond|A heart in a shelter. You knock and it responds.|OH! they respond.|よう,のう,あた,あたる,まさに,こた,こたえる|応じる=おうじる=to respond, to accept;反応=はんのう=reaction=はんおう;対応=たいおう=dealing with, response
+迎|ゲイ|welcome, meet|You look up the road to meet your guests.|A GAme to welcome the guests. げい.|むか,むかえる|迎える=むかえる=to welcome, to meet;歓迎=かんげい=welcome;出迎え=でむかえ=meeting someone on arrival
+歓|カン|joy, delight|A heron opens its mouth wide, with joy.|The joy of a CAN of cola. It shares かん with 観.|よろこ,よろこぶ|歓声=かんせい=cheer, shout of joy;歓迎会=かんげいかい=welcome party
+驚|キョウ|surprise|You strike the grass with a loud phrase and the horse jumps in surprise.|KYOto was a surprise. きょう.|おどろ,おどろく,おどろかす|驚く=おどろく=to be surprised;驚かす=おどろかす=to surprise someone;驚異=きょうい=wonder, marvel
+示|ジ|show, indicate|Two lines over a small altar: the gods show a sign.|The JEEp's needle shows the speed. It shares じ with 次.|し,しめ,しめす|示す=しめす=to show;指示=しじ=instructions=しし;表示=ひょうじ=display, indication
+査|サ|inspect|You check the tree shelf by shelf: you inspect it.|SAnta inspects the list twice.||調査=ちょうさ=investigation, survey;検査=けんさ=inspection
+務|ム|duty, task|Guard with your halberd, strike with power: that is your duty.|MOOve, you have a duty.|つと,つとめる|事務所=じむしょ=office;務める=つとめる=to serve as;公務員=こうむいん=civil servant;義務=ぎむ=duty, obligation
+延|エン|extend, postpone|A foot is held back in mid-stride. The walk is extended to tomorrow.|END? No, it is extended. It shares えん with 円.|の,のびる,のべる,のべ,のばす|延期=えんき=postponement;延長=えんちょう=extension;延びる=のびる=to be extended, to be delayed
+革|カク|leather, reform|Twenty hides stretched and turned to leather by ten mouths chewing.|A leather CACtus. It shares かく with 格.|かわ|革=かわ=leather=つくりかわ,つくりがわ;改革=かいかく=reform;革命=かくめい=revolution
+再|サイ|again, twice|A shelf put up, then a second one across it: you do it all again.|I SIGH: "Again?" It shares さい with 最.|さ,ふたた,ふたたび|再び=ふたたび=again;再来週=さらいしゅう=the week after next;再会=さいかい=meeting again
+契|ケイ|pledge, contract|You cut a big notch in the plant with a sword: the deal is made.|A contract for a CAKE. けい.|ちぎ,ちぎる|契約=けいやく=contract;契機=けいき=turning point, trigger`,
+    `
+提|テイ|present, put forward|Your hand holds this out: you put it forward.|They present the TAble. It shares てい with 定.|ちょう,だい,さ,さげる|提案=ていあん=proposal;提出=ていしゅつ=handing in;前提=ぜんてい=premise
+勤|キン|work, serve|You dig yellow clay with all your power: hard work.|KEEN to work. It shares きん with 金.|ごん,つと,つとめる,づと,づとめ,つとまる,いそ,いそしむ|勤める=つとめる=to work for;通勤=つうきん=commuting;出勤=しゅっきん=going to work
+討|トウ|debate, attack|Words that gain inch by inch: a debate.|I debate on my TOES. とう.|う,うつ|検討=けんとう=consideration;討論=とうろん=debate;討つ=うつ=to attack, to defeat
+締|テイ|tighten, fasten|The emperor's sash is thread pulled tight.|TAme that loose knot: tighten it. It shares てい with 提.|し,しまる,しまり,しめる,しめ,じ,じめ|締める=しめる=to tighten, to fasten;締め切り=しめきり=deadline;締結=ていけつ=concluding (a treaty)
+江|コウ|large river, inlet|Water big enough for boats and craft: a great river.|COlumbia is a large river. It shares こう with 工.|え|江戸=えど=Edo (old Tokyo);江戸時代=えどじだい=Edo period
+統|トウ|unite, govern|Private legs marching under one lid, all tied by a thread: united.|Unite from head to TOE. It shares とう with 討.|す,すべる,ほび,ほびる|伝統=でんとう=tradition;大統領=だいとうりょう=president;統一=とういつ=unification
+将|ショウ|commander, about to|The general gets out of bed, claws at the map and moves the army an inch.|The commander puts on a SHOW. It shares しょう with 小.|そう,まさ,まさに,はた,ひきい,ひきいる,もって|将来=しょうらい=future;将軍=しょうぐん=shogun, general;将棋=しょうぎ=shogi, Japanese chess
+聴|チョウ|listen carefully|Your ear is a net that catches ten sounds and passes them to your heart.|Listen: someone is CHOpping. It shares ちょう with 朝.|てい,き,きく,ゆる,ゆるす|聴く=きく=to listen (carefully);聴解=ちょうかい=listening comprehension;視聴者=しちょうしゃ=viewer, audience
+興|キョウ|interest, rise|Many hands lift the same table together. Now everyone's interest rises.|KYOto is of interest. It shares きょう with 京.|こう,おこ,おこる,おこす|興味=きょうみ=interest;興奮=こうふん=excitement;復興=ふっこう=reconstruction, revival
+遺|イ|leave behind|In the middle of the road lies one shell that someone left behind.|EAch thing left behind. It shares い with 以.|ゆい,のこ,のこす|遺産=いさん=inheritance, heritage;世界遺産=せかいいさん=World Heritage;遺跡=いせき=ruins, remains
+象|ショウ|elephant, image|An elephant's head on a body like a pig's.|SHOW me the elephant. It shares しょう with 小.|ぞう,かたど,かたどる|象=ぞう=elephant=しょう;印象=いんしょう=impression;対象=たいしょう=target, subject;現象=げんしょう=phenomenon
+徴|チョウ|sign, collect|Step up the mountain. The king strikes a gong: it is a sign.|A CHOsen sign. It shares ちょう with 長.|ち,しるし|特徴=とくちょう=characteristic, feature;象徴=しょうちょう=symbol;徴収=ちょうしゅう=collecting (fees or tax)
+城|ジョウ|castle|Earth piled up until it becomes a castle.|JOE's castle. It shares じょう with 場.|せい,しろ|城=しろ=castle=じょう,き;大阪城=おおさかじょう=Osaka Castle;城下町=じょうかまち=castle town
+奇|キ|strange|A big can of something. How strange.|A strange KEY. It shares き with 気.|く,くしき,あや,あやしい,くし,めずら,めずらしい|奇妙=きみょう=strange, odd;奇数=きすう=odd number;好奇心=こうきしん=curiosity
+跡|セキ|trace, ruins|Leg prints in red: someone has left a trace.|SECKs of time leave a trace. SEK-kee: せき.|あと|跡=あと=trace, mark=せき;奇跡=きせき=miracle;足跡=あしあと=footprint=そくせき
+祭|サイ|festival|A right hand puts meat on the altar to show the gods: a festival.|The festival is over. SIGH. It shares さい with 最.|まつ,まつる,まつり|祭り=まつり=festival;文化祭=ぶんかさい=culture festival (at school);祭日=さいじつ=national holiday
+橋|キョウ|bridge|Tree trunks laid from one tall tower to the next: a bridge.|A bridge in KYOto. It shares きょう with 京.|はし|橋=はし=bridge=きょう;歩道橋=ほどうきょう=footbridge;鉄橋=てっきょう=railway bridge
+旧|キュウ|old, former|A stick stood by the sun to count the days: they are old now.|A CUE from the old days. It shares きゅう with 九.|ふる,ふるい,もと|旧=きゅう=old, former=ふる,もと;旧姓=きゅうせい=maiden name;復旧=ふっきゅう=restoration, repair=ふくきゅう;旧友=きゅうゆう=old friend
+架|カ|rack, build across|You add one tree across another: a rack.|The CAr goes on the rack. It shares か with 加.|かける,かかる|架空=かくう=imaginary, fictional=がくう;高架=こうか=elevated (road or track);架ける=かける=to build across (a bridge);十字架=じゅうじか=cross
+章|ショウ|chapter, badge|You stand up early to read one more chapter.|A SHOW in five chapters. It shares しょう with 象.||文章=ぶんしょう=writing, sentence=もんじょう,もんぞう;第一章=だいいっしょう=chapter one;章=しょう=chapter
+節|セツ|season, joint|Bamboo has joints, like the seasons. You kneel to a bowl of grain in each one.|The SETS are joined. SETS-oo: せつ.|せち,ふし,ぶし,のっと|季節=きせつ=season;調節=ちょうせつ=adjustment;節約=せつやく=saving, economising
+与|ヨ|give, grant|A hand hooked under a gift, ready to give it.|YO, give me that!|あた,あたえる,あずか,あずかる,くみ,くみする,ともに|与える=あたえる=to give;給与=きゅうよ=salary, pay;与党=よとう=ruling party
+離|リ|separate, apart|The small bird flies off the back of the horned beast: they separate.|They split the LEAse and separate. It shares り with 理.|はな,はなれる,はなす|離れる=はなれる=to separate, to leave;離婚=りこん=divorce;距離=きょり=distance
+鼻|ビ|nose|Pointing at oneself with two hands, over the rice field: this is my nose.|A BEE on your nose. It shares び with 美.|はな|鼻=はな=nose;鼻水=はなみず=runny nose;耳鼻科=じびか=ear, nose and throat clinic
+津|つ|harbour, ferry|Water painted with a brush: a quiet harbour.|TWO boats in the harbour. TSU: a Japanese reading.|しん|津波=つなみ=tsunami;興味津々=きょうみしんしん=very interested;津々浦々=つつうらうら=all over the country=つづうらうら
+我|ガ|I, self, ego|A hand holding a spear, guarding what is mine: me!|The GArden is mine, says I.|われ,わ,わが|我々=われわれ=we;我慢=がまん=patience, putting up with;我が国=わがくに=our country;怪我=けが=injury
+慢|マン|lazy, boastful, slow|A heart that lies in the sun in a net, hand waving: lazy.|A lazy MAN. It shares まん with 万.||自慢=じまん=boasting, pride;慢性=まんせい=chronic
+紹|ショウ|introduce|A thread ties two strangers: with one sharp word the mouth introduces them.|SHOW me your friend: introduce us. It shares しょう with 小.||紹介=しょうかい=introduction;自己紹介=じこしょうかい=introducing yourself
+梅|バイ|plum|A tree that flowers first every spring: the plum.|BUY plums. It shares ばい with 売.|うめ|梅=うめ=plum=むめ;梅雨=つゆ=rainy season=ばいう;梅干し=うめぼし=pickled plum;梅酒=うめしゅ=plum wine
+愁|シュウ|sorrow, grief|Autumn in the heart: sorrow.|I lost a SHOE. Sorrow! It shares しゅう with 秋.|うれ,うれえる,うれい|郷愁=きょうしゅう=homesickness, nostalgia;哀愁=あいしゅう=sorrow;愁い=うれい=grief, sadness;ご愁傷様=ごしゅうしょうさま=my condolences`,
+    `
+挨|アイ|push close|A hand pushes through, with a private arrow to clear the way.|EYE to eye: we are close. Say あい.|ひら,ひらく|挨拶=あいさつ=greeting
+拶|サツ|press close|A hand pushes the evening crowd along like streams bending past.|The crowd presses close and my hat SATS crooked. SATS-oo: さつ.|せま,せまる|挨拶=あいさつ=greeting
+傷|ショウ|wound, injury|A person bent over under the sun's hot rays: burnt and wounded.|SHOW me the wound. It shares しょう with 小.|きず,いた,いたむ,いためる|傷=きず=wound, scratch;負傷=ふしょう=injury;傷つける=きずつける=to hurt, to wound
+雰|フン|atmosphere, fog|Rain divided into tiny drops hangs in the air: an atmosphere.|A FUN atmosphere. It shares ふん with 分.||雰囲気=ふんいき=atmosphere, mood=ふいんき
+泥|デイ|mud|Water under the roof, scooped out with a spoon: mud.|A rainy DAY makes mud. でい.|ない,で,に,どろ,なず,なずむ|泥=どろ=mud;泥棒=どろぼう=thief=どろぼー;泥水=どろみず=muddy water=でいすい
+継|ケイ|inherit, continue|A thread ties the rice store in the corner to the next generation: you inherit it.|I inherit the CAKE. It shares けい with 契.|つ,つぐ,まま|継ぐ=つぐ=to inherit, to take over;継続=けいぞく=continuation;中継=ちゅうけい=live broadcast, relay=なかつぎ
+固|コ|hard, firm|Something ancient, shut in a wall for ages: it has gone hard.|A hard COconut. It shares こ with 古.|かた,かためる,かたまる,かたまり,かたい|固い=かたい=hard, firm;固まる=かたまる=to harden;固定=こてい=fixing in place;頑固=がんこ=stubborn
+個|コ|individual, piece|A person with a hard shell of their own: an individual.|Each COconut is an individual. It shares こ with 固.|か|個人=こじん=individual;一個=いっこ=one (small thing);個性=こせい=individuality
+箇|カ|item, place|Hard bamboo tags, one tied to each item.|A CArd on each item. か.|こ|箇所=かしょ=place, spot;箇条書き=かじょうがき=itemised list, bullet points
+霊|レイ|spirit, ghost|Rain falls on two lines and a row of spikes. A ghost stands on the fence.|A RAY of ghostly light. It shares れい with 礼.|りょう,たま|幽霊=ゆうれい=ghost;霊=れい=spirit, soul=たましい,だましい,たま,み,りょう,ろう
+祈|キ|pray|You lay down your axe at the altar and pray.|The KEY is to pray. It shares き with 奇.|いの,いのる|祈る=いのる=to pray;お祈り=おいのり=prayer
+様|ヨウ|manner, Mr/Ms (polite)|A sheep under a tree by the water: a calm manner.|YO, Sir! Mind your manner. It shares よう with 用.|しょう,さま,さん|様々=さまざま=various=さまさま;お客様=おきゃくさま=customer, guest (polite);様子=ようす=state, appearance;神様=かみさま=god
+箸|はし|chopsticks|Bamboo sticks an old man uses, a dot of rice between them, every day under the sun.|HA! SHE drops her chopsticks. は, し.|ちょ,ちゃく|箸=はし=chopsticks;割り箸=わりばし=disposable chopsticks
+牧|ボク|pasture|You strike the ground with a stick to move the cow to its pasture.|My BOOK is lost in the pasture. BOH-koo: ぼく.|まき|牧場=ぼくじょう=ranch, farm=まきば;遊牧民=ゆうぼくみん=nomads
+令|レイ|order, command|Under the roof someone kneels to hear an order.|A RAY gun and an order: hands up! It shares れい with 礼.||命令=めいれい=order;令和=れいわ=Reiwa era (from 2019)
+鈴|レイ|bell|Metal that gives an order when it rings: a bell.|The bell RAng. れい. It shares its sound with 令.|りん,すず|鈴=すず=bell=りん,れい;風鈴=ふうりん=wind chime
+齢|レイ|age|The order your teeth grow in tells your age.|An X-RAY of teeth shows age. It shares れい with 令.|よわい,とし|年齢=ねんれい=age;高齢者=こうれいしゃ=elderly person
+誕|タン|be born|The family's words are extended: a new voice is born.|Born with a TAN. It shares たん with 短.||誕生日=たんじょうび=birthday;誕生=たんじょう=birth
+搭|トウ|board, load|Hands fit the grass bales together and load them on board.|Mind your TOE as you board. It shares とう with 討.||搭乗=とうじょう=boarding (a plane);搭乗口=とうじょうぐち=boarding gate
+符|フ|tag, mark|A piece of bamboo you attach as a tag.|A tag on my FOOt. It shares ふ with 付.||切符=きっぷ=ticket;音符=おんぷ=musical note;符号=ふごう=sign, mark
+換|カン|exchange|A hand reaches to a person in a window: money in exchange for a ticket.|Exchange this CAN. It shares かん with 間.|か,かえる,かわる|交換=こうかん=exchange;換える=かえる=to exchange;乗り換え=のりかえ=changing trains;換気=かんき=ventilation
+携|ケイ|carry with you|A small bird on your hand, one leg bent: you carry it with you.|Carry CAKE with you. It shares けい with 契.|たずさ,たずさえる,たずさわる|携帯=けいたい=mobile phone=けーたい;携わる=たずさわる=to be involved in
+帯|タイ|belt, sash, zone|A buckle on a cover of cloth: a belt.|TIE your belt. It shares たい with 太.|お,おびる,おび|帯=おび=sash, obi=たらし,たい;携帯電話=けいたいでんわ=mobile phone;時間帯=じかんたい=time slot
+蔵|ゾウ|storehouse, hide away|Under grass on a cliff, a retainer with a spear guards the storehouse.|ZOmbies hide in the storehouse. ぞう.|そう,くら,おさ,おさめる,かく,かくれる|冷蔵庫=れいぞうこ=refrigerator;蔵=くら=storehouse, warehouse=ぞう;地蔵=じぞう=Jizo statue
+鍵|かぎ|key|Metal, built to fit one door: a key.|A KAyak GEEk lost the key. か, ぎ.|けん|鍵=かぎ=key=けん;合鍵=あいかぎ=spare key;鍵盤=けんばん=keyboard (of a piano)
+預|ヨ|deposit, entrust|You pay in advance and get a page to prove it: a deposit.|YO, look after my deposit. It shares よ with 予.|あず,あずける,あずかる|預ける=あずける=to leave with, to deposit;預金=よきん=bank deposit;預かる=あずかる=to look after
+乾|カン|dry|The sun in the grass makes every blade bend and curl: dry.|A dry CAN. It shares かん with 間.|けん,かわ,かわく,かわかす,ほ,ほす,ひ,ひる,いぬい|乾く=かわく=to get dry;乾杯=かんぱい=cheers!;乾電池=かんでんち=dry battery;乾燥=かんそう=dryness
+士|シ|gentleman, warrior|A man with broad shoulders and narrow feet: a warrior.|SHE is a warrior. It shares し with 仕.|さむらい|武士=ぶし=samurai, warrior=ぶふ,もののふ;富士山=ふじさん=Mount Fuji=ふじやま;弁護士=べんごし=lawyer
+護|ゴ|protect, guard|Soft words, and a right hand round a small bird in the grass: you protect it.|GO and protect them. It shares ご with 語.|まも,まもる|看護師=かんごし=nurse;保護=ほご=protection;介護=かいご=nursing care
+靴|くつ|shoes|Leather changed into something new: shoes.|COO! TSUper shoes. く, つ.|か|靴=くつ=shoes;靴下=くつした=socks;長靴=ながぐつ=boots=ちょうか`,
+    `
+召|ショウ|summon, call for|A mouth calls out under a raised sword: you are summoned.|You are summoned to the SHOW. It shares しょう with 紹.|め,めす|召し上がる=めしあがる=to eat, to drink (honorific);召集=しょうしゅう=calling together
+司|シ|official, preside|A bent arm over a mouth giving instructions: the official.|SHE is the official. It shares し with 士.|つかさど,つかさどる|司会=しかい=hosting, chairing;上司=じょうし=boss;司る=つかさどる=to be in charge of
+鶏|ケイ|chicken|A bird with claws, and her husband crows at dawn: chickens.|A chicken in the CAKE. It shares けい with 携.|にわとり,とり|鶏肉=とりにく=chicken (meat)=けいにく,ちょうにく;鶏=にわとり=chicken=とり,かけ,くたかけ;養鶏=ようけい=chicken farming
+豚|トン|pig, pork|A pig as round as the moon: ready to be pork.|A TON of pork. とん.|ぶた|豚=ぶた=pig=とん;豚肉=ぶたにく=pork=とんにく;豚カツ=とんかつ=pork cutlet
+阪|ハン|slope, Osaka|You lean against the hill: it is a slope, like the one Osaka is named after.|HAN climbs the slope. It shares はん with 反.|さか|大阪=おおさか=Osaka=おおざか;阪神=はんしん=Osaka and Kobe
+暇|カ|free time, leisure|A day in the sun, on borrowed time: leisure.|A CAr trip in my free time. It shares か with 加.|ひま,いとま|暇=ひま=free time=いとま;休暇=きゅうか=holiday, time off
+趣|シュ|taste, purport|You run to take the thing you like. It is a matter of taste.|SHOO, I have better taste. It shares しゅ with 取.|おもむき,おもむ,おもむく|趣味=しゅみ=hobby;趣旨=しゅし=aim, point;趣=おもむき=charm, flavour
+屈|クツ|bend, yield|The roof is low. To go out you have to bend.|Bend over to tie your COOl shoeTS. くつ.|かが,かがむ,かがめる|退屈=たいくつ=boring;理屈=りくつ=reason, argument;屈辱=くつじょく=humiliation
+緊|キン|tense, tight|The retainer's right hand pulls the thread tight. Everyone is tense.|KEEN and tense. It shares きん with 勤.|し,しめる,しまる|緊張=きんちょう=tension, nervousness;緊急=きんきゅう=emergency, urgent
+暖|ダン|warm|One friend holds you like a claw in the sun: warm.|DAN is warm. It shares だん with 段.|のん,あたた,あたたか,あたたかい,あたたまる,あたためる|暖かい=あたたかい=warm=あったかい;暖房=だんぼう=heating;温暖化=おんだんか=global warming
+傘|サン|umbrella|Four people under one roof on a pole: an umbrella.|The SUN is out, yet I hold an umbrella. It shares さん with 三.|かさ|傘=かさ=umbrella=からかさ;日傘=ひがさ=parasol;傘下=さんか=affiliated with
+邪|ジャ|wicked|A tusk breaks through the town wall: something wicked is here.|JAckals are wicked. じゃ.|よこし,よこしま|風邪=かぜ=a cold=ふうじゃ;邪魔=じゃま=in the way, disturbance;無邪気=むじゃき=innocent
+救|キュウ|rescue, save|Somebody requests help and you strike out to save them.|On CUE, a rescue. It shares きゅう with 球.|すく,すくう|救う=すくう=to save, to rescue;救急車=きゅうきゅうしゃ=ambulance;救助=きゅうじょ=rescue
+義|ギ|justice, morality|I give a sheep of my own: that is what justice asks of me.|A GEEk for justice. It shares ぎ with 技.||主義=しゅぎ=principle, -ism;意義=いぎ=significance;正義=せいぎ=justice;講義=こうぎ=lecture
+儀|ギ|ceremony|A person doing justice to the occasion: a ceremony.|A GEEk at a ceremony. It shares ぎ with 義.||儀式=ぎしき=ceremony;礼儀=れいぎ=manners;お辞儀=おじぎ=bow
+泉|セン|spring, fountain|White water bubbling up: a spring.|CENts thrown in the fountain. It shares せん with 線.|いずみ|温泉=おんせん=hot spring;泉=いずみ=spring, fountain
+聖|セイ|holy, sacred|A king with an ear for heaven and a mouth that repeats it: holy.|SAY a holy word. It shares せい with 生.|しょう,ひじり|聖書=せいしょ=the Bible;神聖=しんせい=sacred
+幹|カン|trunk, main part|From the sunny grass up to the roof runs one strong pole: the trunk.|A trunk like a CAN. It shares かん with 乾.|みき|新幹線=しんかんせん=bullet train;幹=みき=tree trunk=かん,から;幹部=かんぶ=executive, leaders
+腐|フ|rot, decay|Meat left attached to a hook in a shelter: it rots.|FOOd that rots. It shares ふ with 付.|くさ,くさる,くされる,くされ,くさらす,くさす|豆腐=とうふ=tofu;腐る=くさる=to rot, to go bad
+閣|カク|tower, cabinet|Each gate leads up to the same tower, where the cabinet meets.|A CACtus on top of the tower. It shares かく with 格.||内閣=ないかく=cabinet (government);金閣寺=きんかくじ=Temple of the Golden Pavilion;閣僚=かくりょう=cabinet minister
+越|エツ|go over, cross|You run over the border with a battle-axe.|It gETS over the wall. ETS-oo: えつ.|おつ,こ,こす,ご,ごし,こえる,ごえ|越える=こえる=to go over, to exceed;引っ越す=ひっこす=to move house=ひきこす;追い越す=おいこす=to overtake;優越感=ゆうえつかん=sense of superiority
+納|ノウ|pay, supply, accept|You tie the money inside with thread and pay it.|NO, I won't pay. It shares のう with 能.|なっ,な,なん,とう,おさ,おさめる,おさまる|納得=なっとく=being convinced, agreeing;納豆=なっとう=natto (fermented beans);納める=おさめる=to pay, to supply;納税=のうぜい=paying tax
+匹|ひき|counter for small animals|An animal curled up in its box, two legs showing. That makes one.|HE KEEps small animals. ひ, き.|ひつ|一匹=いっぴき=one (small animal);二匹=にひき=two (small animals);匹敵=ひってき=being a match for
+磨|マ|polish, brush|In a shelter by the grove, you rub a stone until it shines.|MAma says: brush your teeth.|みが,みがく,す,する|磨く=みがく=to polish, to brush;歯磨き=はみがき=brushing your teeth;研磨=けんま=polishing
+賛|サン|approve, praise|Two husbands put down a shell each: they approve.|The SUN approves. It shares さん with 傘.|たす,たすける,たた,たたえる|賛成=さんせい=agreement, approval;賛否=さんぴ=for and against;絶賛=ぜっさん=high praise
+呂|ロ|backbone, bath (in 風呂)|Two bones joined by a short stroke: a backbone, resting in the bath.|ROw your boat in the bath.|りょ,せぼね|風呂=ふろ=bath;お風呂=おふろ=bath (polite);風呂場=ふろば=bathroom
+僚|リョウ|colleague, official|The person you sit beside at the bonfire: a colleague.|A colleague from RIO. It shares りょう with 両.||同僚=どうりょう=colleague;官僚=かんりょう=bureaucrat
+刺|シ|stab, pierce|A thorn and a knife: both stab.|SHE stabs the meat. It shares し with 士.|さ,さす,ささる,さし,とげ|刺す=さす=to stab, to sting;刺身=さしみ=sashimi;名刺=めいし=business card;刺激=しげき=stimulus
+営|エイ|run (a business)|Sparks over the roof and a strong spine below: you run the business day and night.|An A for how you run it. It shares えい with 英.|いとな,いとなむ,いとなみ|経営=けいえい=management;営業=えいぎょう=business, sales;営む=いとなむ=to run (a business)
+賃|チン|rent, wages|It is your duty to hand over the shells: rent day.|Chin up, pay the rent. ちん.||家賃=やちん=rent;運賃=うんちん=fare;賃金=ちんぎん=wages=ちんきん`,
+    `
+誘|ユウ|invite, tempt|Words as tempting as ripe grain: you bend a leg and come along. An invitation.|YOU are invited. It shares ゆう with 由.|さそ,さそう,いざな,いざなう|誘う=さそう=to invite=いざなう;誘惑=ゆうわく=temptation;勧誘=かんゆう=canvassing, inviting to join
+佐|サ|assistant, help|The person on your left: your assistant.|SAnta's assistant. It shares さ with 査.||佐藤=さとう=Sato (surname);補佐=ほさ=assistant, aide
+藤|トウ|wisteria|A vine that rolls up towards the moon and falls back like water: wisteria.|Wisteria round my TOE. It shares とう with 討.|どう,ふじ|藤=ふじ=wisteria;伊藤=いとう=Ito (surname);葛藤=かっとう=conflict, inner struggle=つづらふじ
+盗|トウ|steal|"The next dish is mine." You steal it.|I steal on tipTOE. It shares とう with 討.|ぬす,ぬすむ,ぬすみ|盗む=ぬすむ=to steal;強盗=ごうとう=robbery, robber;盗難=とうなん=theft
+保|ホ|keep, preserve|A person with a mouth to feed stores fruit under the tree: it will keep.|Keep the HOse. ほ.|ほう,たも,たもつ|保存=ほぞん=preservation, saving;保険=ほけん=insurance;保つ=たもつ=to keep, to maintain=もつ
+褒|ホウ|praise|Something to keep close, inside your robe: words of praise.|Praise the new HOme. It shares ほう with 方.|ほ,ほめる|褒める=ほめる=to praise;褒美=ほうび=reward
+怒|ド|angry|A woman's right hand on her heart: how dare you! She is angry.|DOn't get angry. It shares ど with 度.|ぬ,いか,いかる,おこ,おこる|怒る=おこる=to get angry=いかる;怒り=いかり=anger;怒鳴る=どなる=to shout at
+資|シ|resources, funds|Shells kept for the next project: your resources.|SHE has the funds. It shares し with 士.||資料=しりょう=materials, data;資格=しかく=qualification;資源=しげん=resources;投資=とうし=investment
+踏|トウ|step on, tread|A leg treads in the water on a sunny day.|You step on my TOE. It shares とう with 盗.|ふ,ふむ,ふまえる|踏む=ふむ=to step on;踏切=ふみきり=level crossing;雑踏=ざっとう=crowd, throng
+警|ケイ|warn, guard|A phrase, a strike on the grass, then stronger words: a warning.|I warn you: hands off the CAKE. It shares けい with 携.|いまし,いましめる|警察=けいさつ=police;警告=けいこく=warning;警備=けいび=security, guarding
+察|サツ|guess, perceive|Sounds under the roof: you guess there is a festival inside.|I guess the hat SATS well. SATS-oo: さつ.||警察官=けいさつかん=police officer;観察=かんさつ=observation;診察=しんさつ=medical examination
+壊|カイ|break, destroy|Ten nets and a robe fall to the earth: everything is broken.|A broken KItE. It shares かい with 会.|え,こわ,こわす,こわれる,やぶ,やぶる|壊れる=こわれる=to break, to be broken;壊す=こわす=to break, to destroy;破壊=はかい=destruction
+兼|ケン|combine, at the same time|One hand holding two stalks of grain at once: two jobs combined.|KEN has two jobs at once. It shares けん with 見.|か,かねる|兼ねる=かねる=to combine, to serve as both;兼業=けんぎょう=side business
+嫌|ケン|dislike|A woman asked to combine two jobs: she dislikes it.|KEN dislikes it. It shares けん with 兼.|げん,きら,きらう,きらい,いや|嫌い=きらい=disliked=ぎらい;嫌=いや=unpleasant, no way=や;嫌悪=けんお=disgust
+狭|キョウ|narrow|A beast squeezed between two walls: narrow.|Narrow streets in KYOto. It shares きょう with 京.|こう,せま,せまい,せば,せばめる,せばまる,さ|狭い=せまい=narrow, small (space);狭心症=きょうしんしょう=angina
+鎌|かま|sickle|Metal that gathers many stalks into one bundle: a sickle.|The KArate MAster swings a sickle. か, ま.|れん,けん|鎌倉=かまくら=Kamakura;鎌=かま=sickle
+倉|ソウ|barn, warehouse|A roof, a door and an opening for the grain: a barn.|SO much grain in the barn. It shares そう with 早.|くら|倉庫=そうこ=warehouse;倉=くら=barn, storehouse
+覧|ラン|look over, view|The retainer bends over one page to see it all: a look over it.|I RAN to view it. らん.|み,みる|ご覧=ごらん=look (honorific);展覧会=てんらんかい=exhibition;一覧=いちらん=list, overview
+恵|ケイ|blessing|A child's heart spins like a top: what a blessing.|CAKE is a blessing. It shares けい with 警.|え,めぐ,めぐむ,めぐみ|知恵=ちえ=wisdom;恵む=めぐむ=to bless, to give to;恩恵=おんけい=benefit, favour
+赦|シャ|pardon, forgive|Red with anger, about to strike, you stop: you pardon them.|You broke my SHAdes. I forgive you. It shares しゃ with 社.||恩赦=おんしゃ=amnesty, pardon;容赦=ようしゃ=mercy
+永|エイ|eternal|One drop, then a river that runs on for ever.|An A that lasts for ever. It shares えい with 営.|なが,ながい|永遠=えいえん=eternity, for ever;永い=ながい=very long (time);永住=えいじゅう=living somewhere permanently
+煙|エン|smoke|A fire in the west, smouldering on the earth: smoke.|Smoke at the END. It shares えん with 延.|けむ,けむる,けむり,けむい|煙=けむり=smoke=けぶり,けむ,けぶ;禁煙=きんえん=no smoking;喫煙=きつえん=smoking
+望|ボウ|hope, desire|A lost king looks up at the moon and hopes.|I hope to find my BOW. It shares ぼう with 忘.|もう,のぞ,のぞむ,もち|希望=きぼう=hope;望む=のぞむ=to hope for;失望=しつぼう=disappointment
+労|ロウ|labour|Sparks fly over the roof from all that power: labour.|ROW the boat: hard labour. ろう.|ろうする,いたわ,いたわる,いた,いたずき,ねぎら,つか,つかれる,ねぎらう|苦労=くろう=hardship;過労=かろう=overwork;疲労=ひろう=fatigue
+情|ジョウ|feeling, facts|A blue heart: that is a feeling.|JOE has feelings. It shares じょう with 条.|せい,なさ,なさけ|情報=じょうほう=information;友情=ゆうじょう=friendship;事情=じじょう=circumstances;情け=なさけ=sympathy, pity
+極|キョク|extreme, pole|A pole of wood squeezed between earth and sky: the extreme end of the world.|KYOto COOks go to extremes. It shares きょく with 曲.|ごく,きわ,きわめる,きわまる,きわまり,きわみ,き,きめる,ぎ,ぎめ,きまる|積極的=せっきょくてき=positive, active;北極=ほっきょく=North Pole;極めて=きわめて=extremely
+位|イ|rank, position|Where a person stands: their rank.|EEls rank last. It shares い with 囲.|くらい,ぐらい|一位=いちい=first place;地位=ちい=position, status;位=くらい=rank=い;単位=たんい=unit, credit
+必|ヒツ|certainly, must|A heart pinned down by one slash: it must stay, for certain.|He certainly HITS it. HITS-oo: ひつ.|かなら,かならず|必ず=かならず=certainly, without fail;必要=ひつよう=necessary;必死=ひっし=desperate
+科|カ|department, subject|Grain measured out with a ladle: a share for every department.|A CAr for each department. It shares か with 加.||科学=かがく=science;教科書=きょうかしょ=textbook;内科=ないか=internal medicine
+玄|ゲン|mysterious, dark|A short thread under a lid. What is it for? A mystery.|AGAIN a mystery: げん. It shares げん with 元.|くろ,くろい|玄関=げんかん=entrance hall;玄米=げんまい=brown rice=くろごめ,くろまい,こくまい`,
+    `
+系|ケイ|system, lineage|Threads hanging from one line: a family tree, a system.|A CAKE system. It shares けい with 警.||体系=たいけい=system;太陽系=たいようけい=solar system;系統=けいとう=lineage, system
+欠|ケツ|lack, missing|Someone yawns. They lack sleep.|There is a lack of KETtles, TSUper sad. けつ.|けん,か,かける,かく|欠席=けっせき=absence;欠点=けってん=fault, weak point;欠ける=かける=to be chipped, to lack
+県|ケン|prefecture|An eye in every corner, down to the small ones, watches the prefecture.|KEN lives in the next prefecture. It shares けん with 見.|か,かける|県=けん=prefecture=あがた;県民=けんみん=people of a prefecture;県庁=けんちょう=prefectural office
+懸|ケン|hang, suspend|The whole prefecture hangs by a thread, and your heart hangs with it.|KEN hangs on. It shares けん with 県.|け,か,かける,かかる|一生懸命=いっしょうけんめい=with all one's might;懸ける=かける=to stake, to risk;懸念=けねん=worry, concern
+困|コン|be in trouble|A tree shut in a box has no room to grow. It is in trouble.|A CONman is in trouble. It shares こん with 今.|こま,こまる|困る=こまる=to be in trouble;貧困=ひんこん=poverty
+断|ダン|cut off, refuse|An axe cuts off the rice in the corner. "No more!"|DAN refuses. It shares だん with 段.|た,たつ,ことわ,ことわる,さだ,さだめる|断る=ことわる=to refuse;判断=はんだん=judgement;横断歩道=おうだんほどう=pedestrian crossing;断水=だんすい=water cut
+収|シュウ|take in, income|A right hand takes the harvest in off a hooked post: income.|Put your income in a SHOE. It shares しゅう with 週.|おさ,おさめる,おさまる|収入=しゅうにゅう=income;収める=おさめる=to obtain, to put away;吸収=きゅうしゅう=absorption
+睡|スイ|sleep, drowsy|Your eyelid hangs down like a branch: you sleep.|SWEEt sleep. It shares すい with 水.|ねむ,ねむる,ねむい|睡眠=すいみん=sleep;睡眠薬=すいみんやく=sleeping pills;熟睡=じゅくすい=sound sleep
+紅|コウ|crimson, deep red|Thread dyed by a master of the craft: deep red.|A crimson COat. It shares こう with 工.|く,べに,くれない,あか,あかい|紅茶=こうちゃ=black tea;紅葉=こうよう=autumn leaves=もみじ;口紅=くちべに=lipstick
+階|カイ|floor, stairs|A hill cut into steps so that all can climb it: stairs.|A KItE from the top floor. It shares かい with 会.|きざはし|一階=いっかい=ground floor, first floor;階段=かいだん=stairs;段階=だんかい=stage, step=きざはし,きだはし,はし
+割|カツ|divide, split|Under the roof you take a knife to the plant and divide it for every mouth.|CATS split the fish. CATS-oo: かつ.|わ,わる,わり,われる,さ,さく|割る=わる=to divide, to break;時間割=じかんわり=timetable;分割=ぶんかつ=division=ぶわり;役割=やくわり=role, part
+功|コウ|achievement, merit|Craft and power together: an achievement.|My COat won a medal: what an achievement. It shares こう with 工.|く,いさお|成功=せいこう=success;功績=こうせき=achievement
+印|イン|seal, mark|A hand presses down a seal: it leaves a mark.|A mark in INk. It shares いん with 員.|しるし,じるし,しる,しるす|印刷=いんさつ=printing;印=しるし=mark, sign=いん;矢印=やじるし=arrow sign
+塩|エン|salt|From the earth to a dish to your mouth: salt.|Salt it at the END. It shares えん with 円.|しお|塩=しお=salt=えん;食塩=しょくえん=table salt;塩分=えんぶん=salt content
+達|タツ|attain, reach|The sheep go over earth and road and reach their field.|I reach my TATTered shoeS. TATS-oo: たつ.|だ,たち|友達=ともだち=friend;発達=はったつ=development;達する=たっする=to reach;配達=はいたつ=delivery=はいだつ
+制|セイ|system, control|A tree trimmed with a knife: it is under control.|SAY the rules: we are in control. It shares せい with 生.||制度=せいど=system;制服=せいふく=uniform;制限=せいげん=limit, restriction
+製|セイ|manufacture, made in|A robe made under strict control: manufactured.|SAY where it was made. It shares せい with 制.||製品=せいひん=product;日本製=にほんせい=made in Japan;製造=せいぞう=manufacturing
+解|カイ|solve, undo|A sword takes the horn off a cow: the problem is solved.|A KItE string to undo. It shares かい with 会.|げ,と,とく,とかす,とける,ほど,ほどく,ほどける,わか,わかる,さと,さとる|理解=りかい=understanding;解決=かいけつ=solution;解く=とく=to solve=ほどく;誤解=ごかい=misunderstanding
+留|リュウ|stay, detain|You open the shutters on the rice field: you have decided to stay.|YOU'RE staying: りゅう. It shares りゅう with 流.|る,と,とめる,とまる,とど,とどめる,とどまる,るうぶる|留学生=りゅうがくせい=foreign student;留守=るす=being away from home;留学=りゅうがく=studying abroad;書留=かきとめ=registered mail
+競|キョウ|compete|Two older brothers stand side by side, ready to race.|KYOto competes. It shares きょう with 京.|けい,きそ,きそう,せ,せる,くら,くらべる|競争=きょうそう=competition;競う=きそう=to compete;競馬=けいば=horse racing=くらべうま
+機|キ|machine, chance|A wooden loom: the first machine.|Turn the KEY in the machine. It shares き with 気.|はた|飛行機=ひこうき=aeroplane;機会=きかい=opportunity;機械=きかい=machine;機能=きのう=function
+慮|リョ|consider|You see a tiger and think: consider this carefully.|Consider RYOkan inns. りょ.|おもんぱく,おもんぱくる,おもんぱか,おもんぱかる|遠慮=えんりょ=holding back;配慮=はいりょ=consideration;考慮=こうりょ=taking into account
+輪|リン|wheel, ring|Spokes set side by side like pages, on a car: a wheel.|The wheel makes a RINg. りん.|わ|車輪=しゃりん=wheel;指輪=ゆびわ=ring;輪=わ=ring, circle=りん;五輪=ごりん=the Olympics
+雑|ザツ|mixed, rough|Nine sorts of small bird in one tree: all mixed.|ZATs a mixed bag. ZATS-oo: ざつ.|ぞう,まじ,まじえる,まじる|雑誌=ざっし=magazine;複雑=ふくざつ=complicated;雑音=ざつおん=noise
+影|エイ|shadow, image|Three dark strokes drawn beside the scenery: its shadow.|An A casts a shadow. It shares えい with 英.|かげ|影響=えいきょう=influence;影=かげ=shadow;撮影=さつえい=photography, filming
+豊|ホウ|plentiful, rich|A happy tune over a pot of beans: there is plenty.|Plenty for the HOme. It shares ほう with 方.|ぶ,ゆた,ゆたか,とよ|豊か=ゆたか=rich, plentiful;豊富=ほうふ=abundant;豊作=ほうさく=good harvest
+深|シン|deep|Water at the bottom of a deep hole.|SHIN-deep in water. It shares しん with 申.|ふか,ふかい,ぶか,ぶかい,ふかまる,ふかめる,み|深い=ふかい=deep;深夜=しんや=late at night;深刻=しんこく=serious
+訓|クン|instruction, kun reading|Words that flow like a river: instruction.|COON: the raccoon's instruction. くん.|きん,おし,おしえる,よ,よむ,くんずる|訓練=くんれん=training;訓読み=くんよみ=kun reading;教訓=きょうくん=lesson, moral
+勝|ショウ|win|You roll up your sleeves by moonlight and use all your power: you win.|You win the SHOW. It shares しょう with 小.|か,かつ,が,がち,まさ,まさる,すぐ,すぐれる|勝つ=かつ=to win;優勝=ゆうしょう=winning the championship;勝負=しょうぶ=match, game;勝手=かって=selfish, one's own way
+首|シュ|neck, leader|Horns on top of oneself: hold the neck high, like a leader.|SHOO, my neck hurts. It shares しゅ with 取.|くび|首=くび=neck=しゅきゅう,しるし,しゅ,つかさ,おびと,おひと,おうと,このかみ,かしら,こうべ,かぶり,ず,つむり,つむ,つぶり,かぶ;首都=しゅと=capital city;首相=しゅしょう=prime minister;手首=てくび=wrist`,
+    `
+党|トウ|political party|Sparks fly as the older brothers meet under one roof: a party.|The party keeps you on your TOES. It shares とう with 討.|なかま,むら|政党=せいとう=political party;野党=やとう=opposition party;党首=とうしゅ=party leader
+氏|シ|family name, clan|A root holding a clan to the ground: the family name.|SHE has my family name. It shares し with 紙.|うじ|氏名=しめい=full name=うじな;彼氏=かれし=boyfriend;氏=し=Mr, Ms (formal)=うじ
+協|キョウ|cooperate|Ten people add power to power to power: they cooperate.|KYOto cooperates. It shares きょう with 京.||協力=きょうりょく=cooperation;協会=きょうかい=association;妥協=だきょう=compromise
+総|ソウ|total, whole|One thread through every public heart: the whole country.|SO that is the total. It shares そう with 早.|す,すべて,すべ,ふさ|総理大臣=そうりだいじん=prime minister;総合=そうごう=comprehensive;総会=そうかい=general meeting
+区|ク|district, ward|A box on the map with a cross in it: your district.|A COOl district.|おう,こう|地区=ちく=area, district;区別=くべつ=distinction;区役所=くやくしょ=ward office;区切る=くぎる=to divide, to separate
+領|リョウ|territory, govern|The head who gives the orders governs the territory.|RIO is my territory. It shares りょう with 両.|えり|領収書=りょうしゅうしょ=receipt;領土=りょうど=territory;要領=ようりょう=main point, knack
+係|ケイ|connection, person in charge|A person tied into the system: the one in charge.|Who is in charge of the CAKE? It shares けい with 系.|かか,かかる,かかり,がかり,かかわる|関係=かんけい=relationship, connection;係=かかり=person in charge=がかり;係員=かかりいん=attendant
+設|セツ|set up, establish|With words and weapons they set up a camp.|SETS are set up. It shares せつ with 節.|もう,もうける|設備=せつび=equipment, facilities;設計=せっけい=design, plan;建設=けんせつ=construction;設ける=もうける=to set up
+権|ケン|right, authority|The heron at the top of the tree has the right to sit there.|KEN has the right. It shares けん with 県.|ごん,おもり,かり,はか,はかる|権利=けんり=right;人権=じんけん=human rights;権力=けんりょく=power, authority
+派|ハ|faction, group|The water branches off: one group goes its own way.|HA! Our faction wins.||派手=はで=showy, flashy;立派=りっぱ=splendid;派遣=はけん=dispatch, temp work
+共|キョウ|together|Two hands under one load, lifting it together.|Together in KYOto. It shares きょう with 供.|とも,ともに,ども|共に=ともに=together;共通=きょうつう=in common;公共=こうきょう=public;共同=きょうどう=joint, shared
+際|サイ|occasion, edge|A festival on the edge of the hill: a grand occasion.|The occasion ends. SIGH. It shares さい with 祭.|きわ,ぎわ|国際=こくさい=international;実際=じっさい=in fact, reality;際=さい=occasion, when=きわ,ぎわ;交際=こうさい=going out, socialising
+委|イ|entrust, committee|The grain is entrusted to the woman who shares it out.|Entrust it to an EEl. It shares い with 位.|ゆだ,ゆだねる|委員=いいん=committee member;委員会=いいんかい=committee;委ねる=ゆだねる=to entrust
+軍|グン|army|A covered car full of soldiers: the army.|The army has GUNs. ぐん.|いくさ|軍隊=ぐんたい=army, troops;軍人=ぐんじん=soldier;海軍=かいぐん=navy
+判|ハン|judge, seal|A knife cuts it exactly in half: the judge has decided.|HAN is the judge. It shares はん with 半.|ばん,わか,わかる|批判=ひはん=criticism;評判=ひょうばん=reputation;裁判=さいばん=trial;判子=はんこ=personal seal
+策|サク|plan, measure|Bamboo stakes and thorns round the camp: a clever plan.|A plan to SACK the castle. It shares さく with 作.||政策=せいさく=policy;対策=たいさく=countermeasure;散策=さんさく=stroll
+団|ダン|group|People packed inside a wall, an inch apart: a group.|DAN joins the group. It shares だん with 段.|とん,かたまり,まる,まるい|団体=だんたい=group, organisation;集団=しゅうだん=group, mass;布団=ふとん=futon;団地=だんち=housing estate
+官|カン|government official|Stacks of papers under a roof: an official works here.|The official opens a CAN. It shares かん with 館.||長官=ちょうかん=director, secretary=かみ,かん,こう;外交官=がいこうかん=diplomat;器官=きかん=organ (of the body)
+基|キ|base, foundation|Baskets of earth, packed down: the foundation.|The KEY is a good foundation. It shares き with 期.|もと,もとい|基本=きほん=basics;基づく=もとづく=to be based on;基準=きじゅん=standard;基礎=きそ=foundation
+各|カク|each, every|Slow feet stop at each door, and a mouth calls out.|A CACtus for each of us. It shares かく with 格.|おのおの|各地=かくち=every place;各国=かっこく=each country=かくこく;各駅=かくえき=every station;各自=かくじ=each person
+島|トウ|island|A bird rests on a mountain in the sea: an island.|Dip a TOE off the island. It shares とう with 討.|しま|島=しま=island=とう;半島=はんとう=peninsula;広島=ひろしま=Hiroshima;無人島=むじんとう=desert island
+勢|セイ|force, energy|Legs pushing off the round earth with power: what a force.|SAY it with force. It shares せい with 制.|ぜい,いきお,いきおい,はずみ|勢い=いきおい=force, momentum=いきよい;大勢=おおぜい=many people=たいぜい,たいせい;姿勢=しせい=posture;勢力=せいりょく=power, influence
+容|ヨウ|contents, form|A roof over a valley: room for a lot of contents.|YO, look at the contents. It shares よう with 様.|い,いれる|内容=ないよう=contents;美容院=びよういん=beauty salon;容器=ようき=container;容易=ようい=easy, simple
+企|キ|plan, undertake|You stop under a roof to plan the next step.|The KEY to a plan. It shares き with 基.|くわだ,くわだてる,たくら,たくらむ|企業=きぎょう=company, enterprise;企画=きかく=plan, project;企てる=くわだてる=to plan, to attempt
+流|リュウ|flow, current|The lid is off, and private water flows away down the river.|The current takes YOU: りゅう. It shares りゅう with 留.|る,なが,ながれる,ながれ,ながす|流れる=ながれる=to flow;交流=こうりゅう=exchange, interaction;流行=りゅうこう=fashion, trend=はやり;一流=いちりゅう=first-class
+疑|ギ|doubt|A spoon or an arrow? You plant your foot and doubt both.|A GEEk doubts everything. It shares ぎ with 義.|うたが,うたがう|疑う=うたがう=to doubt;疑問=ぎもん=question, doubt;質疑=しつぎ=question, inquiry
+税|ゼイ|tax|The horned big brother comes for part of your grain: tax.|They ZAp my pay with tax. ぜい.||税金=ぜいきん=tax;消費税=しょうひぜい=consumption tax;税務署=ぜいむしょ=tax office
+常|ジョウ|usual, always|The same cloth covering the same mouth, every day: the usual.|JOE has the usual. It shares じょう with 情.|つね,とこ|日常=にちじょう=everyday life;非常に=ひじょうに=extremely;正常=せいじょう=normal;常に=つねに=always
+沢|タク|marsh, abundance|Water you can measure with a ruler, and plenty of it: a marsh.|TACKle the marsh. It shares たく with 宅.|さわ,うるお,うるおい,うるおす,つや|沢山=たくさん=many, a lot=だくさん;贅沢=ぜいたく=luxury;沢=さわ=marsh, mountain stream=たく;光沢=こうたく=gloss, shine
+裁|サイ|judge, cut cloth|A robe cut to shape with a spear. The one who cuts is the judge.|The judge SIGHs. It shares さい with 際.|た,たつ,さば,さばく|裁判所=さいばんしょ=court;裁く=さばく=to judge;独裁=どくさい=dictatorship;裁縫=さいほう=sewing`,
+    `
+状|ジョウ|condition, letter|A dog lying on the bed: what a condition the sheets are in.|JOE's condition is good. It shares じょう with 情.||状況=じょうきょう=situation;状態=じょうたい=state, condition;年賀状=ねんがじょう=New Year's card;招待状=しょうたいじょう=invitation (letter)
+職|ショク|job, employment|An ear for the sound of a spear: a guard's job.|A SHOck: I got the job. It shares しょく with 食.|そく|職業=しょくぎょう=occupation;就職=しゅうしょく=getting a job;職場=しょくば=workplace;職員=しょくいん=staff member
+証|ショウ|evidence, proof|Words shown to be correct: proof.|SHOW me proof. It shares しょう with 紹.|あかし|証明=しょうめい=proof;証拠=しょうこ=evidence;保証=ほしょう=guarantee
+援|エン|aid, help|A hand held out, grabbing one friend and pulling them up: help.|Help to the END. It shares えん with 延.||応援=おうえん=support, cheering on;援助=えんじょ=assistance;支援=しえん=support
+供|キョウ|offer, provide|People together, each offering something.|KYOto provides. It shares きょう with 共.|く,くう,ぐ,そな,そなえる,とも,ども|子供=こども=child;提供=ていきょう=offering, providing;供給=きょうきゅう=supply;お供=おとも=companion
+構|コウ|structure, build|Tree trunks in a framework: a structure.|Hang your COat on the structure. It shares こう with 講.|かま,かまえる,かまう|結構=けっこう=fine, quite;構成=こうせい=composition, structure;構う=かまう=to mind, to care about;構造=こうぞう=structure
+身|シン|body, oneself|A person seen from the side, with a big belly: the body.|My SHIN is part of my body. It shares しん with 申.|み|出身=しゅっしん=where one is from;自身=じしん=oneself;身=み=body=むくろ;身長=しんちょう=height (of a person);独身=どくしん=single, unmarried
+費|ヒ|expense, spend|You swap your bow and two sticks for shells, and spend them all.|HE spends it all. It shares ひ with 否.|つい,ついやす,ついえる|費用=ひよう=cost, expense;消費=しょうひ=consumption;会費=かいひ=membership fee;生活費=せいかつひ=living expenses
+施|シ|carry out, give|Someone bent over points in one direction, then also in another: carry it out!|SHE carries it out. It shares し with 士.|せ,ほどこ,ほどこす|実施=じっし=carrying out;施設=しせつ=facility;施す=ほどこす=to give, to apply
+防|ボウ|prevent, defend|A hill in the enemy's direction: it defends you.|Defend with a BOW. It shares ぼう with 望.|ふせ,ふせぐ|予防=よぼう=prevention;防ぐ=ふせぐ=to prevent;防止=ぼうし=prevention;消防車=しょうぼうしゃ=fire engine
+補|ホ|supplement, make up for|You patch the hole in your coat: you make up for it.|A HOse to top up the pool. It shares ほ with 保.|おぎな,おぎなう|補う=おぎなう=to make up for;候補=こうほ=candidate;補助=ほじょ=support, subsidy;補足=ほそく=supplement
+消|ショウ|put out, erase|Water falls on the sparks under the moon and puts them out.|The SHOW is over: lights out. It shares しょう with 証.|き,きえる,け,けす|消す=けす=to turn off, to erase;消える=きえる=to disappear, to go out;消防署=しょうぼうしょ=fire station;消しゴム=けしゴム=eraser
+規|キ|rule, standard|The husband sees to it that the rules are kept.|The KEY rule. It shares き with 基.||規則=きそく=rule;定規=じょうぎ=ruler (for lines);規模=きぼ=scale, size;新規=しんき=new
+態|タイ|attitude, state|Ability with a heart: a good attitude.|TIE down your attitude. It shares たい with 帯.|わざ,わざと|態度=たいど=attitude;事態=じたい=situation;実態=じったい=actual state
+導|ドウ|guide, lead|You lead someone the way, inch by inch.|The guide wants DOUGH. It shares どう with 道.|みちび,みちびく|指導=しどう=guidance;導く=みちびく=to guide, to lead;導入=どうにゅう=introduction (of a system);半導体=はんどうたい=semiconductor
+鮮|セン|fresh, vivid|Fish and lamb, both straight from the market: fresh.|CENts for fresh fish. It shares せん with 線.|あざ,あざやか|新鮮=しんせん=fresh;鮮やか=あざやか=vivid, bright;朝鮮=ちょうせん=Korea;鮮明=せんめい=clear, vivid
+害|ガイ|harm, damage|Under the roof something is eating the plants, mouth open: damage.|A GUY does harm. It shares がい with 外.||被害=ひがい=damage;公害=こうがい=pollution;害=がい=harm;障害=しょうがい=obstacle, disability=しょうげ;損害=そんがい=loss, damage
+副|フク|vice-, secondary|One mouthful from the field, cut off with a knife: the smaller, second part.|The vice-president COOKs FOOd: ふく. It shares ふく with 福.||副作用=ふくさよう=side effect;副社長=ふくしゃちょう=vice-president;副詞=ふくし=adverb
+算|サン|calculate|Two hands move bamboo sticks while the eye keeps count.|Calculate the SUN's distance. It shares さん with 三.|そろ|計算=けいさん=calculation;予算=よさん=budget;算数=さんすう=arithmetic
+視|シ|look at, regard|You see to the altar and look at it with care.|SHE looks at it. It shares し with 示.|み,みる|視力=しりょく=eyesight;無視=むし=ignoring;重視=じゅうし=taking seriously;近視=きんし=short-sightedness
+独|ドク|alone, Germany|A beast with only an insect for company: alone.|Alone on the DOCK. どく.|とく,ひと,ひとり|独立=どくりつ=independence;独り=ひとり=alone=いちにん;独特=どくとく=unique;孤独=こどく=loneliness
+宮|キュウ|palace, shrine|Under the roof runs a spine of rooms, one after the other: a palace.|On CUE the palace opens. It shares きゅう with 救.|ぐう,く,くう,みや|宮殿=きゅうでん=palace;お宮=おみや=shrine;宮城県=みやぎけん=Miyagi Prefecture
+育|イク|raise, bring up|Under a lid, in private, month by month, a child is raised.|EEl COOks raise their young. い, く.|そだ,そだつ,そだち,そだてる,はぐく,はぐくむ|教育=きょういく=education;育てる=そだてる=to raise, to bring up;体育=たいいく=PE, physical education=たいく;保育園=ほいくえん=nursery school
+輸|ユ|transport|A car with a roof takes one moon-white blade across the country: transport.|YOU transport it. ゆ.|しゅ|輸出=ゆしゅつ=export=しゅしゅつ;輸入=ゆにゅう=import=しゅにゅう;運輸=うんゆ=transport;輸送=ゆそう=transportation
+訪|ホウ|visit, call on|You ask in words for the direction, then go and visit.|Visit my HOme. It shares ほう with 方.|おとず,おとずれる,たず,たずねる,と,とう|訪問=ほうもん=visit;訪れる=おとずれる=to visit=おとづれる;訪ねる=たずねる=to call on, to visit
+述|ジュツ|state, mention|Under the sap tree by the road, somebody stops you and states their case.|State your case to the JUdo champion: it TSUits you. It shares じゅつ with 術.|の,のべる|述べる=のべる=to state, to mention;記述=きじゅつ=description;前述=ぜんじゅつ=mentioned above
+想|ソウ|idea, imagine|Two hearts with a mutual idea.|SO that is your idea. It shares そう with 総.|そ,おも,おもう|想像=そうぞう=imagination;予想=よそう=expectation, forecast;理想=りそう=ideal;感想=かんそう=impressions;発想=はっそう=idea
+率|リツ|rate, lead|Ten sparks off one twisted thread: at that rate it will not last.|The rate of eating RITZ crackers. RITS-oo: りつ.|そつ,しゅつ,ひき,ひきいる|確率=かくりつ=probability;率直=そっちょく=frank;能率=のうりつ=efficiency;率いる=ひきいる=to lead
+州|シュウ|state, province|Three pieces of land with the river running between them: provinces.|A SHOE-shaped state, like Italy. It shares しゅう with 周.|す|州=しゅう=state (USA or Australia)=す;九州=きゅうしゅう=Kyushu;本州=ほんしゅう=Honshu
+材|ザイ|material, timber|A tree with a talent for becoming things: material.|My ZIther is made of good material. ざい.||材料=ざいりょう=ingredients, material;木材=もくざい=timber;教材=きょうざい=teaching materials;取材=しゅざい=gathering news, covering a story`,
+    `
+武|ブ|military, martial|Two spears stop the enemy: military power.|BOO! The military is coming. It shares ぶ with 部.|む,たけ,たけし|武器=ぶき=weapon;武道=ぶどう=martial arts;武力=ぶりょく=military force
+域|イキ|region, area|Earth that belongs to a territory: a region.|EAch region has a KEY. い, き.||地域=ちいき=area, region;領域=りょういき=territory, domain;流域=りゅういき=river basin
+衛|エイ|guard, defend|Step, patrol, stop, turn: guard duty.|Guard duty gets an A. It shares えい with 営.|え|衛星=えいせい=satellite;衛生=えいせい=hygiene;防衛=ぼうえい=defence;自衛隊=じえいたい=Self-Defence Forces
+額|ガク|amount, forehead, frame|The guest's head: you look at the forehead and guess the amount in the wallet.|A large amount of GAs to COOk with. It shares がく with 学.|ひたい|金額=きんがく=amount of money;額=ひたい=forehead=がく;半額=はんがく=half price;総額=そうがく=total amount
+監|カン|supervise, watch over|The retainer bends over one dish and watches it closely.|Watch over the CAN. It shares かん with 官.||監督=かんとく=director, coach;監視=かんし=surveillance;監査=かんさ=audit
+追|ツイ|chase, follow|You chase down the road after your stack of papers.|Chase TWO EEls: つい.|お,おう|追う=おう=to chase, to follow;追加=ついか=addition;追いかける=おいかける=to run after;追いつく=おいつく=to catch up
+審|シン|judge, examine closely|Under the roof the judges examine every grain from the field.|The judge kicks my SHIN. It shares しん with 深.|つまび,つまびらか,つぶさ,つぶさに|審判=しんぱん=referee, judgement=しんばん;審査=しんさ=screening, examination;不審=ふしん=suspicious
+欧|オウ|Europe|A whole district yawning over long lunches: Europe.|OH, Europe! It shares おう with 応.|うた,うたう,は,はく|欧米=おうべい=Europe and America;欧州=おうしゅう=Europe;西欧=せいおう=Western Europe
+担|タン|carry, be responsible|From sunrise your hands carry the load.|Carry loads in the sun and get a TAN. It shares たん with 誕.|かつ,かつぐ,にな,になう|担当=たんとう=being in charge;負担=ふたん=burden;担ぐ=かつぐ=to carry on the shoulder;担任=たんにん=class teacher
+賞|ショウ|prize|Sparks fly, the cover comes off, mouths fall open: a prize of shells!|SHOW me the prize. It shares しょう with 証.|ほ,ほめる|賞=しょう=prize, award;受賞=じゅしょう=winning a prize;賞品=しょうひん=prize (thing);賞味期限=しょうみきげん=best-before date
+訴|ソ|sue, appeal|Words as sharp as an axe, dotted with facts: you sue.|SO sue me. そ.|うった,うったえる|訴える=うったえる=to sue, to appeal;訴訟=そしょう=lawsuit;起訴=きそ=prosecution
+造|ゾウ|create, build|A cow lows, mouth open, beside the road. A barn is being built for it.|ZOos are built. It shares ぞう with 蔵.|つく,つくる,つくり,づく,づくり|製造業=せいぞうぎょう=manufacturing industry;造る=つくる=to make, to build;木造=もくぞう=made of wood=きづくり;改造=かいぞう=remodelling
+被|ヒ|suffer, be covered|A coat over your skin: you are covered, whatever you suffer.|HE suffers. It shares ひ with 費.|こうむ,こうむる,おお,おおう,かぶ,かぶる,かぶせる|被害者=ひがいしゃ=victim;被る=こうむる=to suffer (damage)=かぶる,かむる;被告=ひこく=defendant
+株|かぶ|share, stump|A red stump left where a tree was. Buy a share of it.|A KAyak full of BOOks for one share. か, ぶ.|しゅ|株=かぶ=share, stock=くい,しゅ,くいぜ,くいせ,かぶた;株式会社=かぶしきがいしゃ=joint-stock company;株価=かぶか=share price;切り株=きりかぶ=tree stump
+復|フク|return, repeat|You step out bent in the sun, and slow feet bring you back again.|FOOl COOks repeat mistakes. It shares ふく with 服.|また|復習=ふくしゅう=review, revision;回復=かいふく=recovery;往復=おうふく=round trip;復活=ふっかつ=revival
+姿|シ|figure, appearance|The next woman steps out and shows off her figure.|SHE has a fine figure. It shares し with 資.|すがた|姿=すがた=figure, appearance;容姿=ようし=looks, appearance
+負|フ|lose, bear|Someone bent over a last shell: they lost, and now they bear the debt.|A FOOl loses. It shares ふ with 付.|ま,まける,まかす,お,おう|負ける=まける=to lose;負う=おう=to bear, to carry on the back;負担する=ふたんする=to bear (a cost)
+韓|カン|Korea|The sun in the grass, and a patrol walking the border: Korea.|A CAN of Korean kimchi. It shares かん with 監.|から,いげた|韓国=かんこく=South Korea=からくに;韓国語=かんこくご=Korean (language);日韓=にっかん=Japan and Korea
+渡|ト|cross, hand over|Twenty people in a shelter on the water, hands on the rail: you cross by ferry.|TOtally across. と.|わた,わたる,わたす|渡る=わたる=to cross;渡す=わたす=to hand over;渡米=とべい=going to the USA;見渡す=みわたす=to look out over
+移|イ|move, shift|Evening after evening you move the grain to a new barn.|EEls move house. It shares い with 位.|うつ,うつる,うつす|移る=うつる=to move, to shift;移動=いどう=movement, moving;移民=いみん=immigrant;移転=いてん=moving premises
+差|サ|difference|One sheep, two crafts: wool or milk. What a difference.|SAnta sees the difference. It shares さ with 査.|さす,さし|差=さ=difference=さし;差別=さべつ=discrimination=しゃべつ,しゃべち;交差点=こうさてん=crossroads, junction;差し上げる=さしあげる=to give (humble)
+衆|シュウ|crowd, the masses|People of the same blood, all pressed together: the masses.|The crowd lost one SHOE. It shares しゅう with 州.|しゅ,おお,おおい|公衆電話=こうしゅうでんわ=public telephone;大衆=たいしゅう=the masses;観衆=かんしゅう=spectators;アメリカ合衆国=アメリカがっしゅうこく=United States of America
+評|ヒョウ|evaluate, comment|Words laid out flat, with no favourites: a fair comment.|HE YOdels a comment: ひょう. It shares ひょう with 表.||評価=ひょうか=evaluation;批評=ひひょう=critique, review;評論=ひょうろん=criticism, commentary;好評=こうひょう=favourable reception
+脳|ノウ|brain|Under the moon, sparks fly in an open box: your brain at work.|NO brain, no gain. It shares のう with 能.|どう,のうずる|脳=のう=brain=なずき;頭脳=ずのう=brains, intellect;首脳=しゅのう=head of state
+種|シュ|seed, kind|The heaviest grain is kept for seed. There are many kinds.|SHOO the birds off my seeds. It shares しゅ with 首.|たね,ぐさ|種類=しゅるい=kind, type;種=たね=seed=しゅ,くさ;人種=じんしゅ=race (of people);一種=いっしゅ=a kind of=ひとくさ
+岡|おか|hill (in names)|A small mountain with horns, seen in a frame: a hill.|OH, CAr up the hill! お, か.|こう|福岡=ふくおか=Fukuoka;静岡=しずおか=Shizuoka;岡山=おかやま=Okayama
+含|ガン|include, contain|It is in your mouth now: your mouth contains it.|A GUN contains bullets. がん.|ふく,ふくむ,ふくめる|含む=ふくむ=to contain, to include=くくむ;含める=ふくめる=to include;含有=がんゆう=containing
+松|ショウ|pine tree|The tree planted in every public park: a pine.|SHOW me the pine. It shares しょう with 賞.|まつ|松=まつ=pine tree;松竹梅=しょうちくばい=pine, bamboo and plum;門松=かどまつ=New Year's pine decoration
+非|ヒ|wrong, non-|Two wings pointing opposite ways: that is not right.|HE is wrong. It shares ひ with 悲.|あら,あらず|非常口=ひじょうぐち=emergency exit;非常=ひじょう=emergency;是非=ぜひ=by all means;非難=ひなん=criticism, blame
+撃|ゲキ|attack, hit|A car, a weapon in hand: attack!|The attack makes GAme KEYs fly. げ, き.|う,うつ|攻撃=こうげき=attack;衝撃=しょうげき=shock, impact;目撃=もくげき=witnessing;撃つ=うつ=to shoot=ぶつ`,
+    `
+核|カク|nucleus, core|The wild boar cracks the fruit of the tree to get at the core.|A CACtus at the core. It shares かく with 各.||核=かく=nucleus, core=さね;核家族=かくかぞく=nuclear family;中核=ちゅうかく=core;核兵器=かくへいき=nuclear weapon
+整|セイ|arrange, tidy|You strike the sheaf until every stalk is in its correct place: tidy.|SAY when it is tidy. It shares せい with 正.|ととの,ととのえる,ととのう|整理=せいり=sorting, tidying;調整=ちょうせい=adjustment;整える=ととのえる=to arrange, to get ready;整備=せいび=maintenance
+融|ユウ|melt, fuse|An insect falls in the hot three-legged pot and melts.|YOU melt. It shares ゆう with 由.|と,とける,とかす|金融=きんゆう=finance;融合=ゆうごう=fusion;融資=ゆうし=financing, loan
+型|ケイ|type, mould|Between two posts you cut a shape in the earth with a knife: a mould.|A CAKE mould. It shares けい with 系.|かた,がた|大型=おおがた=large-sized;典型的=てんけいてき=typical;血液型=けつえきがた=blood type;模型=もけい=model
+況|キョウ|condition, situation|Older brother is in the water. What a situation.|The situation in KYOto. It shares きょう with 兄.|まし,まして,いわ,いわんや,おもむき|不況=ふきょう=recession;近況=きんきょう=recent situation;実況=じっきょう=live commentary
+識|シキ|know, consciousness|Words and sounds, as sharp as a spear in your mind: you know them.|SHE KEEps what she knows. It shares しき with 式.|し,しる,しるす|意識=いしき=consciousness, awareness;知識=ちしき=knowledge;常識=じょうしき=common sense;標識=ひょうしき=sign, signpost
+渉|ショウ|ford, negotiate|You stop at the water. A few steps, then a few more: you cross.|SHOW me the way over. It shares しょう with 少.|わた,わたる|交渉=こうしょう=negotiation;干渉=かんしょう=interference
+良|リョウ|good|Grain falling through a sieve: only the good stays.|RIO is good. It shares りょう with 両.|よ,よい,い,いい|良い=よい=good=えい;良心=りょうしん=conscience;改良=かいりょう=improvement;不良=ふりょう=bad, defective
+響|キョウ|echo, resound|A thread of sound from a grain bowl hits the town wall and comes back: an echo.|KYOto's bells echo. It shares きょう with 京.|ひび,ひびく|響く=ひびく=to echo, to resound=どよめく;音響=おんきょう=acoustics, sound;悪影響=あくえいきょう=bad influence
+針|シン|needle|Metal with one cross stroke for the eye: a needle.|A needle in my SHIN. It shares しん with 身.|はり|針=はり=needle=ち;方針=ほうしん=policy;針金=はりがね=wire
+専|セン|specialise, exclusive|A spinning top that never moves an inch: it does one thing only.|My CENts go on one thing only. It shares せん with 線.|もっぱ,もっぱら|専門=せんもん=speciality;専門家=せんもんか=expert;専攻=せんこう=major (at university);専用=せんよう=for exclusive use
+推|スイ|push, infer|A hand pushes the small bird to the edge of the nest: you infer that it can fly.|SWEEt push. It shares すい with 水.|お,おす|推薦=すいせん=recommendation;推測=すいそく=guess;推進=すいしん=promotion, driving forward;推理=すいり=reasoning, mystery (genre)
+谷|コク|valley|Slopes above slopes, and an opening below: a valley.|A valley full of COCOnuts. It shares こく with 国.|たに,きわ,きわまる|谷=たに=valley;渋谷=しぶや=Shibuya;峡谷=きょうこく=gorge, canyon;谷間=たにま=valley, gap=たにあい
+候|コウ|weather, season|A person holds up a stick and an arrow to test the wind: what will the weather do?|Take a COat: the weather is bad. It shares こう with 工.|そうろう|気候=きこう=climate;天候=てんこう=weather;候補者=こうほしゃ=candidate (person)
+程|テイ|extent, degree|Grain for the king's mouth: to what extent is it enough?|TAke it to some extent. It shares てい with 提.|ほど|程度=ていど=degree, extent;先程=さきほど=a little while ago;日程=にってい=schedule;過程=かてい=process
+満|マン|full, satisfied|Water on both sides, right up to the grass: full.|A full MAN. It shares まん with 万.|ばん,み,みちる,みつ,みたす|満足=まんぞく=satisfaction;満員=まんいん=full (of people);不満=ふまん=dissatisfaction;満ちる=みちる=to be full;満点=まんてん=full marks
+敗|ハイ|defeat, fail|Your shells are struck to pieces: defeat.|HIGH hopes, then defeat. はい.|やぶ,やぶれる|失敗=しっぱい=failure;敗れる=やぶれる=to be defeated;勝敗=しょうはい=victory or defeat
+管|カン|pipe, control|A bamboo pipe runs into the government office. Whoever holds it controls the water.|A pipe made from a CAN. It shares かん with 官.|くだ|管理=かんり=management;管=くだ=pipe, tube=かん;保管=ほかん=storage;血管=けっかん=blood vessel
+兵|ヘイ|soldier|Eight men on a hilltop: soldiers.|HEY, soldier! へい.|ひょう,つわもの|兵隊=へいたい=soldier, troops;兵士=へいし=soldier;兵器=へいき=weapon, arms
+請|セイ|request, ask|You ask in words until you are blue in the face.|SAY please when you ask. It shares せい with 清.|しん,しょう,こ,こう,う,うける|申請=しんせい=application;請求書=せいきゅうしょ=bill, invoice;請う=こう=to beg, to ask;要請=ようせい=request, demand
+器|キ|container, instrument|One big container with four mouths drinking from it.|A KEY in a jar. It shares き with 機.|うつわ|食器=しょっき=tableware;楽器=がっき=musical instrument;器用=きよう=skilful with one's hands;器=うつわ=bowl, container=き
+攻|コウ|attack|You strike with a well-crafted club: attack!|Attack without a COat. It shares こう with 工.|せ,せめる|攻める=せめる=to attack;攻略=こうりゃく=capture, strategy (for a game);攻守=こうしゅ=offence and defence
+崎|さき|cape (in names)|A strange mountain running out into the sea: a cape.|A SACK of KEYs on the cape. さ, き.|き,さい,みさき|長崎=ながさき=Nagasaki;宮崎=みやざき=Miyazaki;川崎=かわさき=Kawasaki
+催|サイ|hold (an event), urge|A person on a mountain gathers the birds: they are holding an event.|The event is over. SIGH. It shares さい with 際.|もよう,もようす,もよお,もよおす|開催=かいさい=holding (an event);主催=しゅさい=sponsoring, hosting;催促=さいそく=urging, reminder;催し=もよおし=event
+細|サイ|thin, fine, detailed|Paths like threads between the rice fields: thin.|A thin SIGH. It shares さい with 最.|ほそ,ほそい,ほそる,こま,こまか,こまかい|細い=ほそい=thin, slender=こまい;細かい=こまかい=fine, detailed;詳細=しょうさい=details;細胞=さいぼう=cell (biology)=さいほう
+効|コウ|effect, be effective|Two powers crossing: that has an effect.|A COat is effective against cold. It shares こう with 校.|き,きく,ききめ,なら,ならう|効果=こうか=effect;有効=ゆうこう=valid, effective;効く=きく=to work, to be effective;効率=こうりつ=efficiency
+及|キュウ|reach, extend to|A hand stretched out as far as it can reach.|Reach for the CUE. It shares きゅう with 吸.|およ,およぶ,および,およぼす|及ぶ=およぶ=to reach, to extend to;普及=ふきゅう=spread, becoming common;及び=および=and, as well as;及第=きゅうだい=passing (an exam)
+湾|ワン|bay, gulf|Water curved like a bow, red at sunset: a bay.|ONE boat in the bay. わん.|いりえ|台湾=たいわん=Taiwan;東京湾=とうきょうわん=Tokyo Bay;湾=わん=bay, gulf;湾岸=わんがん=coast of a bay
+処|ショ|deal with, place|Slow feet come to a table and sit down to deal with it all.|I deal with it for SHOw. It shares しょ with 書.|ところ,こ,お,おる|処理=しょり=handling, processing;対処=たいしょ=dealing with;処分=しょぶん=disposal, punishment;処方=しょほう=prescription
+省|セイ|reflect on, ministry, omit|With few words and one careful eye, you reflect on it.|SAY sorry, then reflect. It shares せい with 整.|しょう,かえり,かえりみる,はぶ,はぶく|反省=はんせい=reflecting on one's mistakes;省く=はぶく=to omit, to save;帰省=きせい=going home (for a holiday);文部科学省=もんぶかがくしょう=Ministry of Education`,
   ];
 
   const rows = t => t.trim().split('\n').map(l => l.split('|'));
