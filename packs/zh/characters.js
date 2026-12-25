@@ -5,7 +5,7 @@
 // The first word is the card's example, and every word on the line uses the character. Characters
 // with more than one common reading list the others after the meaning: 还|hái|still · also huán, to return
 //
-// The characters are those of HSK levels 1 to 3 (the standard beginner lists, A1 and A2), grouped by theme, most
+// The characters are those of HSK levels 1 to 4 (the standard lists, A1 to B1), grouped by theme, most
 // of them met first by ear in Words. Simplified characters.
 (() => {
   const GROUPS = [
@@ -713,6 +713,511 @@
 闻|wén|to hear; to smell|新闻=xīnwén=news
 极|jí|extremely|好极了=hǎo jí le=excellent
 哭|kū|to cry|别哭=bié kū=don't cry`],
+    // HSK 4 (B1) characters, in the order the course first uses them.
+    ['HSK 4', 'Getting by', `
+遍|biàn|a time (once through); all over|一遍=yí biàn=once (through)
+金|jīn|gold; money|奖金=jiǎngjīn=bonus
+毛|máo|hair, fur; ten cents|毛巾=máojīn=towel
+微|wēi|tiny|稍微=shāowēi=a little bit
+优|yōu|excellent|优点=yōudiǎn=strong point
+袋|dài|bag|塑料袋=sùliàodài=plastic bag
+码|mǎ|code, number|电话号码=diànhuà hàomǎ=phone number
+密|mì|secret; dense|密码=mìmǎ=password`],
+    ['HSK 4', 'Phone and internet', `
+消|xiāo|to disappear; news|消息=xiāoxi=news, message
+证|zhèng|certificate; to prove|证明=zhèngmíng=to prove
+航|háng|to sail, to fly|航班=hángbān=flight
+续|xù|to continue|继续=jìxù=continue
+签|qiān|to sign|签证=qiānzhèng=visa
+取|qǔ|to take, to fetch|取钱=qǔ qián=to withdraw money
+误|wù|mistake|误会=wùhuì=to misunderstand
+乘|chéng|to ride|乘坐=chéngzuò=to travel by (plane, train)`],
+    ['HSK 4', 'Taxis, metro and trains', `
+交|jiāo|to hand over; to make (friends)|交朋友=jiāo péngyou=to make friends
+停|tíng|to stop|停车=tíngchē=to park
+寄|jì|to send by post|寄信=jì xìn=to post a letter
+巾|jīn|cloth, towel|毛巾=máojīn=towel
+入|rù|to enter|入口=rùkǒu=entrance
+预|yù|in advance|预习=yùxí=prepare for the lesson
+辣|là|spicy|很辣=hěn là=very spicy
+推|tuī|to push|推迟=tuīchí=to postpone`],
+    ['HSK 4', 'Chinese dishes', `
+保|bǎo|to protect, to keep|保护=bǎohù=to protect
+饺|jiǎo|dumpling|饺子=jiǎozi=dumplings
+汤|tāng|soup|喝汤=hē tāng=to have soup
+猪|zhū|pig|猪肉=zhūròu=pork
+海|hǎi|sea|大海=dàhǎi=the sea
+持|chí|to hold|坚持=jiānchí=to keep at it
+联|lián|to connect|联系=liánxì=to contact
+油|yóu|oil|加油=jiāyóu=come on! (literally, add oil)`],
+    ['HSK 4', 'Reactions', `
+厉|lì|severe|厉害=lìhai=amazing; fierce
+紧|jǐn|tight|紧张=jǐnzhāng=nervous
+困|kùn|sleepy; hard-pressed|困难=kùnnan=difficulty
+聊|liáo|to chat|聊天=liáotiān=to chat
+无|wú|without, no|无聊=wúliáo=bored, boring
+度|dù|degree|温度=wēndù=temperature
+丢|diū|to lose|丢了=diū le=lost
+肚|dù|belly|肚子=dùzi=belly`],
+    ['HSK 4', 'Health and help', `
+警|jǐng|alert; police|警察=jǐngchá=police
+命|mìng|life; fate|生命=shēngmìng=life (being alive)
+饼|bǐng|cake, biscuit|饼干=bǐnggān=biscuit
+烟|yān|smoke; cigarette|抽烟=chōuyān=to smoke
+假|jià|holiday · also jiǎ, fake|放假=fàngjià=to have a holiday
+活|huó|to live; lively|生活=shēnghuó=life
+基|jī|base|基础=jīchǔ=foundation
+将|jiāng|will, going to|将来=jiānglái=in the future`],
+    ['HSK 4', 'Will, going to, maybe', `
+况|kuàng|situation|情况=qíngkuàng=situation
+确|què|sure, true|正确=zhèngquè=correct
+抽|chōu|to draw out; to smoke|抽烟=chōuyān=to smoke
+禁|jìn|to forbid|禁止=jìnzhǐ=forbidden
+止|zhǐ|to stop|停止=tíngzhǐ=stop
+吸|xī|to breathe in|吸烟=xīyān=to smoke
+随|suí|to follow|随便=suíbiàn=as you like
+瓶|píng|bottle|瓶子=píngzi=bottle`],
+    ['HSK 4', 'But, because, so, if', `
+使|shǐ|to make, to use|使用=shǐyòng=to use
+即|jí|even if; at once|即使=jíshǐ=even if
+戴|dài|to wear (glasses, a hat)|戴眼镜=dài yǎnjìng=wears glasses
+羞|xiū|shy|害羞=hàixiū=shy
+镜|jìng|mirror; lens|眼镜=yǎnjìng=glasses
+帅|shuài|handsome|他很帅=tā hěn shuài=he is handsome
+幽|yōu|quiet, deep|幽默=yōumò=humorous
+默|mò|silent|幽默=yōumò=humorous`],
+    ['HSK 4', 'Work', `
+律|lǜ|law|法律=fǎlǜ=law
+资|zī|money, capital|工资=gōngzī=salary
+程|chéng|journey; process|过程=guòchéng=process
+逛|guàng|to stroll|逛街=guàngjiē=to go shopping
+咳|ké|to cough|咳嗽=késou=to cough
+嗽|sòu|to cough|咳嗽=késou=to cough
+嘴|zuǐ|mouth|嘴=zuǐ=mouth
+修|xiū|to repair|修车=xiū chē=to fix a car`],
+    ['HSK 4', 'Invitations and saying no', `
+改|gǎi|to change|改变=gǎibiàn=to change
+惜|xī|to cherish; pity|可惜=kěxī=unfortunately
+首|shǒu|head; first; (for songs)|首都=shǒudū=capital city
+幸|xìng|lucky|幸福=xìngfú=happy
+麻|má|hemp; numb|麻烦=máfan=trouble
+躺|tǎng|to lie down|躺下=tǎng xià=to lie down
+破|pò|broken|杯子被打破了=bēizi bèi dǎ pò le=the cup was broken
+输|shū|to lose|我们输了=wǒmen shū le=we lost`],
+    ['HSK 4', 'Sport, music and hobbies', `
+赢|yíng|to win|谁赢了=shéi yíng le=who won?
+沙|shā|sand|沙发=shāfā=sofa
+钥|yào|key|钥匙=yàoshi=key
+匙|shi|(in "key") · also chí, spoon|钥匙=yàoshi=key
+软|ruǎn|soft|软件=ruǎnjiàn=app
+惊|jīng|to startle|吃惊=chījīng=surprised
+烦|fán|annoyed|麻烦=máfan=trouble
+恼|nǎo|annoyed|我很烦恼=wǒ hěn fánnǎo=I'm worried about it`],
+    ['HSK 4', 'How you really feel', `
+孤|gū|alone|孤单=gūdān=lonely
+悔|huǐ|to regret|后悔=hòuhuǐ=to regret
+激|jī|to stir up|激动=jīdòng=excited, moved
+流|liú|to flow|流利=liúlì=fluent
+骄|jiāo|proud|骄傲=jiāo'ào=proud
+傲|ào|proud|骄傲=jiāo'ào=proud
+受|shòu|to receive; to bear|接受=jiēshòu=to accept
+苦|kǔ|bitter|辛苦=xīnkǔ=hard, tiring`],
+    ['HSK 4', 'How you really feel 2', `
+泪|lèi|tear|流泪=liúlèi=to shed tears
+松|sōng|loose; pine|轻松=qīngsōng=relaxed
+伤|shāng|wound; to hurt|伤心=shāngxīn=sad
+失|shī|to lose|失望=shīwàng=disappointed
+讨|tǎo|to discuss; to ask for|讨论=tǎolùn=to discuss
+厌|yàn|to dislike|讨厌=tǎoyàn=to hate
+羡|xiàn|to envy|羡慕=xiànmù=to envy
+慕|mù|to admire|羡慕=xiànmù=to envy`],
+    ['HSK 4', 'How you really feel 3', `
+辛|xīn|hard; spicy|辛苦=xīnkǔ=hard, tiring
+奋|fèn|to strive|兴奋=xīngfèn=excited
+压|yā|to press|压力=yālì=pressure
+愉|yú|pleasant|愉快=yúkuài=happy, pleasant
+笨|bèn|stupid|我真笨=wǒ zhēn bèn=I'm so stupid!
+格|gé|pattern; standard|性格=xìnggé=personality
+熟|shú|ripe; familiar|熟悉=shúxī=familiar
+诚|chéng|honest|诚实=chéngshí=honest`],
+    ['HSK 4', 'Personality', `
+粗|cū|thick; rough|粗心=cūxīn=careless
+泼|pō|to splash|活泼=huópo=lively, outgoing
+积|jī|to build up|积极=jījí=positive, keen
+懒|lǎn|lazy|懒=lǎn=lazy
+虎|hǔ|tiger|老虎=lǎohǔ=tiger
+貌|mào|looks|礼貌=lǐmào=polite
+耐|nài|to endure|耐心=nàixīn=patience
+脾|pí|spleen; temper|脾气=píqi=temper`],
+    ['HSK 4', 'Personality 2', `
+缺|quē|to lack|缺点=quēdiǎn=weak point
+性|xìng|nature; sex|性格=xìnggé=personality
+严|yán|strict|严格=yángé=strict
+勇|yǒng|brave|勇敢=yǒnggǎn=brave
+敢|gǎn|to dare|不敢=bù gǎn=not dare
+秀|xiù|elegant; excellent|优秀=yōuxiù=excellent, outstanding
+管|guǎn|tube; to manage|不管=bùguǎn=no matter
+功|gōng|merit|成功=chénggōng=success`],
+    ['HSK 4', 'Finding a job', `
+负|fù|to bear|负责=fùzé=to be in charge
+责|zé|duty|责任=zérèn=responsibility
+具|jù|tool|工具=gōngjù=tool
+技|jì|skill|技术=jìshù=technology, skill
+术|shù|art, skill|艺术=yìshù=art
+奖|jiǎng|prize|奖金=jiǎngjīn=bonus
+验|yàn|to test|经验=jīngyàn=experience
+竞|jìng|to compete|竞争=jìngzhēng=competition`],
+    ['HSK 4', 'Finding a job 2', `
+争|zhēng|to compete|竞争=jìngzhēng=competition
+任|rèn|to appoint; any|任务=rènwu=task
+申|shēn|to state|申请=shēnqǐng=to apply
+败|bài|to be defeated|失败=shībài=failure
+傅|fù|teacher, master|师傅=shīfu=master (craftsman); driver
+收|shōu|to receive|收到=shōu dào=to receive
+售|shòu|to sell|售货员=shòuhuòyuán=shop assistant
+货|huò|goods|售货员=shòuhuòyuán=shop assistant`],
+    ['HSK 4', 'Finding a job 3', `
+招|zhāo|to beckon; to recruit|我们在招聘=wǒmen zài zhāopìn=we're hiring
+聘|pìn|to hire|招聘=zhāopìn=to recruit
+职|zhí|job, post|职业=zhíyè=profession
+专|zhuān|special|专业=zhuānyè=major, speciality
+赚|zhuàn|to earn|赚钱=zhuàn qián=to earn money
+毕|bì|to finish|毕业=bìyè=to graduate
+标|biāo|mark|标准=biāozhǔn=standard
+博|bó|broad; learned|博士=bóshì=doctorate, PhD`],
+    ['HSK 4', 'Studying abroad', `
+士|shì|scholar|博士=bóshì=doctorate, PhD
+案|àn|case; table|答案=dá'àn=answer
+翻|fān|to turn over|翻译=fānyì=to translate
+译|yì|to translate|翻译=fānyì=to translate
+合|hé|to join; to fit|合适=héshì=suitable
+杂|zá|mixed|杂志=zázhì=magazine
+础|chǔ|foundation stone|基础=jīchǔ=foundation
+授|shòu|to teach; to give|教授=jiàoshòu=professor`],
+    ['HSK 4', 'Studying abroad 2', `
+究|jiū|to look into|研究生=yánjiūshēng=postgraduate
+科|kē|subject; department|科学=kēxué=science
+利|lì|benefit; sharp|顺利=shùnlì=smooth
+留|liú|to stay; to keep|留学=liúxué=to study abroad
+篇|piān|(for articles)|一篇文章=yì piān wénzhāng=an article
+硕|shuò|large|硕士=shuòshì=master's degree
+填|tián|to fill in|填空=tiánkòng=fill in the blanks
+章|zhāng|chapter|文章=wénzhāng=article, essay`],
+    ['HSK 4', 'Studying abroad 3', `
+研|yán|to research|研究生=yánjiūshēng=postgraduate student
+页|yè|page|第十页=dì shí yè=page ten
+言|yán|speech|语言=yǔyán=language
+阅|yuè|to read|阅读=yuèdú=reading
+志|zhì|will; record|杂志=zázhì=magazine
+达|dá|to reach|表达=biǎodá=to express
+概|gài|general|大概=dàgài=probably
+约|yuē|to arrange; about|约会=yuēhuì=date`],
+    ['HSK 4', 'Opinions and discussion', `
+断|duàn|to break|判断=pànduàn=to judge
+反|fǎn|opposite|反对=fǎnduì=to oppose
+映|yìng|to reflect|反映=fǎnyìng=to reflect, to report
+估|gū|to estimate|估计=gūjì=to reckon
+计|jì|to count; to plan|计划=jìhuà=plan
+怀|huái|bosom; to keep in mind|怀疑=huáiyí=to doubt
+疑|yí|to doubt|怀疑=huáiyí=to doubt
+释|shì|to explain|解释=jiěshì=to explain`],
+    ['HSK 4', 'Opinions and discussion 2', `
+虑|lǜ|to think over|考虑=kǎolǜ=to consider
+肯|kěn|willing|肯定=kěndìng=definitely
+恐|kǒng|fear|恐怕=kǒngpà=I'm afraid
+判|pàn|to judge|判断=pànduàn=to judge
+量|liàng|amount · also liáng, to measure|质量=zhìliàng=quality
+谈|tán|to talk|我们谈谈=wǒmen tántan=let's talk about it
+论|lùn|to discuss|讨论=tǎolùn=to discuss
+许|xǔ|to allow; maybe|也许=yěxǔ=maybe`],
+    ['HSK 4', 'Opinions and discussion 3', `
+支|zhī|to support; (for pens, songs)|支持=zhīchí=to support
+按|àn|to press; according to|按时=ànshí=on time
+括|kuò|to include|包括=bāokuò=including
+并|bìng|and; side by side|并且=bìngqiě=and also
+仅|jǐn|only|不仅=bùjǐn=not only
+底|dǐ|bottom|到底=dàodǐ=what exactly?
+否|fǒu|no, not|否则=fǒuzé=otherwise
+则|zé|rule; then|否则=fǒuzé=otherwise`],
+    ['HSK 4', 'Linking ideas: although, no matter, since', `
+划|huà|to plan · also huá, to row|计划=jìhuà=plan
+既|jì|since|既然=jìrán=since
+尽|jǐn|as much as possible · also jìn, to the end|尽管=jǐnguǎn=although
+竟|jìng|unexpectedly|竟然=jìngrán=unexpectedly
+例|lì|example|例如=lìrú=for example
+连|lián|to connect; even|连他都知道=lián tā dōu zhīdao=even he knows
+另|lìng|other|另外=lìngwài=besides
+却|què|but, yet|却=què=but, yet`],
+    ['HSK 4', 'Linking ideas: although, no matter, since 2', `
+甚|shèn|very|甚至=shènzhì=even
+至|zhì|to; until|至少=zhìshǎo=at least
+此|cǐ|this|因此=yīncǐ=therefore
+尤|yóu|especially|尤其=yóuqí=especially
+由|yóu|from; by|由于=yóuyú=due to
+全|quán|whole|完全=wánquán=completely
+忽|hū|suddenly|忽然=hūrán=suddenly
+互|hù|mutual|互相=hùxiāng=each other`],
+    ['HSK 4', 'Time words: on time, in advance, suddenly', `
+及|jí|to reach; in time|及时=jíshí=in time
+偶|ǒu|by chance|偶尔=ǒu'ěr=occasionally
+尔|ěr|you (old word)|偶尔=ǒu'ěr=occasionally
+仍|réng|still|仍然=réngrán=still
+稍|shāo|slightly|稍微=shāowēi=a little
+顺|shùn|smooth; along|顺便=shùnbiàn=by the way
+挺|tǐng|quite; straight|挺好=tǐng hǎo=pretty good
+永|yǒng|forever|永远=yǒngyuǎn=forever`],
+    ['HSK 4', 'Time words: on time, in advance, suddenly 2', `
+原|yuán|original|原来=yuánlái=so it was…
+暂|zàn|for now|暂时=zànshí=for now
+逐|zhú|to chase; one by one|逐渐=zhújiàn=gradually
+渐|jiàn|gradually|逐渐=zhújiàn=gradually
+观|guān|to look at|参观=cānguān=to visit (a place)
+导|dǎo|to guide|导游=dǎoyóu=tour guide
+处|chù|place · also chǔ, to deal with|到处=dàochù=everywhere
+址|zhǐ|site|地址=dìzhǐ=address`],
+    ['HSK 4', 'Sightseeing and getting there', `
+堵|dǔ|to block|堵车=dǔchē=traffic jam
+围|wéi|to surround|周围=zhōuwéi=around
+访|fǎng|to visit|访问=fǎngwèn=to visit
+景|jǐng|view|风景=fēngjǐng=scenery
+际|jì|border; between|国际=guójì=international
+洋|yáng|ocean; foreign|海洋=hǎiyáng=ocean
+距|jù|distance|距离=jùlí=distance
+桥|qiáo|bridge|大桥=dà qiáo=big bridge`],
+    ['HSK 4', 'Sightseeing and getting there 2', `
+森|sēn|forest|森林=sēnlín=forest
+林|lín|woods|森林=sēnlín=forest
+趟|tàng|(for trips)|一趟=yí tàng=a trip, one time (there and back)
+亚|yà|Asia; second|亚洲=Yàzhōu=Asia
+洲|zhōu|continent|亚洲=Yàzhōu=Asia
+江|jiāng|river|长江=Cháng Jiāng=the Yangtze River
+著|zhù|famous; to write|著名=zhùmíng=famous
+座|zuò|seat; (for mountains, buildings)|座位=zuòwèi=seat`],
+    ['HSK 4', 'Prices, saving and wasting', `
+倍|bèi|times (×)|两倍=liǎng bèi=twice as much
+折|zhé|to fold; discount|打折=dǎzhé=discount
+之|zhī|of (formal)|之一=zhī yī=one of…
+份|fèn|portion; copy|一份=yí fèn=a portion, a copy
+富|fù|rich|丰富=fēngfù=rich, plentiful
+购|gòu|to buy|购物=gòuwù=shopping
+够|gòu|enough|不够=bú gòu=not enough
+盒|hé|box|盒子=hézi=box`],
+    ['HSK 4', 'Prices, saving and wasting 2', `
+价|jià|price|价格=jiàgé=price
+浪|làng|wave|浪费=làngfèi=to waste
+费|fèi|fee; to spend|免费=miǎnfèi=free
+免|miǎn|to spare; free|免费=miǎnfèi=free
+民|mín|people|人民=rénmín=the people
+穷|qióng|poor|穷=qióng=poor
+币|bì|currency|人民币=rénmínbì=renminbi
+省|shěng|to save; province|省钱=shěng qián=to save money`],
+    ['HSK 4', 'Prices, saving and wasting 3', `
+剩|shèng|to be left over|剩下=shèngxia=left over
+塑|sù|to mould; plastic|塑料袋=sùliàodài=plastic bag
+袜|wà|sock|袜子=wàzi=socks
+膏|gāo|paste|牙膏=yágāo=toothpaste
+亿|yì|hundred million|一亿=yí yì=a hundred million
+质|zhì|quality; matter|质量=zhìliàng=quality
+尝|cháng|to taste|尝尝=chángchang=have a taste
+刀|dāo|knife|刀=dāo=knife`],
+    ['HSK 4', 'Taste and cooking', `
+顿|dùn|(for meals); to pause|一顿饭=yí dùn fàn=a meal
+巧|qiǎo|clever; by chance|巧克力=qiǎokèlì=chocolate
+克|kè|gram; to overcome|巧克力=qiǎokèlì=chocolate
+深|shēn|deep|很深=hěn shēn=very deep
+食|shí|food|食品=shípǐn=food, foodstuff
+品|pǐn|product|食品=shípǐn=food, foodstuff
+酸|suān|sour|酸=suān=sour
+味|wèi|taste|味道=wèidao=taste`],
+    ['HSK 4', 'Taste and cooking 2', `
+柿|shì|persimmon|西红柿=xīhóngshì=tomato
+咸|xián|salty|太咸了=tài xián le=too salty
+盐|yán|salt|盐=yán=salt
+针|zhēn|needle; injection|打针=dǎzhēn=to have an injection
+汗|hàn|sweat|我出汗了=wǒ chū hàn le=I'm sweating
+减|jiǎn|to reduce|减肥=jiǎnféi=to lose weight
+肥|féi|fat|减肥=jiǎnféi=to lose weight
+精|jīng|essence; spirit|精彩=jīngcǎi=wonderful`],
+    ['HSK 4', 'Health and safety', `
+察|chá|to examine|警察=jǐngchá=police
+梦|mèng|dream|做梦=zuò mèng=to dream
+皮|pí|skin|皮肤=pífū=skin
+肤|fū|skin|皮肤=pífū=skin
+散|sàn|to scatter|散步=sànbù=to take a walk
+死|sǐ|to die|死=sǐ=to die
+醒|xǐng|to wake up|我醒了=wǒ xǐng le=I woke up
+危|wēi|danger|危险=wēixiǎn=dangerous`],
+    ['HSK 4', 'Health and safety 2', `
+险|xiǎn|danger|危险=wēixiǎn=dangerous
+血|xuè|blood|血=xuè=blood
+暗|àn|dark|暗=àn=dark
+擦|cā|to wipe|擦桌子=cā zhuōzi=wipe the table
+窗|chuāng|window|窗户=chuānghu=window
+户|hù|door; household|窗户=chuānghu=window
+掉|diào|to fall; (away)|扔掉=rēng diào=throw it away
+挂|guà|to hang|挂起来=guà qǐlai=hang it up`],
+    ['HSK 4', 'Housework and things at home', `
+光|guāng|light|阳光=yángguāng=sunshine
+厚|hòu|thick|很厚=hěn hòu=thick
+宽|kuān|wide|很宽=hěn kuān=wide
+垃|lā|(in "rubbish")|垃圾=lājī=rubbish
+圾|jī|(in "rubbish")|垃圾=lājī=rubbish
+桶|tǒng|bucket, bin|垃圾桶=lājītǒng=rubbish bin
+乱|luàn|messy|太乱了=tài luàn le=it's a mess
+弄|nòng|to do, to handle|谁弄的=shéi nòng de=who did this?`],
+    ['HSK 4', 'Housework and things at home 2', `
+墙|qiáng|wall|墙上=qiáng shang=on the wall
+敲|qiāo|to knock|敲门=qiāo mén=knock on the door
+扔|rēng|to throw|扔掉=rēng diào=throw it away
+拾|shí|to pick up|收拾=shōushi=to tidy up
+台|tái|platform; (for machines)|一台电视=yì tái diànshì=a TV (set)
+硬|yìng|hard|很硬=hěn yìng=hard
+圆|yuán|round|圆=yuán=round
+脏|zāng|dirty · also zàng, organ|脏=zāng=dirty`],
+    ['HSK 4', 'Housework and things at home 3', `
+窄|zhǎi|narrow|很窄=hěn zhǎi=narrow
+整|zhěng|whole; neat|整理=zhěnglǐ=to sort out
+齐|qí|even, neat|整齐=zhěngqí=neat
+燥|zào|dry|干燥=gānzào=dry
+猴|hóu|monkey|猴子=hóuzi=monkey
+棵|kē|(for trees)|一棵树=yì kē shù=a tree
+凉|liáng|cool|凉快=liángkuai=cool
+暖|nuǎn|warm|暖和=nuǎnhuo=warm`],
+    ['HSK 4', 'Climate, plants and animals', `
+群|qún|group, crowd|一群人=yì qún rén=a group of people
+狮|shī|lion|狮子=shīzi=lion
+湿|shī|wet|湿润=shīrùn=humid, moist
+润|rùn|moist|湿润=shīrùn=humid, moist
+温|wēn|warm|温度=wēndù=temperature
+污|wū|dirty|污染=wūrǎn=pollution
+染|rǎn|to dye; to catch|污染=wūrǎn=pollution
+叶|yè|leaf|叶子=yèzi=leaf`],
+    ['HSK 4', 'Climate, plants and animals 2', `
+植|zhí|to plant|植物=zhíwù=plant
+传|chuán|to pass on|传真=chuánzhēn=fax
+印|yìn|to print; mark|打印=dǎyìn=to print
+代|dài|era; to replace|现代=xiàndài=modern
+展|zhǎn|to unfold|发展=fāzhǎn=development
+广|guǎng|wide|广告=guǎnggào=advert
+播|bō|to broadcast|广播=guǎngbō=broadcast
+降|jiàng|to fall|降低=jiàngdī=to lower`],
+    ['HSK 4', 'Society and the news', `
+低|dī|low|降低=jiàngdī=to lower
+剧|jù|play, drama|京剧=jīngjù=Beijing opera
+济|jì|to help|经济=jīngjì=economy
+扩|kuò|to expand|扩大=kuòdà=to expand
+族|zú|clan; ethnic group|民族=mínzú=ethnic group
+农|nóng|farming|农村=nóngcūn=countryside
+村|cūn|village|农村=nóngcūn=countryside
+社|shè|society|社会=shèhuì=society`],
+    ['HSK 4', 'Society and the news 2', `
+纪|jì|period; record|世纪=shìjì=century
+制|zhì|to make; system|制造=zhìzào=to make
+艺|yì|art; skill|艺术=yìshù=art
+增|zēng|to increase|增加=zēngjiā=to increase
+造|zào|to make|制造=zhìzào=to make
+组|zǔ|group|组织=zǔzhī=organisation
+织|zhī|to weave|组织=zǔzhī=organisation
+抱|bào|to hug|抱一下=bào yíxià=give me a hug`],
+    ['HSK 4', 'Friends, family and manners', `
+歉|qiàn|apology|道歉=dàoqiàn=to apologise
+扰|rǎo|to disturb|打扰=dǎrǎo=to disturb
+童|tóng|child|儿童=értóng=children
+父|fù|father|父亲=fùqīn=father
+亲|qīn|relative; dear|母亲=mǔqīn=mother
+鼓|gǔ|drum; to encourage|鼓励=gǔlì=to encourage
+掌|zhǎng|palm|鼓掌=gǔzhǎng=to applaud
+漫|màn|overflowing|浪漫=làngmàn=romantic`],
+    ['HSK 4', 'Friends, family and manners 2', `
+俩|liǎ|two (people)|我们俩=wǒmen liǎ=the two of us
+母|mǔ|mother|母亲=mǔqīn=mother
+龄|líng|age|年龄=niánlíng=age
+陪|péi|to keep company|我陪你去=wǒ péi nǐ qù=I'll go with you
+戚|qī|relative|亲戚=qīnqi=relatives
+孙|sūn|grandchild|孙子=sūnzi=grandson
+握|wò|to grip|握手=wòshǒu=to shake hands
+邀|yāo|to invite|邀请=yāoqǐng=to invite`],
+    ['HSK 4', 'Friends, family and manners 3', `
+谊|yì|friendship|友谊=yǒuyì=friendship
+谅|liàng|to forgive|原谅=yuánliàng=to forgive
+咱|zán|we (you and I)|咱们=zánmen=we
+贺|hè|to congratulate|祝贺=zhùhè=congratulations
+尊|zūn|to respect|尊重=zūnzhòng=to respect
+暑|shǔ|summer heat|暑假=shǔjià=summer holidays
+众|zhòng|crowd|观众=guānzhòng=audience
+寒|hán|cold|寒假=hánjià=winter holidays`],
+    ['HSK 4', 'Events, shows and sport', `
+集|jí|to gather|集合=jíhé=to gather
+彩|cǎi|colour|精彩=jīngcǎi=wonderful
+乒|pīng|(in "ping-pong")|乒乓球=pīngpāngqiú=table tennis
+乓|pāng|(in "ping-pong")|乒乓球=pīngpāngqiú=table tennis
+闹|nào|noisy|热闹=rènao=lively
+引|yǐn|to lead; to pull|吸引=xīyǐn=to attract
+效|xiào|effect|效果=xiàoguǒ=effect, result
+演|yǎn|to perform|演员=yǎnyuán=actor`],
+    ['HSK 4', 'Events, shows and sport 2', `
+象|xiàng|elephant; image|印象=yìnxiàng=impression
+羽|yǔ|feather|羽毛球=yǔmáoqiú=badminton
+排|pái|row; to line up|排队=páiduì=to queue
+扬|yáng|to raise|表扬=biǎoyáng=to praise
+弃|qì|to throw away|放弃=fàngqì=to give up
+符|fú|symbol; to match|符合=fúhé=to meet (the requirements)
+励|lì|to encourage|鼓励=gǔlì=to encourage
+键|jiàn|key (on a keyboard)|关键=guānjiàn=the key`],
+    ['HSK 4', 'Problems, rules and decisions', `
+规|guī|rule|规定=guīdìng=rule
+适|shì|suitable|适合=shìhé=to suit
+获|huò|to get|获得=huòdé=to win, to obtain
+继|jì|to continue|继续=jìxù=to continue
+坚|jiān|firm|坚持=jiānchí=to keep at it
+拒|jù|to refuse|拒绝=jùjué=to refuse
+绝|jué|to cut off; absolutely|拒绝=jùjué=to refuse
+批|pī|to criticise; batch|批评=pīpíng=to criticise`],
+    ['HSK 4', 'Problems, rules and decisions 2', `
+评|píng|to judge|批评=pīpíng=to criticise
+供|gōng|to supply|提供=tígōng=to provide
+限|xiàn|limit|限制=xiànzhì=limit
+允|yǔn|to allow|允许=yǔnxǔ=to allow
+值|zhí|value|值得=zhíde=it's worth it
+部|bù|part; department|部分=bùfen=part
+范|fàn|model; range|范围=fànwéi=range, scope
+丰|fēng|abundant|丰富=fēngfù=rich, plentiful`],
+    ['HSK 4', 'Describing things exactly', `
+内|nèi|inside|内容=nèiróng=content
+列|liè|row; to list|排列=páiliè=to arrange in order
+区|qū|area|有什么区别=yǒu shénme qūbié=what's the difference?
+何|hé|what (formal)|任何=rènhé=any
+序|xù|order|顺序=shùnxù=order, sequence
+详|xiáng|detailed|详细=xiángxì=detailed
+细|xì|thin; fine|仔细=zǐxì=careful
+切|qiè|all · also qiē, to cut|一切=yíqiè=everything`],
+    ['HSK 4', 'Describing things exactly 2', `
+式|shì|style|正式=zhèngshì=formal
+仔|zǐ|careful; young|仔细=zǐxì=careful
+速|sù|fast|速度=sùdù=speed
+态|tài|attitude; state|态度=tàidu=attitude
+与|yǔ|and, with|与=yǔ=and, with (formal)
+猜|cāi|to guess|你猜=nǐ cāi=guess!
+吵|chǎo|noisy; to argue|吵架=chǎojià=to quarrel
+扮|bàn|to dress up as|打扮=dǎban=to dress up`],
+    ['HSK 4', 'Everyday actions', `
+弹|tán|to play (piano, guitar) · also dàn, bullet|弹钢琴=tán gāngqín=to play (an instrument)
+忆|yì|to remember|回忆=huíyì=memories
+拉|lā|to pull|拉=lā=to pull
+骗|piàn|to cheat|别骗我=bié piàn wǒ=don't lie to me
+抬|tái|to lift|抬=tái=to lift
+脱|tuō|to take off|脱鞋=tuō xié=take off your shoes
+呀|ya|(like 啊)|呀=ya=oh!
+指|zhǐ|finger; to point|手指=shǒuzhǐ=finger`],
+    ['HSK 4', 'Everyday actions 2', `
+撞|zhuàng|to bump|撞=zhuàng=to bump into
+材|cái|material|材料=cáiliào=materials, documents
+替|tì|to replace; for|代替=dàitì=to replace
+各|gè|each|各个国家=gè ge guójiā=every country
+怜|lián|to pity|可怜=kělián=pitiful
+丽|lì|beautiful|美丽=měilì=beautiful
+悉|xī|to know|熟悉=shúxī=familiar
+养|yǎng|to raise|养成习惯=yǎngchéng xíguàn=to form a habit`],
   ];
 
   const groups = [], seen = new Set(), count = {};
