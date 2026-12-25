@@ -4,6 +4,7 @@
 const path = require('path');
 global.window = {};
 require('../app/trace.js');
+window.STROKES = {}; // the later files of a pack add to it
 require(path.resolve(process.argv[2] || path.join(__dirname, '../packs/zh/strokes.js')));
 const { judge } = window.TRACE;
 let seed = 7;

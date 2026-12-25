@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds packs/zh/strokes.js: the strokes of every character in packs/zh/characters.js, and its parts;
+"""Builds packs/zh/strokes.js: the strokes of the characters in packs/zh/characters.js, and their parts
+(the first 1,710 there, HSK 1 to 5; every 450 after that in a file of their own, strokes-2.js and on);
 and packs/zh/parts.js: only the names of the parts, small enough to load with the page (packs/zh/levels.js).
 
     python tools/build_zh_strokes.py <hanzi-writer-data folder> <makemeahanzi dictionary.txt>
@@ -1171,6 +1172,223 @@ PARTS = """
 乏 丿 之
 智 ~知 日
 姿 次 女
+啦 口 ~拉
+监 =top@0-4 皿
+嘛 口 ~麻
+探 扌 =right_side@3-10
+爆 火 暴
+攻 ~工 攵
+索 =top@0-3 糸
+粉 米 ~分
+异 巳 廾
+审 宀 ~申
+混 氵 ~昆
+哇 口 圭
+暴 日 =bottom@4-14
+堂 ~尚 土
+镇 钅 ~真
+隐 阝 急
+逼 辶 ~畐
+夺 大 寸
+媒 女 某
+患 ~串 心
+抵 扌 ~氐
+搭 扌 ~荅
+额 ~客 页
+搜 扌 ~叟
+毁 =left_side@0-8 殳
+糖 米 ~唐
+络 纟 各
+陷 阝 臽
+副 ~畐 刂
+症 疒 ~正
+障 阝 ~章
+扣 扌 ~口
+若 艹 右
+婆 ~波 女
+端 立 ~耑
+遭 辶 ~曹
+晨 日 ~辰
+偏 亻 ~扁
+涉 氵 步
+盛 ~成 皿
+拖 扌 =right_side@3-7
+磨 麻 石
+怨 ~夗 心
+酷 酉 告
+泡 氵 ~包
+潜 氵 替
+潮 氵 ~朝
+仪 亻 ~义
+裂 ~列 衣
+援 扌 爰
+盗 次 皿
+焦 隹 灬
+扎 扌 乚
+纳 纟 内
+埋 土 里
+拨 扌 发
+沿 氵 =right_side@3-7
+奔 大 卉
+拼 扌 并
+壮 ~丬 士
+洁 氵 吉
+倾 亻 ~顷
+凶 凵 乂
+云 二 厶
+胞 肉 ~包
+盟 明 皿
+恰 忄 合
+波 氵 皮
+伍 亻 五
+撤 扌 育 攵
+捕 扌 ~甫
+奏 =top@0-4 天
+鉴 =top@0-4 金
+挖 扌 穵
+诞 讠 ~延
+番 =top@0-6 田
+佳 亻 圭
+侧 亻 ~则
+扭 扌 丑
+赖 剌 贝
+拔 扌 ~犮
+诺 讠 ~若
+塞 宀 =bottom@3-12
+揭 扌 ~曷
+嫌 女 ~兼
+剑 ~佥 刂
+欺 ~其 欠
+钻 钅 ~占
+党 ~尚 兄
+惨 忄 ~参
+爽 大 =inside@1-8
+泥 氵 ~尼
+宫 宀 吕
+忧 忄 ~尤
+肿 肉 ~中
+忠 ~中 心
+赌 贝 者
+牢 宀 牛
+杆 木 ~干
+猛 犭 ~孟
+撑 扌 掌
+港 氵 ~巷
+箭 ⺮ ~前
+径 彳 =right_side@3-7
+纵 纟 ~从
+债 亻 责
+畅 申 ~昜
+央 冂 大
+墓 莫 土
+押 扌 ~甲
+琴 玨 今
+罢 罒 去
+丧 =top@0-4 亡
+旋 方 =right_side@4-10
+纠 纟 丩
+踏 足 ~沓
+悬 县 心
+湖 氵 ~胡
+迁 辶 ~千
+厨 厂 =inside@2-11
+督 ~叔 目
+吉 士 口
+峰 山 ~夆
+仰 亻 卬
+谋 讠 ~某
+浮 氵 ~孚
+庄 广 土
+欲 ~谷 欠
+添 氵 ~忝
+赠 贝 ~曾
+耗 耒 ~毛
+跨 足 ~夸
+恩 因 心
+循 彳 ~盾
+晓 日 ~尧
+崇 山 ~宗
+屏 户 ~并
+栏 木 ~兰
+牲 牛 ~生
+阔 门 ~活
+渡 氵 ~度
+挨 扌 矣
+蒙 艹 ~冡
+储 亻 ~诸
+狠 犭 ~艮
+朗 ~良 月
+蹈 足 ~舀
+氧 气 ~羊
+械 木 ~戒
+肝 肉 ~干
+昏 氏 日
+贯 ~毌 贝
+岗 山 ~冈
+贫 分 贝
+徒 彳 走
+轨 车 ~九
+券 ~龹 刀
+珠 王 ~朱
+耀 光 翟
+扑 扌 卜
+袖 衤 由
+跌 足 失
+吊 口 巾
+旺 日 ~王
+牺 牛 ~西
+铺 钅 ~甫
+肠 肉 ~昜
+盲 亡 目
+叹 口 又
+捉 扌 足
+旗 方 =right_side@4-13
+锋 钅 ~夆
+掏 扌 ~匋
+仓 人 㔾
+辉 光 军
+榜 木 旁
+悟 忄 ~吾
+诸 讠 者
+驻 马 ~主
+谐 讠 ~皆
+刊 ~干 刂
+娃 女 圭
+顽 ~元 页
+祥 礻 ~羊
+殖 歹 ~直
+薯 艹 ~署
+膜 肉 ~莫
+绘 纟 ~会
+吞 天 口
+枝 木 ~支
+茄 艹 加
+墨 黑 土
+坡 土 皮
+薪 艹 新
+炎 火 火
+苏 艹 办
+扁 户 =inside@4-8
+宅 宀 乇
+跪 足 危
+菌 艹 ~囷
+稿 禾 ~高
+渠 洰 木
+炉 火 户
+柱 木 ~主
+宏 宀 ~厷
+粥 弓 米 弓
+湾 氵 ~弯
+梁 =top@0-6 木
+洪 氵 共
+杰 木 灬
+郎 良 阝
+舰 舟 ~见
+巩 ~工 凡
+乳 ~孚 乚
+梅 木 ~每
+绒 纟 ~戎
+昌 日 曰
 """
 
 GLOSS = dict(x.split('=') for x in """亻=person|尔=you (old word)|也=also|女=woman|子=child|门=door|囗=enclosure|儿=child; legs
@@ -1190,7 +1408,8 @@ GLOSS = dict(x.split('=') for x in """亻=person|尔=you (old word)|也=also|女
 尤=especially|母=mother|户=door|旦=dawn|虫=insect|亡=to lose|首=head|音=sound|乂=to cut|布=cloth|耳=ear|巾=cloth
 申=to state|孝=respect for parents|攵=to tap; action|寿=long life|畐=full
 冖=cover|与=to give; and|平=flat|扌=hand|丁=nail; person|畏=to fear|屮=sprout|凵=open box|山=mountain|中=middle|卖=to sell|吾=I (old word)|你=you|邦=country|⺮=bamboo|寺=temple|忄=heart|董=to direct|牛=cow, ox|斥=to scold|曼=long, graceful|戈=spear|加=to add|非=not|乃=so, then (old word)|上=up|先=first|昌=bright; thriving|哥=older brother|台=platform|夂=to go slowly|另=another|合=to join|自=self; nose|气=air, steam|兵=soldier|官=official|鸟=bird|穴=cave, hole|牙=tooth|式=style, pattern|毛=hair, fur|衣=clothes|彦=elegant|页=head; page|果=fruit|亥=pig (zodiac)|未=not yet|监=to watch over|求=to ask for|召=to summon|易=easy; to change|兆=omen|無=without|舛=feet apart|取=to take|昔=long ago|尚=still; to esteem|肰=dog meat|夭=bending; young|直=straight|彐=hand; snout|卜=to divine|弟=younger brother|永=forever|包=to wrap|氏=clan|兄=older brother|亍=step|言=words|而=and, but|冈=ridge|林=woods|昭=bright|失=to lose|奂=bright, many|付=to pay|酉=wine jar|争=to compete|周=around; week|快=fast|卑=low|衤=clothes|库=storehouse|录=to record|吉=lucky|昏=dusk|卩=kneeling person|阿=(before names)|谷=valley|勿=do not|具=tool|米=rice|羔=lamb|⺌=small|我=I, me|咸=all; salty|弓=bow|长=long|⺀=ice|火=fire|尧=lofty|舍=house|予=to give|化=to change|建=to build|乚=hidden|曲=bent; song|成=to become|车=vehicle|两=two|石=stone|宛=winding|里=village; inside|头=head|委=to entrust|总=always; all|奴=slave|象=elephant; image|丨=line|喿=birds chirping|义=right, justice|司=to manage|柬=to choose|却=but; to step back|般=kind, sort|娄=(an old name)|犬=dog|水=water|皿=dish|皮=skin|责=duty|及=to reach|並=side by side|是=to be|段=section|早=early|竟=finally|介=between|对=right; facing|能=can; bear (old meaning)|用=to use|冒=to cover; to risk|匍=to crawl|匋=pottery|君=ruler|甘=sweet|焦=burnt|鱼=fish|斗=to fight; a measure|畀=to give|豆=bean|佥=all|半=half|退=to step back|夷=(an old people)|厄=hardship|去=to go|余=extra; I (old word)|居=to live|亦=also|间=between; room|圣=holy|贯=to pierce|向=towards|妾=concubine|兴=to rise|由=from|古=old|井=well
-代=era; to replace|宓=quiet|肖=to resemble|正=straight|亢=high|吴=Wu (old state; surname)|六=six|亭=pavilion|辛=bitter|束=bundle|呆=dull|昜=sunny|每=every|关=to close|卯=(an old calendar sign)|尢=lame|敬=to respect|并=and; together|因=because|叚=to borrow|角=horn; corner|迶=to walk|瓦=tile|吏=official|黑=black|聿=brush|次=next; time|呈=to show|欶=to suck|觜=beak|攸=far|身=body|俞=to agree|少=few|瓜=melon|敫=to shine|乔=tall|敖=to wander|公=public|孰=who|发=to send|赖=to rely on|豸=animal with a long back|皃=looks|缶=jar|甬=path|支=to support|壬=(an old calendar sign)|尃=to spread|甹=to send|兼=both|比=to compare|安=peaceful|番=turn; foreign|羽=feather|亼=to gather|九=nine|出=to go out|受=to receive|扁=flat|真=real|开=to open|士=scholar|既=already|止=to stop|巩=firm|炎=hot; flame|仑=order|午=noon|列=row|匹=a match; (for horses)|入=to enter|禺=(an old word)|川=river|廷=court|斩=to cut|巳=snake (zodiac)|巨=huge|业=work|州=state|咅=to spit out|分=to divide|勾=hook|多=many|良=good|弗=not|乘=to ride|朔=new moon|末=end|高=tall|乙=second; hook|屯=to gather|罙=deep|夋=to walk slowly|市=city|干=dry|祭=to worship|夫=man|星=star|厃=to look up|㔾=kneeling person|丿=a slash|察=to examine|囱=chimney|丶=a dot|尸=body|卓=tall; outstanding|圭=jade tablet|兀=high and bare|苋=amaranth|廾=two hands|啬=stingy|攴=to tap|庄=village|敕=order|侯=lord|爰=then|师=teacher|显=clear|闰=extra (leap)|昷=warm|亏=to lose|专=special|弋=to shoot|厂=cliff; factory|夅=to come down|氐=base|齐=even|曾=once, before|齿=tooth|小=small|屋=house|宜=suitable|酋=chief|寅=(an old calendar sign)|厉=severe|色=colour|共=together|氾=to flood|歹=bad|七=seven|太=too; very|单=single|旨=aim|童=child|釆=to pick out|允=to allow|癶=legs|今=now|存=to keep|疏=sparse|革=leather|胃=stomach|北=north|军=army|臣=official|步=step|鬼=ghost|秋=autumn|荒=wild|叔=uncle|莫=don't|刃=blade|下=below|感=to feel|胡=reckless|虽=although|骨=bone|矛=spear|乎=(question word)|旁=side|千=thousand|民=people|要=to want|壮=strong|罢=to stop|辟=to open up|前=front|黾=frog|东=east|考=to test|甲=shell|兰=orchid|利=sharp|农=farming|卒=soldier|片=slice|当=to act as|尝=to taste|丰=plenty|连=to join|旬=ten days|充=to fill|某=some|灰=ash|原=original|聚=to gather|必=must|丸=ball|则=rule|迷=lost|折=to break|以=with|击=to hit|匀=even|急=urgent|臼=mortar|男=man|老=old|丘=hill|罒=net|家=home|仓=storehouse|办=to do|辰=early morning|然=so|难=hard|务=task|夜=night|于=at|龙=dragon|同=same|它=it|史=history|爫=claw|兹=this|册=book|便=handy|到=to arrive|尊=to respect|朵=flower|西=west|率=to lead|斯=this|爪=claw|敏=quick|员=member|宿=to stay|张=to open|刑=punishment|黄=yellow|朱=red|韦=leather|属=to belong|矣=(old particle)|奉=to offer|内=inside|害=harm|宗=ancestor|甫=just|空=empty|或=or|南=south|风=wind|襄=to help|亚=second|乏=to lack|告=to tell|百=one hundred|路=road|任=to let|汤=soup|离=to leave|帛=silk|幺=tiny|切=to cut|冗=extra|危=danger|之=(of)|知=to know""".replace('\n', '|').split('|'))
+代=era; to replace|宓=quiet|肖=to resemble|正=straight|亢=high|吴=Wu (old state; surname)|六=six|亭=pavilion|辛=bitter|束=bundle|呆=dull|昜=sunny|每=every|关=to close|卯=(an old calendar sign)|尢=lame|敬=to respect|并=and; together|因=because|叚=to borrow|角=horn; corner|迶=to walk|瓦=tile|吏=official|黑=black|聿=brush|次=next; time|呈=to show|欶=to suck|觜=beak|攸=far|身=body|俞=to agree|少=few|瓜=melon|敫=to shine|乔=tall|敖=to wander|公=public|孰=who|发=to send|赖=to rely on|豸=animal with a long back|皃=looks|缶=jar|甬=path|支=to support|壬=(an old calendar sign)|尃=to spread|甹=to send|兼=both|比=to compare|安=peaceful|番=turn; foreign|羽=feather|亼=to gather|九=nine|出=to go out|受=to receive|扁=flat|真=real|开=to open|士=scholar|既=already|止=to stop|巩=firm|炎=hot; flame|仑=order|午=noon|列=row|匹=a match; (for horses)|入=to enter|禺=(an old word)|川=river|廷=court|斩=to cut|巳=snake (zodiac)|巨=huge|业=work|州=state|咅=to spit out|分=to divide|勾=hook|多=many|良=good|弗=not|乘=to ride|朔=new moon|末=end|高=tall|乙=second; hook|屯=to gather|罙=deep|夋=to walk slowly|市=city|干=dry|祭=to worship|夫=man|星=star|厃=to look up|㔾=kneeling person|丿=a slash|察=to examine|囱=chimney|丶=a dot|尸=body|卓=tall; outstanding|圭=jade tablet|兀=high and bare|苋=amaranth|廾=two hands|啬=stingy|攴=to tap|庄=village|敕=order|侯=lord|爰=then|师=teacher|显=clear|闰=extra (leap)|昷=warm|亏=to lose|专=special|弋=to shoot|厂=cliff; factory|夅=to come down|氐=base|齐=even|曾=once, before|齿=tooth|小=small|屋=house|宜=suitable|酋=chief|寅=(an old calendar sign)|厉=severe|色=colour|共=together|氾=to flood|歹=bad|七=seven|太=too; very|单=single|旨=aim|童=child|釆=to pick out|允=to allow|癶=legs|今=now|存=to keep|疏=sparse|革=leather|胃=stomach|北=north|军=army|臣=official|步=step|鬼=ghost|秋=autumn|荒=wild|叔=uncle|莫=don't|刃=blade|下=below|感=to feel|胡=reckless|虽=although|骨=bone|矛=spear|乎=(question word)|旁=side|千=thousand|民=people|要=to want|壮=strong|罢=to stop|辟=to open up|前=front|黾=frog|东=east|考=to test|甲=shell|兰=orchid|利=sharp|农=farming|卒=soldier|片=slice|当=to act as|尝=to taste|丰=plenty|连=to join|旬=ten days|充=to fill|某=some|灰=ash|原=original|聚=to gather|必=must|丸=ball|则=rule|迷=lost|折=to break|以=with|击=to hit|匀=even|急=urgent|臼=mortar|男=man|老=old|丘=hill|罒=net|家=home|仓=storehouse|办=to do|辰=early morning|然=so|难=hard|务=task|夜=night|于=at|龙=dragon|同=same|它=it|史=history|爫=claw|兹=this|册=book|便=handy|到=to arrive|尊=to respect|朵=flower|西=west|率=to lead|斯=this|爪=claw|敏=quick|员=member|宿=to stay|张=to open|刑=punishment|黄=yellow|朱=red|韦=leather|属=to belong|矣=(old particle)|奉=to offer|内=inside|害=harm|宗=ancestor|甫=just|空=empty|或=or|南=south|风=wind|襄=to help|亚=second|乏=to lack|告=to tell|百=one hundred|路=road|任=to let|汤=soup|离=to leave|帛=silk|幺=tiny|切=to cut|冗=extra|危=danger|之=(of)|知=to know
+拉=to pull|麻=hemp|暴=violent|昆=crowd|串=string|荅=small bean|客=guest|叟=old man|唐=Tang (dynasty)|臽=pit|章=chapter|右=right (side)|波=wave|耑=tip|曹=crowd; (surname)|夗=to curl up|替=to replace|朝=morning; dynasty|卉=grasses|丬=bed frame|顷=moment|明=bright|五=five|育=to raise|天=sky|金=gold; metal|穵=deep hole|延=to extend|丑=ugly|剌=to slash|犮=dog with its tail pulled|若=if|参=to take part|吕=(a surname)|孟=first of the brothers|掌=palm|巷=lane|从=from; to follow|冂=frame|玨=two pieces of jade|沓=chattering|县=county|夆=to meet|卬=high|孚=to hatch|忝=ashamed|耒=plough|夸=to boast|盾=shield|活=to live|度=degree|冡=to cover (old word)|诸=all|舀=to scoop|戒=to warn|毌=to string together|龹=rolled up|光=light|翟=pheasant|皆=all (literary)|署=office|会=to meet; can|新=new|乇=to rely on|囷=grain bin|洰=big water|厷=upper arm|弯=bend|凡=ordinary; every|戎=army|曰=to say (old word)""".replace('\n', '|').split('|'))
 
 # Written differently inside a character from how it stands alone: how the part is shown.
 SHOWN = {'阜': '阝', '肉': '月'}
@@ -1257,12 +1476,16 @@ def main(data, dictionary):
         if len(d['medians']) != n: bad.append(f'{c}: strokes and medians differ')
         out.append(f' {json.dumps(c, ensure_ascii=False)}: {json.dumps(row, ensure_ascii=False, separators=(",", ":"))}')
     if bad: sys.exit('\n'.join(bad))
-    with open(os.path.join(root, 'strokes.js'), 'w', encoding='utf-8') as f:
-        f.write('// Generated by tools/build_zh_strokes.py: the strokes of each character and its parts, for app/trace.js.\n'
-                '// Stroke shapes: Copyright (C) 1999 Arphic Technology Co., Ltd., under the Arphic Public License (ARPHICPL.TXT in\n'
-                '// this folder), through Make Me a Hanzi (github.com/skishore/makemeahanzi) and hanzi-writer-data 2.0.1.\n'
-                f'// Changed on {date.today()}: only this course\'s characters kept, in one file, their strokes grouped into parts.\n'
-                'window.STROKES = {\n' + ',\n'.join(out) + '\n};\n')
+    # packs/zh/write.js counts the same way to know which file a character is in.
+    files = [out[:1710], *(out[i:i + 450] for i in range(1710, len(out), 450))]
+    for k, some in enumerate(files, 1):
+        start, end = ('window.STROKES = {\n', '\n};\n') if k == 1 else ('Object.assign(window.STROKES, {\n', '\n});\n')
+        with open(os.path.join(root, 'strokes.js' if k == 1 else f'strokes-{k}.js'), 'w', encoding='utf-8') as f:
+            f.write('// Generated by tools/build_zh_strokes.py: the strokes of each character and its parts, for app/trace.js.\n'
+                    '// Stroke shapes: Copyright (C) 1999 Arphic Technology Co., Ltd., under the Arphic Public License (ARPHICPL.TXT in\n'
+                    '// this folder), through Make Me a Hanzi (github.com/skishore/makemeahanzi) and hanzi-writer-data 2.0.1.\n'
+                    f'// Changed on {date.today()}: only this course\'s characters kept, in a few files, their strokes grouped into parts.\n'
+                    + start + ',\n'.join(some) + end)
     with open(os.path.join(root, 'parts.js'), 'w', encoding='utf-8') as f:
         f.write('// Generated by tools/build_zh_strokes.py: the named parts of each character, [part, meaning, sound], in writing order.\n'
                 '// The third is there only when the part gives or hints at the sound of the character.\n'

@@ -6,19 +6,26 @@
 //   Writing card    hear it and see what it means; write it from memory. Missed: back to its parts.
 //   Reading card    see it; pick its pinyin, tone included. Then its meaning is shown.
 //
-// Strokes and parts are in packs/zh/strokes.js (made by tools/build_zh_strokes.py), fetched when the
-// first session starts because it is large. Without it the app falls back to its plain cards.
+// Strokes and parts are in packs/zh/strokes.js and strokes-2.js, -3.js … (made by tools/build_zh_strokes.py),
+// fetched when a session first needs them because they are large. Without them the app falls back to its plain cards.
 (() => {
   'use strict';
   const V = document.currentScript?.src.split('?')[1];
-  let loading = null;
-  const load = () => (window.STROKES ? Promise.resolve() : (loading ??= new Promise((done, fail) => {
+  const loading = {};
+  const fetchOnce = file => (loading[file] ??= new Promise((done, fail) => {
     const s = document.createElement('script');
-    s.src = 'packs/zh/strokes.js' + (V ? '?' + V : '');
+    s.src = 'packs/zh/' + file + (V ? '?' + V : '');
     s.onload = done;
-    s.onerror = () => { loading = null; s.remove(); fail(new Error('strokes did not load')); };
+    s.onerror = () => { delete loading[file]; s.remove(); fail(new Error('strokes did not load')); };
     document.body.appendChild(s);
-  })));
+  }));
+  // The first 1,710 characters are in strokes.js, every 450 after that in a file of their own.
+  const fileOf = new Map(window.LETTERS.groups.flatMap(g => g.items).map((it, n) => [it.th, n < 1710 ? 1 : 2 + Math.floor((n - 1710) / 450)]));
+  // Fetches the strokes of these characters.
+  const load = async (chars = []) => {
+    await fetchOnce('strokes.js');
+    await Promise.all([...new Set(chars.map(c => fileOf.get(c)))].filter(n => n > 1).map(n => fetchOnce(`strokes-${n}.js`)));
+  };
   window.loadHanziStrokes = load; // for the Levels lessons (packs/zh/levels.js)
 
   // ---------- pinyin ----------
