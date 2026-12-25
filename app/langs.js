@@ -92,7 +92,7 @@ window.LANGS = {
     files: ['packs/ja/course.js', 'packs/ja/units-a1.js', 'packs/ja/units-a2.js', 'packs/ja/units-b1.js', 'packs/ja/units-b2.js',
       'packs/ja/sounds.js',
       'packs/ja/kana.js', 'packs/ja/kanji.js', 'packs/ja/parts.js', 'packs/ja/readings.js', 'packs/ja/lookalikes.js',
-      'app/trace.js', 'packs/ja/levels.js', 'app/levels.js', 'packs/ja/write.js', 'packs/ja/texts.js', 'packs/ja/audio-manifest.js'],
+      'app/trace.js', 'packs/ja/levels.js', 'packs/ja/heard.js', 'app/levels.js', 'packs/ja/write.js', 'packs/ja/texts.js', 'packs/ja/audio-manifest.js'],
     audio: 'packs/ja/audio/',
     voices: { male: 'Keita', female: 'Nanami' },
     tabs: ['words', 'talk', 'ear', 'letters', 'more'],
