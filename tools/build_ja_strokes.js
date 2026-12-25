@@ -1,4 +1,4 @@
-// Builds packs/ja/strokes.js, the stroke shapes for every character of the Japanese Script tab, and
+// Builds packs/ja/strokes.js, the stroke shapes for every character of the Japanese Script tab and its levels, and
 // checks packs/ja/parts.js against them.
 //
 //   npm pack @k1low/hanzi-writer-data-jp @k1low/kakitori-data     (then unpack both)
@@ -12,9 +12,10 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), ja = f => path.join(root, 'packs/ja', f);
 global.window = {};
-for (const f of ['course', 'kana', 'kanji', 'parts']) (0, eval)(fs.readFileSync(ja(f + '.js'), 'utf8'));
+for (const f of ['course', 'kana', 'kanji', 'parts', 'levels']) (0, eval)(fs.readFileSync(ja(f + '.js'), 'utf8'));
 const items = window.LETTERS.groups.flatMap(g => g.items);
-const chars = [...new Set(items.flatMap(i => [...i.th]))];
+const levels = window.LEVELS.items;
+const chars = [...new Set([...items.flatMap(i => [...i.th]), ...levels.filter(i => i.kind === 'char').map(i => i.th)])];
 const [shapes, groups] = process.argv.slice(2);
 
 if (shapes) {

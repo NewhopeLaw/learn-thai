@@ -16,9 +16,9 @@
 分|eight:2|sword:2
 時|sun:4|temple:6
 間|gate:8|sun:4
-今|roof:2|hook:2
+今|peaked roof:2|hook:2
 前|horns:3|moon:4|knife:2
-後|step:3|thread:3|slow feet:3
+後|step:3|short thread:3|slow feet:3
 毎|bent top:2|mother:4
 週|all around:8|road:3
 男|rice field:5|power:2
@@ -44,15 +44,15 @@
 何|person:2|can:5
 見|eye:5|legs:2
 聞|gate:8|ear:6
-読|words:7|sell:7
+読|words:7|scholar:3|cover:2|legs:2
 書|brush:6|sun:4
 話|words:7|tongue:6
-食|roof:2|good:7
+食|peaked roof:2|good:7
 飲|food:8|yawn:4
 買|net:5|shell:7
 行|step:3|stop walking:3
 休|person:2|tree:4
-会|roof:2|cloud:4
+会|peaked roof:2|cloud:4
 春|spring top:5|sun:4
 夏|head:7|slow feet:3
 秋|grain:5|fire:4
@@ -84,14 +84,14 @@
 魚|bent hook:2|rice field:5|fire dots:4
 肉|frame:2|person:2|person:2
 飯|food:8|against:4
-茶|grass:3|roof:2|tree:4
+茶|grass:3|peaked roof:2|tree:4
 味|mouth:3|not yet:5
 町|rice field:5|nail:2
 店|shelter:3|fortune-telling:5
 駅|horse:10|ruler:4
 屋|flag roof:3|arrive:6
 室|roof:3|arrive:6
-館|food:8|official:8
+館|food:8|government office:8
 堂|three sparks:3|cover:2|mouth:3|earth:3
 院|hill:3|complete:7
 場|earth:3|sun:4|rays:5
@@ -133,7 +133,7 @@
 終|thread:6|winter:5
 待|step:3|temple:6
 持|hand:3|temple:6
-使|person:2|official:6
+使|person:2|officer:6
 借|person:2|long ago:8
 貸|replace:5|shell:7
 売|scholar:3|cover:2|legs:2
@@ -191,7 +191,39 @@
 転|car:7|cloud:4
 注|water:3|master:5
 去|earth:3|private:2
-曜|sun:4|wings:6|small bird:8`;
+曜|sun:4|wings:6|small bird:8
+林|tree:4|tree:4
+森|tree:4|tree:4|tree:4
+寺|earth:3|inch:3
+村|tree:4|inch:3
+市|lid:2|cloth:3
+回|enclosure:1,2,6|mouth:3-5
+内|frame:2|person:2
+草|grass:3|early:6
+当|three sparks:3|hand like ヨ:3
+太|big:3|dot:1
+光|three sparks:3|one:1|legs:2
+交|lid:2|father:4
+合|peaked roof:2|one:1|mouth:3
+化|person:2|spoon:2
+記|words:7|self:3
+点|fortune-telling:5|fire dots:4
+活|water:3|tongue:6
+原|cliff:2|white:5|small:3
+引|bow:3|stick:1
+直|ten:2|eye:5|corner:1
+組|thread:6|shelf:5
+番|rice grains:7|rice field:5
+線|thread:6|spring of water:9
+数|rice:6|woman:3|strike:4
+雪|rain:8|hand like ヨ:3
+雲|rain:8|cloud:4
+声|scholar:3|flag:4
+形|pair of posts:4|three hairs:3
+顔|handsome face:9|page, head:9
+頭|bean:7|page, head:9
+玉|king:4|dot:1
+丸|nine:2|dot:1`;
 
   // kanji -> [{ name, strokes: [stroke numbers from 0] }]
   const parts = {};
