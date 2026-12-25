@@ -1,6 +1,6 @@
 // Japanese for Listen › Tricky sounds: pairs of words that differ in one thing an English ear misses.
 // Same shape as Thai's TONES.SOUNDS (app/tones.js):  words: [Japanese, romaji, meaning]
-window.SOUND_KINDS = { length: 'Short or long', double: 'Small tsu', combined: 'Small ya, yu, yo', pitch: 'Pitch', start: 'First sound' };
+window.SOUND_KINDS = { length: 'Short or long', double: 'Small tsu', combined: 'Small ya, yu, yo', pitch: 'Pitch', start: 'First sound', n: 'The n beat' };
 window.SOUNDS = [
   { key: 'oba', kind: 'length', title: 'short or long vowel', words: [['おばさん', 'obasan', 'aunt; a middle-aged woman'], ['おばあさん', 'obāsan', 'grandmother; an old woman']] },
   { key: 'oji', kind: 'length', title: 'short or long vowel', words: [['おじさん', 'ojisan', 'uncle; a middle-aged man'], ['おじいさん', 'ojīsan', 'grandfather; an old man']] },
@@ -21,4 +21,7 @@ window.SOUNDS = [
   { key: 'kami', kind: 'pitch', title: 'high-low or low-high', words: [['神', 'kami (high-low)', 'God, a god'], ['紙', 'kami (low-high)', 'paper']] },
   { key: 'tsu-su', kind: 'start', title: 'tsu or su', words: [['つき', 'tsuki', 'the moon'], ['すき', 'suki', 'to like']] },
   { key: 'ra-da', kind: 'start', title: 'r or d', words: [['ろうか', 'rōka', 'a corridor'], ['どうか', 'dōka', 'please, somehow']] },
+  { key: 'kinen', kind: 'n', title: 'with or without the n beat', words: [['きねん', 'kinen', 'an anniversary'], ['きんえん', "kin'en", 'no smoking']] },
+  { key: 'tanin', kind: 'n', title: 'with or without the n beat', words: [['たにん', 'tanin', 'a stranger'], ['たんにん', 'tannin', 'a homeroom teacher']] },
+  { key: 'koya', kind: 'n', title: 'with or without the n beat', words: [['こや', 'koya', 'a hut'], ['こんや', "kon'ya", 'tonight']] },
 ];
