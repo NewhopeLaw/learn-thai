@@ -1,0 +1,185 @@
+// Japanese short texts to read (Script › Read › Short texts): signs, menus, messages, notices and stories.
+// Same shape as app/texts.js:  { key, level, title, kind, lines: [[Japanese, romaji, English], …],
+//   questions: [[question, right answer, wrong, wrong], …] }   A text's key holds the learner's result: never change one.
+window.TEXTS = [
+  { key: 'signs', level: 'A1', title: 'Signs at a station', kind: 'Signs', lines: [
+    ['出口', 'deguchi', 'Exit'],
+    ['入口', 'iriguchi', 'Entrance'],
+    ['お手洗い', 'otearai', 'Toilets'],
+    ['禁煙', "kin'en", 'No smoking'],
+    ['切符売り場', 'kippu uriba', 'Ticket office'],
+    ['営業時間 9:00〜17:00', 'eigyō jikan, kuji kara jūshichiji made', 'Open 9:00 to 17:00'],
+  ], questions: [
+    ['Which sign shows the way out?', '出口', '入口', '禁煙'],
+    ['Where do you buy a ticket?', '切符売り場', 'お手洗い', '出口'],
+    ['When does the place close?', 'Five in the afternoon', 'Nine in the morning', 'Seven in the evening'],
+  ] },
+  { key: 'menu', level: 'A1', title: 'A lunch menu', kind: 'A menu', lines: [
+    ['ラーメン　800円', 'rāmen, happyaku en', 'Ramen, 800 yen'],
+    ['カレーライス　750円', 'karē raisu, nanahyaku gojū en', 'Curry rice, 750 yen'],
+    ['天ぷら定食　1,200円', 'tenpura teishoku, sen nihyaku en', 'Tempura set meal, 1,200 yen'],
+    ['大盛り　＋100円', 'ōmori, purasu hyaku en', 'Large portion, 100 yen more'],
+    ['お茶・お水は無料です', 'ocha, omizu wa muryō desu', 'Tea and water are free'],
+  ], questions: [
+    ['How much is a large ramen?', '900 yen', '800 yen', '1,200 yen'],
+    ['What costs 750 yen?', 'Curry rice', 'Ramen', 'Tempura set meal'],
+    ['What do you get for free?', 'Tea and water', 'A large portion', 'Rice'],
+  ] },
+  { key: 'self-intro', level: 'A1', title: 'Yuki introduces herself', kind: 'An introduction', lines: [
+    ['はじめまして。山田ゆきです。', 'Hajimemashite. Yamada Yuki desu.', "Nice to meet you. I'm Yuki Yamada."],
+    ['大阪に住んでいます。', 'Ōsaka ni sunde imasu.', 'I live in Osaka.'],
+    ['看護師です。病院で働いています。', 'Kangoshi desu. Byōin de hataraite imasu.', "I'm a nurse. I work at a hospital."],
+    ['家族は四人です。父と母と弟がいます。', 'Kazoku wa yonin desu. Chichi to haha to otōto ga imasu.', 'There are four in my family: my father, my mother and a younger brother.'],
+    ['趣味は料理です。よろしくお願いします。', 'Shumi wa ryōri desu. Yoroshiku onegai shimasu.', 'My hobby is cooking. Pleased to meet you.'],
+  ], questions: [
+    ['Where does Yuki work?', 'At a hospital', 'At a school', 'At a restaurant'],
+    ['Who is in her family?', 'Her parents and a younger brother', 'Her parents and an older sister', 'Her husband and two children'],
+    ['What does she like doing?', 'Cooking', 'Travelling', 'Reading'],
+  ] },
+  { key: 'chat-late', level: 'A1', title: 'Where are you?', kind: 'Chat messages', lines: [
+    ['今どこ？', 'Ima doko?', 'Where are you now?'],
+    ['ごめん、電車が遅れてる。', 'Gomen, densha ga okureteru.', 'Sorry, the train is late.'],
+    ['大丈夫。駅の前のカフェで待ってるね。', 'Daijōbu. Eki no mae no kafe de matteru ne.', "It's okay. I'll wait at the café in front of the station."],
+    ['ありがとう。あと十五分ぐらい。', 'Arigatō. Ato jūgofun gurai.', 'Thanks. About fifteen more minutes.'],
+    ['コーヒー、頼んでおこうか？', 'Kōhī, tanonde okō ka?', 'Shall I order you a coffee?'],
+    ['うん、お願い！', 'Un, onegai!', 'Yes, please!'],
+  ], questions: [
+    ['Why is one of them late?', 'The train is late', 'They overslept', 'It is raining'],
+    ['Where will they meet?', 'At a café by the station', 'On the platform', 'At a restaurant'],
+    ['What does the friend offer to do?', 'Order a coffee', 'Come to the station', 'Wait fifteen minutes and leave'],
+  ] },
+  { key: 'room-for-rent', level: 'A2', title: 'Room for rent', kind: 'An advertisement', lines: [
+    ['駅から歩いて五分。', 'Eki kara aruite gofun.', 'Five minutes on foot from the station.'],
+    ['1K、六畳。エアコン・冷蔵庫付き。', 'Wan kē, rokujō. Eakon, reizōko tsuki.', 'One room with kitchen, six tatami mats. Air-con and fridge included.'],
+    ['家賃は月六万円です。', 'Yachin wa tsuki rokuman en desu.', 'The rent is 60,000 yen a month.'],
+    ['ペットは飼えません。', 'Petto wa kaemasen.', 'No pets.'],
+    ['ゴミは月曜日と木曜日に出してください。', 'Gomi wa getsuyōbi to mokuyōbi ni dashite kudasai.', 'Please put out rubbish on Mondays and Thursdays.'],
+    ['見学は土日もできます。', 'Kengaku wa donichi mo dekimasu.', 'Viewings are possible at weekends too.'],
+  ], questions: [
+    ['How far is the station?', 'Five minutes on foot', 'Six minutes by bus', 'Fifteen minutes on foot'],
+    ['How much is the rent?', '60,000 yen a month', '6,000 yen a month', '600,000 yen a year'],
+    ['Which is true?', 'You can see the room on a Saturday', 'You can keep a cat', 'Rubbish goes out every day'],
+  ] },
+  { key: 'weekend-diary', level: 'A2', title: 'My weekend', kind: 'A diary', lines: [
+    ['土曜日は友だちと鎌倉に行きました。', 'Doyōbi wa tomodachi to Kamakura ni ikimashita.', 'On Saturday I went to Kamakura with a friend.'],
+    ['大仏を見て、海の近くで昼ごはんを食べました。', 'Daibutsu o mite, umi no chikaku de hirugohan o tabemashita.', 'We saw the Great Buddha and had lunch near the sea.'],
+    ['人が多かったですが、とても楽しかったです。', 'Hito ga ōkatta desu ga, totemo tanoshikatta desu.', 'It was crowded, but it was a lot of fun.'],
+    ['日曜日は朝、教会に行きました。', 'Nichiyōbi wa asa, kyōkai ni ikimashita.', 'On Sunday morning I went to church.'],
+    ['午後は家で休んで、少し日本語を勉強しました。', 'Gogo wa ie de yasunde, sukoshi nihongo o benkyō shimashita.', 'In the afternoon I rested at home and studied a little Japanese.'],
+  ], questions: [
+    ['What did they do in Kamakura?', 'Saw the Great Buddha and ate near the sea', 'Went to church', 'Studied Japanese'],
+    ['How was Kamakura?', 'Crowded but fun', 'Quiet and boring', 'Rainy and cold'],
+    ['What did the writer do on Sunday afternoon?', 'Rested and studied', 'Went to the sea', 'Met a friend'],
+  ] },
+  { key: 'garbage-notice', level: 'A2', title: 'Rubbish rules', kind: 'A notice', lines: [
+    ['ゴミの出し方', 'Gomi no dashikata', 'How to put out rubbish'],
+    ['燃えるゴミ：火曜日と金曜日', 'Moeru gomi: kayōbi to kin\'yōbi', 'Burnable rubbish: Tuesdays and Fridays'],
+    ['ペットボトル・缶：水曜日', 'Petto botoru, kan: suiyōbi', 'Plastic bottles and cans: Wednesdays'],
+    ['朝八時までに出してください。', 'Asa hachiji made ni dashite kudasai.', 'Please put it out by 8 a.m.'],
+    ['前の日の夜に出さないでください。', 'Mae no hi no yoru ni dasanaide kudasai.', "Please don't put it out the night before."],
+  ], questions: [
+    ['When do cans go out?', 'Wednesday', 'Tuesday', 'Friday'],
+    ['By what time must rubbish be out?', '8 a.m.', '8 p.m.', 'Midnight'],
+    ['What must you not do?', 'Put it out the night before', 'Put it out on Friday', 'Put out plastic bottles'],
+  ] },
+  { key: 'clinic', level: 'A2', title: 'At the clinic', kind: 'A notice', lines: [
+    ['受付時間', 'Uketsuke jikan', 'Reception hours'],
+    ['午前 9:00〜12:00　午後 3:00〜6:00', 'Gozen kuji kara jūniji, gogo sanji kara rokuji', 'Morning 9 to 12, afternoon 3 to 6'],
+    ['木曜日の午後と日曜日・祝日は休みです。', 'Mokuyōbi no gogo to nichiyōbi, shukujitsu wa yasumi desu.', 'Closed Thursday afternoons, Sundays and public holidays.'],
+    ['初めての方は保険証を持ってきてください。', 'Hajimete no kata wa hokenshō o motte kite kudasai.', 'First-time patients, please bring your health insurance card.'],
+    ['熱がある方は、入る前にお電話ください。', 'Netsu ga aru kata wa, hairu mae ni odenwa kudasai.', 'If you have a fever, please phone before coming in.'],
+  ], questions: [
+    ['When is the clinic closed?', 'Thursday afternoon', 'Monday morning', 'Saturday afternoon'],
+    ['What should a new patient bring?', 'An insurance card', 'A passport', 'A letter from a doctor'],
+    ['What should you do if you have a fever?', 'Call before coming', 'Come in the morning', 'Go to the hospital'],
+  ] },
+  { key: 'work-email', level: 'B1', title: 'A change of meeting', kind: 'A work email', lines: [
+    ['営業部の皆様', 'Eigyōbu no minasama', 'To everyone in Sales,'],
+    ['お疲れ様です。佐藤です。', 'Otsukaresama desu. Satō desu.', 'Thank you for your hard work. This is Satō.'],
+    ['明日の会議ですが、部長の出張のため、木曜日の午後二時に変更になりました。', 'Ashita no kaigi desu ga, buchō no shutchō no tame, mokuyōbi no gogo niji ni henkō ni narimashita.', "Tomorrow's meeting has been moved to 2 p.m. on Thursday because the manager is on a business trip."],
+    ['場所は同じ三階の会議室です。', 'Basho wa onaji sangai no kaigishitsu desu.', 'The place is the same meeting room on the third floor.'],
+    ['資料は水曜日までにお送りします。', "Shiryō wa suiyōbi made ni ookuri shimasu.", "I'll send the documents by Wednesday."],
+    ['よろしくお願いいたします。', 'Yoroshiku onegai itashimasu.', 'Thank you.'],
+  ], questions: [
+    ['Why was the meeting moved?', 'The manager is on a business trip', 'The room is not free', 'Satō is ill'],
+    ['When is the meeting now?', 'Thursday at 2 p.m.', 'Tomorrow at 2 p.m.', 'Wednesday at 3 p.m.'],
+    ['What will Satō do by Wednesday?', 'Send the documents', 'Book a new room', 'Call the manager'],
+  ] },
+  { key: 'review', level: 'B1', title: 'A restaurant review', kind: 'An online review', lines: [
+    ['駅から少し遠いわりに、いつも混んでいる店です。', 'Eki kara sukoshi tōi wari ni, itsumo konde iru mise desu.', "For a place a bit far from the station, it's always busy."],
+    ['ランチは千円で、量が多い上に、味もいいです。', 'Ranchi wa sen en de, ryō ga ōi ue ni, aji mo ii desu.', 'Lunch is 1,000 yen, the portions are big, and it tastes good too.'],
+    ['ただ、店員が少ないせいか、料理が出てくるのが遅かったです。', 'Tada, ten\'in ga sukunai sei ka, ryōri ga dete kuru no ga osokatta desu.', 'However, maybe because there are few staff, the food was slow to come.'],
+    ['急いでいるときは、行かないほうがいいかもしれません。', 'Isoide iru toki wa, ikanai hō ga ii kamo shiremasen.', "When you're in a hurry, it might be better not to go."],
+    ['でも、また行きたいと思います。', 'Demo, mata ikitai to omoimasu.', 'But I think I want to go again.'],
+  ], questions: [
+    ['What is good about the restaurant?', 'Big portions and good taste', 'It is close to the station', 'The service is fast'],
+    ['What was the problem?', 'The food came slowly', 'It was expensive', 'The food was cold'],
+    ['What does the writer advise?', "Don't go when you're in a hurry", 'Go only at night', 'Book a table first'],
+  ] },
+  { key: 'testimony', level: 'B1', title: 'How I came to church', kind: 'A personal story', lines: [
+    ['大学生のとき、私は将来のことが不安で、夜眠れない日が続いていました。', 'Daigakusei no toki, watashi wa shōrai no koto ga fuan de, yoru nemurenai hi ga tsuzuite imashita.', 'When I was a university student, I was anxious about the future and could not sleep for many nights.'],
+    ['そんなとき、留学生の友だちが教会に誘ってくれました。', 'Sonna toki, ryūgakusei no tomodachi ga kyōkai ni sasotte kuremashita.', 'Around then, a friend who was an exchange student invited me to church.'],
+    ['最初は少し緊張しましたが、みんなが温かく迎えてくれました。', 'Saisho wa sukoshi kinchō shimashita ga, minna ga atatakaku mukaete kuremashita.', 'I was a little nervous at first, but everyone welcomed me warmly.'],
+    ['聖書を読むうちに、神様が私を愛していることがわかりました。', 'Seisho o yomu uchi ni, kamisama ga watashi o aishite iru koto ga wakarimashita.', 'As I read the Bible, I came to understand that God loves me.'],
+    ['今は不安があっても、祈ると心が落ち着きます。', 'Ima wa fuan ga atte mo, inoru to kokoro ga ochitsukimasu.', 'Now, even when I feel anxious, my heart becomes calm when I pray.'],
+  ], questions: [
+    ['Why could the writer not sleep?', 'They were anxious about the future', 'They were studying late', 'Their room was noisy'],
+    ['Who invited them to church?', 'An exchange-student friend', 'A teacher', 'Their parents'],
+    ['What happens now when they pray?', 'Their heart becomes calm', 'They fall asleep at once', 'They stop going to university'],
+  ] },
+  { key: 'earthquake', level: 'B1', title: 'If an earthquake comes', kind: 'A safety notice', lines: [
+    ['地震が起きたら、まず机の下に入って、頭を守ってください。', 'Jishin ga okitara, mazu tsukue no shita ni haitte, atama o mamotte kudasai.', 'If an earthquake happens, first get under a desk and protect your head.'],
+    ['揺れている最中は、外に出ないでください。', 'Yurete iru saichū wa, soto ni denaide kudasai.', "Don't go outside while it's shaking."],
+    ['揺れが止まったら、火を消して、ドアを開けてください。', 'Yure ga tomattara, hi o keshite, doa o akete kudasai.', 'When the shaking stops, turn off any flames and open the door.'],
+    ['エレベーターは使わないでください。', 'Erebētā wa tsukawanaide kudasai.', "Don't use the lift."],
+    ['避難場所は近くの小学校です。', 'Hinan basho wa chikaku no shōgakkō desu.', 'The evacuation site is the nearby primary school.'],
+  ], questions: [
+    ['What should you do first?', 'Get under a desk', 'Run outside', 'Take the lift down'],
+    ['When should you open the door?', 'After the shaking stops', 'While it is shaking', 'Before the earthquake'],
+    ['Where should you go?', 'The nearby primary school', 'The station', 'The top floor'],
+  ] },
+  { key: 'akiya', level: 'B2', title: 'Empty houses', kind: 'A news article', lines: [
+    ['地方では、人口の減少に伴って、空き家が増え続けている。', 'Chihō de wa, jinkō no genshō ni tomonatte, akiya ga fuetsuzukete iru.', 'In the regions, empty houses keep increasing as the population falls.'],
+    ['放置された家は、火事や犯罪の原因になりかねない。', 'Hōchi sareta ie wa, kaji ya hanzai no gen\'in ni narikanenai.', 'Abandoned houses could become a cause of fires and crime.'],
+    ['そこで、ある町では空き家を安く貸し出し、若い家族の移住を進めている。', "Soko de, aru machi de wa akiya o yasuku kashidashi, wakai kazoku no ijū o susumete iru.", 'So one town is renting out empty houses cheaply and encouraging young families to move in.'],
+    ['移住した人によると、不便な面はあるものの、自然が豊かで子育てしやすいという。', 'Ijū shita hito ni yoru to, fuben na men wa aru mono no, shizen ga yutaka de kosodate shiyasui to iu.', "According to people who moved, although it's inconvenient in some ways, there is plenty of nature and it's easy to raise children."],
+    ['この取り組みが他の地域に広がるかどうかが注目されている。', 'Kono torikumi ga hoka no chiiki ni hirogaru ka dō ka ga chūmoku sarete iru.', 'Attention is on whether this effort will spread to other areas.'],
+  ], questions: [
+    ['Why are empty houses increasing?', 'The population is falling', 'Houses are too expensive', 'People are moving to the regions'],
+    ['What is the town doing?', 'Renting empty houses cheaply to young families', 'Knocking down empty houses', 'Building new apartments'],
+    ['What do people who moved say?', 'It is inconvenient but good for raising children', 'It is convenient and lively', 'They want to move back to the city'],
+  ] },
+  { key: 'remote-work', level: 'B2', title: 'Working from home', kind: 'An opinion column', lines: [
+    ['在宅勤務が広がるにつれて、働き方についての考え方も変わってきた。', 'Zaitaku kinmu ga hirogaru ni tsurete, hatarakikata ni tsuite no kangaekata mo kawatte kita.', 'As working from home has spread, ideas about how we work have changed too.'],
+    ['通勤時間がなくなった反面、仕事と生活の区別がつきにくくなったという声も多い。', "Tsūkin jikan ga naku natta hanmen, shigoto to seikatsu no kubetsu ga tsukinikuku natta to iu koe mo ōi.", "While commuting time has gone, many say it's become harder to separate work and life."],
+    ['確かに、家にいるとつい長く働きがちだ。', 'Tashika ni, ie ni iru to tsui nagaku hatarakigachi da.', "It's true that at home you tend to work too long without meaning to."],
+    ['しかし、問題は場所ではなく、時間の使い方にあるのではないだろうか。', 'Shikashi, mondai wa basho de wa naku, jikan no tsukaikata ni aru no de wa nai darō ka.', 'But isn\'t the problem not the place, but how we use our time?'],
+    ['自分で決めた時間に仕事を終える限り、在宅勤務は大きな可能性を持っていると思う。', 'Jibun de kimeta jikan ni shigoto o oeru kagiri, zaitaku kinmu wa ōki na kanōsei o motte iru to omou.', 'As long as we finish work at a time we set ourselves, I think working from home has great potential.'],
+  ], questions: [
+    ['What do many people complain about?', 'Work and life are harder to separate', 'The commute is longer', 'The pay is lower'],
+    ['Where does the writer think the problem lies?', 'In how we use our time', 'In the place we work', 'In the technology'],
+    ['What is the writer\'s conclusion?', 'Working from home can work well if you stop on time', 'Everyone should go back to the office', 'Working from home is too tiring'],
+  ] },
+  { key: 'tea-ceremony', level: 'B2', title: 'The way of tea', kind: 'A guide', lines: [
+    ['茶道は、ただお茶を飲むだけのものではない。', 'Sadō wa, tada ocha o nomu dake no mono de wa nai.', 'The tea ceremony is not simply about drinking tea.'],
+    ['亭主は客をもてなすために、季節に合わせて花や道具を選ぶ。', 'Teishu wa kyaku o motenasu tame ni, kisetsu ni awasete hana ya dōgu o erabu.', 'To welcome the guests, the host chooses flowers and utensils to suit the season.'],
+    ['「一期一会」という言葉のとおり、その日の出会いは二度とないものとして大切にされる。', 'Ichigo ichie to iu kotoba no tōri, sono hi no deai wa nido to nai mono to shite taisetsu ni sareru.', 'As the phrase "one time, one meeting" says, that day\'s meeting is treasured as something that will never come again.'],
+    ['作法は難しそうに見えるが、初心者は周りの人をまねすれば十分だ。', 'Sahō wa muzukashisō ni mieru ga, shoshinsha wa mawari no hito o mane sureba jūbun da.', 'The etiquette looks difficult, but for beginners it is enough to copy those around you.'],
+    ['大切なのは、形よりも相手を思う心だと言われている。', 'Taisetsu na no wa, katachi yori mo aite o omou kokoro da to iwarete iru.', 'It is said that what matters is not the form but a heart that thinks of the other person.'],
+  ], questions: [
+    ['How does the host choose flowers and utensils?', 'To suit the season', 'By price', 'By what the guests ask for'],
+    ['What does "ichigo ichie" teach?', 'Each meeting happens only once', 'Tea should be drunk quickly', 'Guests should bring gifts'],
+    ['What should a beginner do?', 'Copy the people around them', 'Study the rules for years', 'Ask the host to explain everything'],
+  ] },
+  { key: 'speech', level: 'B2', title: 'A wedding speech', kind: 'A speech', lines: [
+    ['健太さん、美咲さん、ご結婚おめでとうございます。', 'Kenta-san, Misaki-san, gokekkon omedetō gozaimasu.', 'Kenta and Misaki, congratulations on your marriage.'],
+    ['健太さんとは、大学のサークルで知り合ってから、もう十年になります。', 'Kenta-san to wa, daigaku no sākuru de shiriatte kara, mō jūnen ni narimasu.', "It's already ten years since I met Kenta in a university club."],
+    ['当時から、困っている人を見ると放っておけない人でした。', 'Tōji kara, komatte iru hito o miru to hōtte okenai hito deshita.', "Even then, he was someone who couldn't leave a person in trouble alone."],
+    ['そんな健太さんが選んだ美咲さんですから、きっと優しい方に違いありません。', 'Sonna Kenta-san ga eranda Misaki-san desu kara, kitto yasashii kata ni chigai arimasen.', 'Since Misaki is the one such a Kenta chose, she must surely be a kind person.'],
+    ['お二人が、互いに支え合う温かい家庭を築かれることを心よりお祈りしています。', 'Ofutari ga, tagai ni sasaeau atatakai katei o kizukareru koto o kokoro yori oinori shite imasu.', 'I pray from my heart that you two will build a warm home where you support each other.'],
+  ], questions: [
+    ['How does the speaker know Kenta?', 'From a university club', 'From work', 'From church'],
+    ['What kind of person is Kenta?', 'He helps people in trouble', 'He is very quiet', 'He is always late'],
+    ['Why does the speaker think Misaki is kind?', 'Because Kenta chose her', 'Because they work together', 'Because she helped the speaker'],
+  ] },
+];
