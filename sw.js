@@ -23,6 +23,8 @@ const SHELL = [
   'packs/ja/course.js',
   'packs/ja/units-a1.js',
   'packs/ja/units-a2.js',
+  'packs/ja/units-b1.js',
+  'packs/ja/units-b2.js',
   'packs/ja/sounds.js',
   'packs/ja/kana.js',
   'packs/ja/kanji.js',
