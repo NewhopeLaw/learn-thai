@@ -370,7 +370,7 @@ window.SENTENCES = [
     ['어렸을 때 미국에 살았어요.', 'eoryeosseul ttae miguge sarasseoyo.', 'I lived in America when I was young.'],
   ] },
   { unit: 'background', items: [
-    ['날씨가 추운데 따뜻하게 입으세요.', 'nalssiga chuunde ttatteuthage ibeuseyo.', "It's cold, so dress warmly."],
+    ['날씨가 추운데 따뜻하게 입으세요.', 'nalssiga chuunde ttatteutage ibeuseyo.', "It's cold, so dress warmly."],
     ['배고픈데 뭐 먹을까요?', 'baegopeunde mwo meogeulkkayo?', "I'm hungry; what shall we eat?"],
     ['어제 전화했는데 안 받았어요.', 'eoje jeonhwahaenneunde an badasseoyo.', "I called yesterday, but you didn't answer."],
     ['예쁜데 좀 비싸요.', 'yeppeunde jom bissayo.', "It's pretty, but a bit expensive."],

@@ -3177,6 +3177,144 @@
     });
   }
 
+  // ---------- Listen › Build the sentence, Fill in the blank, Write what you hear ----------
+  // The New sentences sets again, but produced instead of recognised. A sentence is cut into words by the
+  // browser's own word breaker for the language (Thai, Chinese and Japanese have no spaces), or at the
+  // spaces where there is none. Scores are kept as "D:b:…", "D:c:…" and "D:d:…".
+  const EDGE = /^[\s.,!?;:…。、，！？「」『』（）()"“”'’~·-]+|[\s.,!?;:…。、，！？「」『』（）()"“”'’~·-]+$/g;
+  let segmenter = null;
+  try { segmenter = new Intl.Segmenter(L.speech, { granularity: 'word' }); } catch {}
+  // Japanese: the breaker cuts kana into crumbs, so cut into phrases instead: a run of kanji or katakana
+  // (with an honorific o or go before it) and the kana that follow it.
+  const JA_PHRASE = /[おご]?[^ぁ-ん]+(?:(?![おご][一-龯々])[ぁ-ん])*|(?:(?![おご][一-龯々])[ぁ-ん])+|[おご]/g;
+  function wordsOf(text) {
+    if (L.code === 'ja') return text.split(/[\s。、！？!?,.「」『』（）()…]+/).filter(Boolean).flatMap(c => c.match(JA_PHRASE) || []);
+    if (segmenter) return [...segmenter.segment(text)].filter(x => x.isWordLike).map(x => x.segment);
+    return text.trim().split(/\s+/).map(w => w.replace(EDGE, '')).filter(Boolean);
+  }
+  // A sentence ready to ask: its words as tiles, each with its romanization when the two line up word for word.
+  function tilesOf(th, rom) {
+    const words = wordsOf(th), roms = rom.split(/\s+/).map(w => w.replace(EDGE, '')).filter(Boolean);
+    return words.map((w, k) => ({ w, rom: roms.length === words.length ? roms[k] : '' }));
+  }
+  function prepSentence(s) {
+    const folder = Math.random() < 0.5 ? 'male' : 'female', f = folder === 'female';
+    const th = fillAs(s.th, false, f), rom = fillAs(s.rom, true, f), tiles = tilesOf(th, rom), own = new Set(tiles.map(t => t.w)), seen = new Set();
+    // Words of the other sentences in the set, as wrong tiles and wrong answers.
+    const strays = shuffle(s.set.items.flatMap(([t, r]) => tilesOf(fillAs(t, false, f), fillAs(r, true, f))))
+      .filter(t => !own.has(t.w) && !seen.has(t.w) && seen.add(t.w));
+    return { ...s, raw: s.th, th, rom, folder, tiles, strays };
+  }
+  const drillKey = (kind, s) => kind + ':' + audioId(fillAs(s.raw || s.th, false, false));
+  // Up to n sentences of a fitting length: untried first, then the ones missed, then the oldest.
+  function sentenceTrials(kind, n, fits) {
+    const rank = s => { const p = store.items['D:' + drillKey(kind, s)]; return !p ? 0 : p.lapses * 2 > p.reps ? 1 : 2 + (p.updated || 0) / 1e13; };
+    return shuffle(shuffle(openSentences().map(prepSentence).filter(fits)).sort((a, b) => rank(a) - rank(b)).slice(0, n));
+  }
+  const tileButton = t => { const b = h('button', 'tile'); b.append(h('span', 'tile-w', t.w, 'th')); if (S.peek && t.rom) b.append(h('span', 'rom', t.rom)); return b; };
+  // Word tiles: tap one to add it to the answer, tap it in the answer to take it back, then Check.
+  async function arrangeTiles(tiles, speak) {
+    ui.choices.textContent = '';
+    ui.choices.className = 'choices tiles';
+    ui.choices.hidden = false;
+    $('replay').hidden = !currentText;
+    const answer = h('div', 'tile-answer'), bank = h('div', 'tile-bank'), check = h('button', 'primary wide-btn', 'Check');
+    const picked = [];
+    let done = false;
+    const draw = () => {
+      answer.textContent = '';
+      picked.forEach((t, k) => { const b = tileButton(t); b.onclick = () => { if (done) return; picked.splice(k, 1); t.el.disabled = false; draw(); }; answer.append(b); });
+      if (!picked.length) answer.append(h('span', 'muted small', 'Tap the words in order'));
+      check.disabled = !picked.length;
+    };
+    tiles = tiles.map(t => ({ ...t }));
+    for (const t of tiles) {
+      t.el = tileButton(t);
+      t.el.onclick = () => { picked.push(t); t.el.disabled = true; if (speak) rawSpeak(t.w, 'th', S.thaiRate); draw(); };
+      bank.append(t.el);
+    }
+    check.onclick = () => { done = true; };
+    draw();
+    ui.choices.append(answer, bank, check);
+    for (;;) { checkpoint(); if (done) break; await tick(50); }
+    bank.remove(); check.remove();
+    answer.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    return picked.map(t => t.w);
+  }
+  const sameWords = (got, s) => got.join('\u0001') === s.tiles.map(t => t.w).join('\u0001');
+  // The answer: the whole sentence shown and said, to repeat.
+  async function showSentence(s, ok, text) {
+    verdict(ok, text);
+    if (!ok) ui.choices.querySelector('.tile-answer')?.classList.add('wrong');
+    stage('listen', 'Listen', s.en, s.rom);
+    // With Follow along on, the text is shown as it is spoken; otherwise show it here.
+    ui.readText.textContent = s.th; ui.readText.hidden = S.follow;
+    if (!S.follow && S.peek) ui.peek.textContent = s.rom;
+    await sayRaw(s.raw, s.folder);
+    stage('speak', 'Repeat', s.en, s.rom);
+    if (!S.follow && S.peek) ui.peek.textContent = s.rom;
+  }
+  const NOT_OPEN = 'These open up as you finish units in Words. Learn the first unit, then come back.';
+  function startBuild() {
+    const trials = sentenceTrials('b', 8, s => s.tiles.length >= 2 && s.tiles.length <= 9);
+    if (trials.length < 4) return alert(NOT_OPEN);
+    return runDrill('Build the sentence', async () => {
+      const right = await drillRound(trials, async s => {
+        currentText = null; // nothing to play again: that would give the answer away
+        hideLyric();
+        stage('speak', 'Say it, then build it', s.en);
+        const got = await arrangeTiles(shuffle([...s.tiles, ...s.strays.slice(0, 2)]), true);
+        const ok = sameWords(got, s);
+        tally(drillKey('b', s), ok);
+        return { ok };
+      }, (s, res) => showSentence(s, res.ok, res.ok ? 'Right' : 'Not quite. This is how it goes'));
+      await drillEnd(right, trials.length, right === trials.length ? 'All of them. Well done.' : 'What you missed will come up again.');
+    });
+  }
+  function startDictation() {
+    const trials = sentenceTrials('d', 8, s => s.tiles.length >= 2 && s.tiles.length <= 9);
+    if (trials.length < 4) return alert(NOT_OPEN);
+    return runDrill('Write what you hear', async () => {
+      const right = await drillRound(trials, async s => {
+        stage('listen', 'Listen', '');
+        ask('Write down what you hear');
+        await sayRaw(s.raw, s.folder);
+        stage('speak', 'Tap to hear again');
+        const got = await arrangeTiles(shuffle([...s.tiles, ...s.strays.slice(0, 3)]), false);
+        const ok = sameWords(got, s);
+        tally(drillKey('d', s), ok);
+        return { ok };
+      }, (s, res) => showSentence(s, res.ok, res.ok ? 'Right' : 'Not quite. This is what was said'));
+      await drillEnd(right, trials.length, right === trials.length ? 'All of them. Well done.' : 'What you missed will come up again.');
+    });
+  }
+  function startCloze() {
+    const trials = sentenceTrials('c', 10, s => s.tiles.length >= 2 && s.strays.length >= 3);
+    if (trials.length < 4) return alert(NOT_OPEN);
+    return runDrill('Fill in the blank', async () => {
+      const right = await drillRound(trials, async s => {
+        // Blank a longer word when there is one: the short ones are mostly particles.
+        const long = s.tiles.map((t, k) => k).filter(k => s.tiles[k].w.length > 1), k = rand(long.length ? long : s.tiles.map((t, i) => i));
+        let at = 0;
+        for (let i = 0; i <= k; i++) at = s.th.indexOf(s.tiles[i].w, i ? at + s.tiles[i - 1].w.length : 0);
+        currentText = null;
+        hideLyric();
+        stage('speak', 'Which word is missing?', s.en);
+        ui.readText.textContent = '';
+        ui.readText.append(s.th.slice(0, at), h('span', 'blank', '＿＿'), s.th.slice(at + s.tiles[k].w.length));
+        ui.readText.hidden = false;
+        if (S.peek && s.tiles[k].rom) ui.peek.textContent = s.tiles.map((t, i) => (i === k ? '＿＿' : t.rom)).join(' ');
+        const options = shuffle([s.tiles[k], ...s.strays.slice(0, 3)]);
+        const got = await pickChoice(options.map(t => [h('span', 'cloze-w', t.w, 'th'), ...(S.peek && t.rom ? [h('span', 'rom', t.rom)] : [])]), options.some(t => t.w.length > 5) ? 'words long' : 'words');
+        const ok = options[got] === s.tiles[k];
+        markChoices(options.indexOf(s.tiles[k]), got);
+        tally(drillKey('c', s), ok);
+        return { ok };
+      }, (s, res) => showSentence(s, res.ok, res.ok ? 'Right' : 'Not quite. Listen to the whole sentence'));
+      await drillEnd(right, trials.length, right === trials.length ? 'All of them. Well done.' : 'What you missed will come up again.');
+    });
+  }
+
   // Letters › Read › Short texts: a sign, a message or a story to read, then questions the app checks.
   // window.TEXTS = [{ key, level, title, kind, lines: [[text, romanization, English], …],
   //                   questions: [[question, right answer, wrong, wrong], …] }]
@@ -3590,6 +3728,10 @@
     $('sentenceStats').textContent = open.length
       ? `${open.length} of ${all} sentences open from the units you have learned · ${heard.length} heard` + (heard.length ? `, ${got} understood first time` : '')
       : 'Sentences open up unit by unit as you learn the words. Finish a unit in Words to start.';
+    for (const [kind, id] of [['b', 'sentenceBuildStats'], ['c', 'clozeStats'], ['d', 'dictationStats']]) {
+      const t = Object.keys(store.items).filter(k => k.startsWith(`D:${kind}:`)).map(k => store.items[k]).reduce((x, p) => ({ n: x.n + p.reps, ok: x.ok + p.reps - p.lapses }), { n: 0, ok: 0 });
+      $(id).textContent = !open.length ? 'Opens once you have finished a unit in Words.' : t.n ? `${t.ok} of ${t.n} right so far` : 'Not tried yet';
+    }
     const rt = Object.keys(store.items).filter(k => k.startsWith('D:rt:')).map(k => store.items[k]).reduce((a, p) => ({ n: a.n + p.reps, ok: a.ok + p.reps - p.lapses }), { n: 0, ok: 0 });
     $('readToneStats').textContent = rt.n ? `${rt.ok} of ${rt.n} right so far · 15 words a round` : '15 words a round · the app checks your answer';
     renderTexts();
@@ -3605,6 +3747,9 @@
   $('startEarTone').onclick = startEarTone;
   $('startEarSound').onclick = startEarSound;
   $('startSentences').onclick = startSentences;
+  $('startSentenceBuild').onclick = startBuild;
+  $('startCloze').onclick = startCloze;
+  $('startDictation').onclick = startDictation;
   $('startSounds').onclick = () => startSounds();
   $('startReadTone').onclick = startReadTone;
   $('startRead').onclick = startRead;
