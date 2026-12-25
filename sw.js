@@ -24,6 +24,7 @@ const SHELL = [
   'packs/zh/parts.js',
   'packs/zh/stories.js',
   'packs/zh/levels.js',
+  'packs/zh/texts.js',
   'packs/ja/course.js',
   'packs/ja/units-a1.js',
   'packs/ja/units-a2.js',

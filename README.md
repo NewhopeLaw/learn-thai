@@ -73,7 +73,7 @@ hangul/           Hangul through words: the Korean alphabet in 12 lessons (data:
                   checked by tools/check_hangul.js)
 lessons/          Stage 2 reading lessons (Markdown, built by Jekyll / Just the Docs)
 packs/zh/         Chinese (Mandarin): course.js (125 units, A1–B2), dialogues.js (Talk), drills.js (new
-                  sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–5),
+                  sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–5), texts.js (16 short texts),
                   write.js (characters traced part by part, then written from memory) and strokes.js
                   (their strokes, made by tools/build_zh_strokes.py);
                   checked by tools/check_zh.js. Levels: levels.js (what is in each level, pinyin
