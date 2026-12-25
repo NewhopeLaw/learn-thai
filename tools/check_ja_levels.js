@@ -3,7 +3,7 @@
 // Run:  node tools/check_ja_levels.js      (tools/check_levels.js checks the rules themselves)
 const path = require('path'), root = path.join(__dirname, '..');
 global.window = {};
-for (const f of ['app/levels.js', 'packs/ja/course.js', 'packs/ja/kana.js', 'packs/ja/kanji.js', 'packs/ja/parts.js', 'packs/ja/levels.js', 'packs/ja/strokes.js']) require(path.join(root, f));
+for (const f of ['app/levels.js', 'packs/ja/course.js', 'packs/ja/kana.js', 'packs/ja/kanji.js', 'packs/ja/parts.js', 'packs/ja/levels.js', 'packs/ja/strokes.js', 'packs/ja/strokes-11-20.js']) require(path.join(root, f));
 const { GAPS, KNOWN, nextStage, openLevel, lessonsOf, meansIt, readsIt } = window.LEVEL_RULES, { items, reading } = window.LEVELS;
 let bad = 0;
 const no = (...what) => { bad++; console.log(...what); };
@@ -28,7 +28,7 @@ for (const i of items) {
 // ---------- someone who never misses gets to the end ----------
 const stage = new Map(), due = new Map(), stageOf = i => stage.get(i) || 0;
 let hours = 0;
-for (; hours < 24 * 800 && items.some(i => stageOf(i) < KNOWN); hours += 4) {
+for (; hours < 24 * 2000 && items.some(i => stageOf(i) < KNOWN); hours += 4) {
   for (const i of lessonsOf(items, stageOf)) { stage.set(i, 1); due.set(i, hours + GAPS[1] / 3600000); }
   for (const i of items) if (stage.get(i) && stage.get(i) < 9 && due.get(i) <= hours) { stage.set(i, nextStage(stage.get(i), 0)); due.set(i, hours + (GAPS[stage.get(i)] || 1e9) / 3600000); }
 }

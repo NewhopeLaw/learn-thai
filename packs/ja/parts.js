@@ -223,7 +223,283 @@
 顔|handsome face:9|page, head:9
 頭|bean:7|page, head:9
 玉|king:4|dot:1
-丸|nine:2|dot:1`;
+丸|nine:2|dot:1
+好|woman:3|child:3
+昨|sun:4|saw:5
+全|peaked roof:2|king:4
+次|ice:2|yawn:4
+号|mouth:3|bent stroke:2
+速|sheaf:7|road:3
+対|writing:4|inch:3
+部|stand:5|mouth:3|town wall:3
+所|door:4|axe:4
+局|flag roof:3|bent line:1|mouth:3
+向|dot:1|frame:2|mouth:3
+反|against:4
+返|against:4|road:3
+相|tree:4|eye:5
+談|words:7|fire:4|fire:4
+値|person:2|straight:8
+彼|step:3|skin:5
+定|roof:3|planted foot:5
+予|in advance:4
+取|ear:6|right hand:2
+最|sun:4|take:8
+付|person:2|inch:3
+信|person:2|words:7
+伝|person:2|cloud:4
+他|person:2|also:3
+件|person:2|cow:4
+任|person:2|king:4
+低|person:2|low ground:5
+便|person:2|again:7
+利|grain:5|knife:2
+和|grain:5|mouth:3
+打|hand:3|nail:2
+投|hand:3|weapon:4
+払|hand:3|private:2
+指|hand:3|spoon:2|sun:4
+押|hand:3|turtle shell:5
+放|direction:4|strike:4
+改|self:3|strike:4
+枚|tree:4|strike:4
+故|ancient:5|strike:4
+政|correct:5|strike:4
+府|shelter:3|attach:5
+守|roof:3|inch:3
+宅|roof:3|blade of grass:3
+宝|roof:3|jewel:5
+実|roof:3|spring top:5
+客|roof:3|each:6
+案|peaceful:6|tree:4
+性|heart:3|life:5
+忙|heart:3|lost:3
+忘|lost:3|heart:4
+念|now:4|heart:4
+息|oneself:6|heart:4
+悲|wrong:8|heart:4
+感|everyone:9|heart:4
+法|water:3|leave:5
+決|water:3|broken centre:4
+治|water:3|platform:5
+泊|water:3|white:5
+泣|water:3|stand:5
+洗|water:3|ahead:6
+泳|water:3|eternity:5
+池|water:3|also:3
+浅|water:3|two spears:6
+晴|sun:4|blue:8
+清|water:3|blue:8
+静|blue:8|struggle:6
+温|water:3|sun:4|dish:5
+湯|water:3|sun:4|rays:5
+涼|water:3|capital:8
+陽|hill:3|sun:4|rays:5
+暗|sun:4|sound:9
+暑|sun:4|someone:8
+景|sun:4|capital:8
+昔|long ago:8
+混|water:3|sun:4|compare:4
+単|three sparks:3|early:6
+側|person:2|shell:7|knife:2
+続|thread:6|sell:7
+調|words:7|all around:8
+段|stairs:5|weapon:4
+慣|heart:3|pierced:4|shell:7
+頼|sheaf:7|page, head:9
+説|words:7|horns:2|older brother:5
+価|person:2|west:6
+届|flag roof:3|reason:5
+誰|words:7|small bird:8
+戻|door:4|big:3
+鳴|mouth:3|bird:11
+格|tree:4|each:6
+句|wrap:2|mouth:3
+確|stone:5|cover:2|small bird:8
+認|words:7|sword:2|dot:1|heart:4
+恐|craft:3|sail:3|heart:4
+路|leg:7|each:6
+関|gate:8|see off:6
+講|words:7|framework:10
+演|water:3|tiger:11
+減|water:3|everyone:9
+加|power:2|mouth:3
+限|hill:3|stubborn:6
+可|can:5
+例|person:2|bare bones:4|knife:2
+要|west:6|woman:3
+歴|cliff:2|grove:8|stop:4
+遊|direction:4|bent top:2|child:3|road:3
+農|tune:6|dragon:7
+票|west:6|show:5
+標|tree:4|vote:11
+準|water:3|small bird:8|ten:2
+備|person:2|grass:3|cliff:2|use:5
+皆|compare:4|white:5
+逆|upside-down person:6|road:3
+量|sun:4|one:1|village:7
+葉|grass:3|world:5|tree:4
+積|grain:5|growing plant:4|shell:7
+責|growing plant:4|shell:7
+経|thread:6|right hand:2|earth:3
+済|water:3|writing:4|table legs:4
+罪|net:5|wrong:8
+命|peaked roof:2|one:1|mouth:3|kneeling seal:2
+頑|origin:4|page, head:9
+張|bow:3|long:8
+逃|omen:6|road:3
+願|source:10|page, head:9
+降|hill:3|slow feet:3|heel:4
+緒|thread:6|someone:8
+痛|sickbed:5|hook like マ:2|use:5
+撮|hand:3|most:12
+寝|roof:3|bed:3|hand like ヨ:3|cover:2|right hand:2
+遅|flag roof:3|sheep:6|road:3
+神|altar:4|report:5
+欲|valley:7|yawn:4
+働|person:2|move:11
+袋|replace:5|robe:6
+礼|altar:4|curl:1
+師|stack:6|one:1|cloth:3
+難|grass:3|mouth and man:7|small bird:8
+薬|grass:3|fun:13
+約|thread:6|scoop:3
+弁|private:2|two hands:3
+初|coat:5|sword:2
+疲|sickbed:5|skin:5
+議|words:7|sheep:6|me:7
+熱|earth:3|legs:2|earth:3|round:3|fire dots:4
+背|north:5|moon:4
+拝|hand:3|prayer stick:5
+晩|sun:4|avoid:8
+荷|grass:3|what:7
+宿|roof:3|person:2|hundred:6
+迷|rice:6|road:3
+婚|woman:3|family name:4|sun:4
+呼|mouth:3|breath:5
+都|someone:8|town wall:3
+浴|water:3|valley:7
+然|slice of meat:4|dog:4|fire dots:4
+祝|altar:4|older brother:5
+福|altar:4|one:1|mouth:3|rice field:5
+現|king:4|see:7
+座|shelter:3|person:2|person:2|earth:3
+遠|earth:3|mouth:3|robe bottom:4|road:3
+菜|grass:3|claw:4|tree:4
+乳|claw:4|child:3|curl:1
+歳|stop:4|harvest:9
+残|bare bones:4|spears with bars:6
+変|red top:6|slow feet:3
+結|thread:6|scholar:3|mouth:3
+寒|roof:3|stacked bricks:7|ice:2
+違|patrol:10|road:3
+脱|moon:4|horns:2|older brother:5
+産|stand:5|long slash:1|life:5
+愛|claw:4|cover:2|heart:4|slow feet:3
+落|grass:3|water:3|each:6
+眼|eye:5|stubborn:6
+鏡|metal:8|stand:5|sun:4|legs:2
+財|shell:7|talent:3
+布|hand:2|cloth:3
+観|heron:11|see:7
+横|tree:4|yellow:11
+机|tree:4|table:2
+猫|beast:3|grass:3|rice field:5
+辛|stand:5|ten:2
+配|wine jar:7|self:3
+報|happiness:8|kneeling, with a hand:4
+辞|tongue:6|spicy:7
+登|tent:5|bean:7
+散|cut grass:4|moon:4|strike:4
+歯|stop:4|rice:6|open box:2
+優|person:2|worry:15
+若|grass:3|right:5
+突|hole:5|big:3
+助|shelf:5|power:2
+郵|hanging branches:8|town wall:3
+箱|bamboo:6|mutual:9
+軽|car:7|right hand:2|earth:3
+連|car:7|road:3
+絡|thread:6|each:6
+眠|eye:5|people:5
+禁|grove:8|show:5
+謝|words:7|body:7|inch:3
+富|roof:3|one:1|mouth:3|rice field:5
+得|step:3|sun:4|one:1|inch:3
+苦|grass:3|ancient:5
+吸|mouth:3|reach:3
+替|husband:4|husband:4|sun:4
+掃|hand:3|hand like ヨ:3|cover:2|cloth:3
+除|hill:3|left over:7
+簡|bamboo:6|interval:12
+舎|peaked roof:2|earth:3|mouth:3
+覚|three sparks:3|cover:2|see:7
+園|enclosure:1,2,13|earth:3-5|mouth:6-8|robe bottom:9-12
+存|hand and stick:3|child:3
+参|private:2|big:3|three hairs:3
+危|bent hook:2|cliff:2|curled up:2
+険|hill:3|gathered together:8
+探|hand:3|deep hole:8
+的|white:5|scoop:3
+冷|ice:2|order:5
+庫|shelter:3|car:7
+抜|hand:3|friend:4
+杯|tree:4|not:4
+娘|woman:3|good:7
+退|stubborn:6|road:3
+過|winding pipe:9|road:3
+曇|sun:4|rain:8|cloud:4
+窓|hole:5|private:2|heart:4
+置|net:5|straight:8
+夢|grass:3|net:5|cover:2|evening:3
+札|tree:4|curl:1
+濯|water:3|wings:6|small bird:8
+健|person:2|build:9
+康|shelter:3|rake and water:8
+刻|wild boar:6|knife:2
+坊|earth:3|direction:4
+閉|gate:8|talent:3
+髪|long hair:10|friend:4
+受|claw:4|cover:2|right hand:2
+授|hand:3|receive:8
+商|lid:2|horns:2|frame:2|legs:2|mouth:3
+訳|words:7|ruler:4
+席|shelter:3|twenty:4|cloth:3
+辺|sword:2|road:3
+港|water:3|together:6|self:3
+球|king:4|request:7
+鉄|metal:8|lose:5
+練|thread:6|east:8
+期|basket:8|moon:4
+表|growing plant:4|robe bottom:4
+告|cow top:4|mouth:3
+因|enclosure:1,2,6|big:3-5
+笑|bamboo:6|bent person:4
+増|earth:3|horns:2|rice field:5|sun:4
+検|tree:4|gathered together:8
+争|bent hook:2|hand holding a pole:4
+戦|three sparks:3|early:6|spear:4
+課|words:7|fruit:8
+進|small bird:8|road:3
+給|thread:6|fit together:6
+庭|shelter:3|king:4|long stride:3
+接|hand:3|stand:5|woman:3
+寄|roof:3|big:3|can:5
+在|hand and stick:3|earth:3
+介|between:4
+支|ten:2|right hand:2
+式|ceremony:6
+美|sheep:6|big:3
+役|step:3|weapon:4
+選|self:3|self:3|together:6|road:3
+挙|three sparks:3|one:1|eight:2|hand:4
+震|rain:8|dragon:7
+境|earth:3|stand:5|sun:4|legs:2
+環|king:4|round eye:13
+惑|territory:8|heart:4
+悔|heart:3|every:6
+添|water:3|heaven:4|heart drops:4
+隣|hill:3|rice:6|evening:3|heel:4`;
 
   // kanji -> [{ name, strokes: [stroke numbers from 0] }]
   const parts = {};

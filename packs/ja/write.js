@@ -12,14 +12,20 @@
 (() => {
   'use strict';
   const V = document.currentScript?.src.split('?')[1];
-  let loading = null;
-  const load = () => (window.STROKES ? Promise.resolve() : (loading ??= new Promise((done, fail) => {
+  const loading = {};
+  const fetchOnce = file => (loading[file] ??= new Promise((done, fail) => {
     const s = document.createElement('script');
-    s.src = 'packs/ja/strokes.js' + (V ? '?' + V : '');
+    s.src = 'packs/ja/' + file + (V ? '?' + V : '');
     s.onload = done;
-    s.onerror = () => { loading = null; s.remove(); fail(new Error('strokes did not load')); };
+    s.onerror = () => { delete loading[file]; s.remove(); fail(new Error('strokes did not load')); };
     document.body.appendChild(s);
-  })));
+  }));
+  // Kana, the Script tab's kanji and levels 1 to 10 are in strokes.js, each ten levels after that in a file of their own.
+  const load = async (level = 1) => {
+    await fetchOnce('strokes.js');
+    const n = Math.floor((level - 1) / 10) * 10 + 1;
+    if (n > 1) await fetchOnce(`strokes-${n}-${n + 9}.js`);
+  };
 
   const PARTS = window.KANJI_PARTS, READ = window.JA_READ, ALIKE = window.LOOKALIKES;
   const has = it => !!window.TRACE && !!window.STROKES && [...it.th].every(c => STROKES[c]);
@@ -247,7 +253,7 @@
     // of their own, and phones have no letter for them.
     LEVELS.draw = async (item, el) => {
       if (!item.from) { el.textContent = item.th; return; }
-      await load();
+      await load(item.from.level);
       const svg = svgOf(item.from.th, `The coloured part of ${item.from.th}`);
       svg.setAttribute('class', 'ja-part');
       item.from.strokes.forEach(i => svg.querySelectorAll('path')[i].setAttribute('class', 'on'));
@@ -256,10 +262,10 @@
     // A new kanji is traced once: its parts, then the whole. A pause starts again at the part it was in.
     let at = { id: null, k: 0 };
     LEVELS.trace = async (item, api) => {
-      await load().catch(() => {});
+      await load(item.level).catch(() => {});
       if (!window.TRACE || !has(item)) return; // offline: no tracing this time
       if (at.id !== item.id) at = { id: item.id, k: 0 };
-      const { ui, ask, stage, showGlyph } = api, trace = tracer(api), parts = PARTS[item.th] || [];
+      const { ui, ask, stage, showGlyph } = api, trace = tracer(api), split = PARTS[item.th] || [], parts = split.length > 1 ? split : [];
       showGlyph(null);
       stage('write', '', '', '');
       try {
