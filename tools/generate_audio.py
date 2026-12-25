@@ -132,7 +132,7 @@ async def generate(sem, voice, folder, text, failures, timing):
 async def main():
     texts = json.loads(subprocess.check_output(['node', str(ROOT / 'tools' / 'list-texts.js')], encoding='utf-8'))
     PROGRESS['texts'] = texts
-    sem = asyncio.Semaphore(10)
+    sem = asyncio.Semaphore(3)
     failures = []
     timing = load_timing()
     try:
