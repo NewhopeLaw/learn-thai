@@ -43,6 +43,11 @@
 好主意|hǎo zhǔyi|good idea, sounds good
 星期一|xīngqī yī|Monday`;
 
+  // Other right answers for words whose one meaning on the character's line is only one way to say it.
+  const ALSO = { 地铁: 'subway, underground, tube', 洗手间: 'restroom, bathroom, washroom', 冰箱: 'refrigerator', 出租车: 'cab', 阿姨: 'aunt', 裤子: 'pants', 节目: 'program',
+    服务员: 'waitress, server', 附近: 'near', 数学: 'math, mathematics', 公共汽车: 'public bus', 踢足球: 'to play soccer', 足球: 'soccer', 三层: 'three floors', 爬山: 'to climb a mountain',
+    草地: 'grass, meadow', 汉语: 'Mandarin', 结束: 'to finish', 帮助: 'help', 照顾: 'to take care of', 不错: 'pretty good', 终于: 'finally', 一样: 'same', 所以: 'therefore', 感冒: 'to have a cold, cold', 商店: 'store', 电影: 'movie' };
+
   // ---------- pinyin ----------
   const MARKS = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' };
   const plain = ch => Object.keys(MARKS).find(v => MARKS[v].includes(ch));
@@ -118,7 +123,7 @@
   function addWord(th, rom, en) {
     const cs = [...th], own = ownTones(th, rom);
     if (words.has(th) || cs.length < 2 || !cs.every(c => levelOf.has(c))) return;
-    words.set(th, { id: 'W:' + th, level: Math.max(...cs.map(c => levelOf.get(c))), kind: 'word', th, en: meanings(en), read: own === rom ? [rom] : [rom, own],
+    words.set(th, { id: 'W:' + th, level: Math.max(...cs.map(c => levelOf.get(c))), kind: 'word', th, en: [...meanings(en), ...meanings(ALSO[th] || '')], read: own === rom ? [rom] : [rom, own],
       needs: [...new Set(cs)].map(c => 'Z:' + c), ...(own !== rom && { note: `${th.includes('一') ? '一' : '不'} changes its tone here because of the syllable after it.` }) });
   }
   for (const c of chars) for (const w of c.words) addWord(w.th, w.rom, w.en);
@@ -128,10 +133,10 @@
 
   // A level is named after the groups of characters that begin in it.
   const titles = Array.from({ length: LAST }, () => []);
-  for (const g of groups) if (g.items.length) titles[levelOf.get(g.items[0].th) - 1].push(g.title.replace(/^.* · /, ''));
+  for (const g of groups) if (g.items.length) titles[levelOf.get(g.items[0].th) - 1].push(g.title.replace(/^.* · /, '').replace(/ \d+$/, '')); // "More shopping 2" goes with its first part
 
   window.LEVELS = {
-    items, lang: 'zh-Hans', titles: titles.map(t => t.join(', ')),
+    items, lang: 'zh-Hans', titles: titles.map(t => [...new Set(t)].join(' · ')),
     reading: { label: 'pinyin', hint: 'Type a number for the tone (hao3 becomes hǎo) and v for ü.', normalize, check, input, keys },
     names: { part: 'part', char: 'character', word: 'word' },
     loadStrokes: () => window.loadHanziStrokes(),
