@@ -29,7 +29,8 @@ RATE = '-15%'  # the app compensates with playbackRate, see THAI_BASE_RATE in ap
 # Talk conversations (and the pieces reverse building plays), Listen's sentences and sound pairs, songs.
 LIST_TEXTS = r"""
 const fs = require('fs'), path = require('path');
-global.window = {};
+global.window = global; // as in a browser, so that a file can name another's globals bare
+global.document = {}; // some files look at it when they load; none needs it to list its texts
 const [dir, root, code] = process.argv.slice(1);
 // The pack's files in the order the app loads them (app/langs.js): a later file can build on an earlier one.
 require(path.resolve(root, 'app/langs.js'));
@@ -59,7 +60,9 @@ for (const d of Object.values(window.DIALOGUES || {})) for (const l of d.lines) 
   for (let i = 1; i < ps.length; i++) texts.add(join(ps.slice(i)));
 }
 for (const set of window.SENTENCES || []) for (const [th] of set.items) texts.add(th);
+for (const t of window.TEXTS || []) for (const [th] of t.lines) texts.add(th); // short texts (Letters > Read)
 for (const set of window.SOUNDS || []) for (const [th] of set.words) texts.add(th);
+for (const i of (window.LEVELS || { items: [] }).items) if (i.read) texts.add(i.say || i.th); // Levels (app/levels.js)
 // A pack's own tones (packs/zh/tones.js): the same-sound sets and sound pairs of Listen.
 if (window.TONES) for (const set of [...(window.TONES.CONTRASTS || []), ...(window.TONES.SOUNDS || [])]) for (const [th] of set.words) texts.add(th);
 for (const song of window.SONGS || []) {
