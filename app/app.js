@@ -698,12 +698,14 @@
     if (/Chrome/.test(ua)) return 'Google’s servers';
     return 'your browser’s speech service';
   };
-  function listen(ms) {
+  // What was heard, best guess first, or null. `lang`: another language than the one being learned;
+  // onError is told why nothing came ('not-allowed', 'network', 'no-speech', …).
+  function listen(ms, { lang = L.speech, onError } = {}) {
     return new Promise(res => {
       if (!SR) return res(null);
       const r = new SR();
       recognizer = r;
-      r.lang = L.speech; r.interimResults = false; r.maxAlternatives = 5;
+      r.lang = lang; r.interimResults = false; r.maxAlternatives = 5;
       let out = null, done = false;
       const fin = () => {
         if (done) return; done = true; clearTimeout(t); recognizer = null;
@@ -711,11 +713,12 @@
         res(out);
       };
       r.onresult = e => { out = Array.from(e.results[0]).map(a => a.transcript); fin(); };
-      r.onerror = fin; r.onend = fin;
+      r.onerror = e => { onError?.(e.error); fin(); }; r.onend = fin;
       const t = setTimeout(fin, ms);
       try { r.start(); } catch { fin(); }
     });
   }
+  const stopListening = () => { try { recognizer?.abort(); } catch {} };
   const norm = s => { const t = s.replace(L.strip, ''); return L.stripEnd ? t.replace(L.stripEnd, '') : t; };
   function lev(a, b) {
     const d = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -3777,6 +3780,7 @@
     setSound: text => { currentText = text; }, // what Replay plays; null for nothing
     // Whether a text can be heard here: recorded, or said by a voice of this language on the device. Some
     // browsers list no voices at all but do speak, so only a list without the language counts as no.
+    canListen: !!SR, listen, stopListening, speechService,
     canHear: text => !!AUDIO[text] || !!voices.th || !!(synth && !synth.getVoices().length),
   }) || {} : {};
 

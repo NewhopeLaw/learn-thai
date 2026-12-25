@@ -1,4 +1,5 @@
 packs/ja/levels.js: the column "other readings", and the other right readings of words.
+packs/ja/heard.js: the readings of the jōyō kanji.
 
 This publication has included material from the JMdict (EDICT, etc.) and KANJIDIC dictionary files in
 accordance with the licence provisions of the Electronic Dictionary Research and Development Group.
@@ -9,7 +10,7 @@ See http://www.edrdg.org/
   Licence     https://www.edrdg.org/edrdg/licence.html  (Creative Commons Attribution-ShareAlike 4.0,
               https://creativecommons.org/licenses/by-sa/4.0/)
 
-Changed: only the readings of this course's kanji and words are kept, katakana is written as hiragana, and
+Changed: only the readings of this course's kanji and words, and of the jōyō kanji in heard.js, are kept, katakana is written as hiragana, and
 the reading the course teaches is left out. Those readings may be reused under the same licence. The levels,
 their order, the choice of words, the English meanings, the names of the parts and the stories are not from
 these files.

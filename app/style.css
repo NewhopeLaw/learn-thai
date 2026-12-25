@@ -382,6 +382,16 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .lv-form.right input { border-color: var(--ok); opacity: 1; }
 .lv-keys { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
 .lv-keys button { min-width: 48px; min-height: 44px; font-size: 1.15rem; padding: 4px 8px; }
+/* spoken answers */
+.lv-how { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; }
+.lv-how button { min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: .9rem; color: var(--muted); }
+.lv-how button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.lv-mic { max-width: 26rem; margin: 6px auto 12px; color: var(--muted); }
+.lv-mic.on { color: var(--accent); font-weight: 600; animation: lv-pulse 1.4s ease-in-out infinite; }
+@keyframes lv-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .lv-mic.on { animation: none; } }
+.lv-say { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.lv-say button { min-height: 48px; }
 .lv-typed { text-decoration: line-through; color: var(--muted); }
 .lv-pad { width: min(300px, 78vw, 46dvh); margin: 0 auto 8px; }
 .stage.lv-on #orb, .stage.lv-on #glyph { display: none; }

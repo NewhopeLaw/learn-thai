@@ -15,6 +15,9 @@
 //               check gives 'right', 'wrong', or a sentence (typed something true but not wanted: ask again).
 //               Without it a typed answer is compared after normalize(). input() may tidy the box while
 //               typing; keys: [{ label, title, press(el) }] are buttons under it
+//               heard(list, item)?  the same as check, for a spoken answer: list is what speech recognition made of
+//               it, best guess first, in the language's own writing. 'show' if they said they don't know.
+//               Without it each guess goes through check
 //   names     { part, char, word } what to call them: 'part', 'character', 'word'
 //   plurals   { part, char, word } optional, for a name that takes no s: { char: 'kanji' }
 //   loadStrokes()   optional: fetches window.STROKES, so that new characters are traced (app/trace.js)
@@ -68,13 +71,37 @@
     const t = reading.normalize(typed), same = list => (list || []).some(r => reading.normalize(r) === t);
     return same(item.read) ? 'right' : same(item.alsoRead) ? `That is a reading too. Here we want the ${item.readLabel || 'other one'}.` : 'wrong';
   }
-  window.LEVEL_RULES = { GAPS, KNOWN, nextStage, openLevel, lessonsOf, meansIt, readsIt };
+
+  // ---------- spoken answers ----------
+  // Speech recognition writes "sun" for "son" and "100" for "hundred". Neither is the learner's mistake.
+  const SOUND_ALIKE = ['sun son', 'eye i aye', 'two to too', 'four for', 'eight ate', 'one won', 'right write', 'red read', 'sea see c', 'meet meat', 'hour our', 'week weak', 'whole hole',
+    'flower flour', 'tail tale', 'hear here', 'buy by bye', 'no know', 'new knew', 'way weigh', 'fair fare', 'mail male', 'road rode', 'night knight', 'sell cell', 'sale sail', 'role roll',
+    'peace piece', 'scene seen', 'plain plane', 'wait weight', 'steel steal', 'blue blew', 'bean been', 'hair hare', 'tea tee t', 'waist waste', 'root route', 'site sight cite', 'through threw',
+    'air heir', 'die dye', 'inn in', 'clothes cloths close', 'pair pear', 'king kin', 'roof ruth'];
+  const ALIKE = new Map(SOUND_ALIKE.flatMap(l => l.split(' ').map((w, _, all) => [w, all[0]])));
+  const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  const TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  const inWords = n => (n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10) - 2] + (n % 10 ? ' ' + ONES[n % 10] : '')
+    : [[1e6, 'million'], [1e3, 'thousand'], [100, 'hundred']].filter(([k]) => n >= k).slice(0, 1).map(([k, w]) => `${inWords(Math.floor(n / k))} ${w}${n % k ? ' ' + inWords(n % k) : ''}`)[0]);
+  const spoken = s => tidy(s.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/(\d+):00/g, "$1 o'clock").replace(/\d+/g, d => (+d < 1e9 ? ` ${inWords(+d)} ` : d)).replace(/-/g, ' ')
+    .replace(/^\s*(?:(?:um+|uh+|er+|it is|it's|its|it means|that's|that is|i think|maybe)\s+)+/, '')).replace(/^one (?=hundred|thousand|million)/, '');
+  const same = s => spoken(s).split(' ').map(w => ALIKE.get(w) || w).join(' ').replace(/([^s])s$/, '$1');
+  // Exact, unlike typing: "tree" is not a slip of the finger for "three". Only a plural s is let go.
+  const saysIt = (list, en) => list.some(t => same(t) && en.some(e => same(e) === same(t)));
+  const GIVE_UP = /^(i (don't|do not) know|no idea|skip|pass|show answer|show me)$/;
+  const givesUp = list => list.some(t => GIVE_UP.test(tidy(t)));
+  function heardIt(list, item, reading) {
+    if (reading.heard) return reading.heard(list, item);
+    const got = list.map(t => (t.replace(/\s/g, '') === item.th ? 'right' : readsIt(t, item, reading)));
+    return got.find(g => g === 'right') || got.find(g => g !== 'wrong') || 'wrong';
+  }
+  window.LEVEL_RULES = { GAPS, KNOWN, nextStage, openLevel, lessonsOf, meansIt, readsIt, saysIt, givesUp, heardIt };
 
   // ---------- the screen ----------
   window.LEVELS_PANE = api => {
     const LV = window.LEVELS;
     if (!LV?.items.length) return { render() {} };
-    const { $, h, ui, store, save, dayKey, step, stage, ask, tick, wait, checkpoint, shuffle, pickChoice, verdict, waitNext, clearDrill, runDrill, showGlyph, sayHidden, hear, voiceFolder, setCurrent } = api;
+    const { $, h, ui, store, save, dayKey, step, stage, ask, tick, wait, checkpoint, shuffle, pickChoice, verdict, waitNext, clearDrill, runDrill, showGlyph, sayHidden, hear, voiceFolder, setCurrent, S, L, silence, canListen, listen, stopListening, speechService } = api;
     const { items, reading } = LV, names = { part: 'part', char: 'character', word: 'word', ...(LV.names || {}) };
     const many = kind => LV.plurals?.[kind] || names[kind] + 's';
     const byId = new Map(items.map(i => [i.id, i])), LAST = Math.max(...items.map(i => i.level));
@@ -188,7 +215,69 @@
       }
       return clean;
     }
-    async function question({ i, ask: what }) {
+    const question = q => (S.levelsVoice ? sayAnswer(q) : typeAnswer(q));
+
+    // Out loud: the microphone opens by itself, the meaning is said in English and the reading in the language.
+    // Recognition mishears short readings, so something wrong is never counted by itself: it is asked again, and
+    // "Show answer" lets the learner be the judge. So it also works in a browser that cannot listen.
+    let micOff = canListen ? '' : 'This browser can’t listen. Say your answer out loud, then check yourself.';
+    async function sayAnswer(q) {
+      const { i, ask: what } = q, mean = what === 'mean', v = voiceFolder();
+      clearDrill(); bigGlyph(i);
+      stage('speak', mean ? `${cap(names[i.kind])}: what does it mean?` : `${cap(names[i.kind])}: how is it read?`, '', '');
+      ask(mean ? 'Say the meaning in English' : `Say the ${i.readLabel || reading.label} in ${L.name}`);
+      setCurrent(null); $('replay').hidden = true;
+      const status = h('p', 'lv-mic'), row = h('div', 'lv-say'), again = h('button', '', '🎤 Say it again'), show = h('button', '', 'Show answer'), type = h('button', '', 'Type it');
+      status.setAttribute('role', 'status');
+      let press = null;
+      again.onclick = () => { press = 'again'; }; show.onclick = () => { press = 'show'; }; type.onclick = () => { press = 'type'; };
+      row.append(again, show, type);
+      ui.reveal.replaceChildren(status, row); ui.reveal.hidden = false;
+      const note = t => { ui.feedback.classList.remove('ok', 'bad'); ui.feedback.textContent = t; };
+      silence(); // the microphone must not hear the last answer
+      let heard = null, right = false, missed = 0;
+      while (!right && press !== 'show' && press !== 'type') {
+        const on = !micOff && (press === 'again' || missed < 3);
+        press = null; again.hidden = on || !!micOff;
+        status.classList.toggle('on', on);
+        status.textContent = on ? '🎤 Listening…' : micOff || 'The microphone is off.';
+        if (!on) { while (!press) { checkpoint(); await tick(50); } continue; }
+        let why = null, list;
+        const wait4 = listen(9000, { lang: mean ? 'en-US' : L.speech, onError: e => { why = e; } }).then(r => { list = r; });
+        try { while (list === undefined && !press) { checkpoint(); await tick(50); } } finally { if (list === undefined) stopListening(); }
+        await wait4;
+        checkpoint();
+        if (press) continue;
+        if (why === 'not-allowed' || why === 'service-not-allowed' || why === 'audio-capture') { micOff = 'The microphone is blocked or missing. Allow it in the browser’s site settings, or say your answer out loud and check yourself.'; continue; }
+        if (why === 'network' || why === 'language-not-supported') { micOff = 'Speech recognition isn’t available right now. Say your answer out loud, then check yourself.'; continue; }
+        if (!list?.length) { missed++; continue; }
+        heard = list[0];
+        if (givesUp(list)) { press = 'show'; break; }
+        const got = mean ? (saysIt(list, i.en) ? 'right' : 'wrong') : heardIt(list, i, reading);
+        if (got === 'right') { right = true; break; }
+        if (got === 'show') { press = 'show'; break; }
+        missed++;
+        note(got === 'wrong' ? `Heard “${heard}”. Try once more, or show the answer.` : got);
+        await wait(500);
+      }
+      if (press === 'type') return typeAnswer(q);
+      const answer = mean ? i.en.join(', ') : readLine(i);
+      if (right) {
+        status.classList.remove('on'); status.textContent = `Heard “${heard}”`; row.hidden = true;
+        verdict(true, answer);
+        if (!mean) { setCurrent(i.say || i.th, v); await sayHidden(i.say || i.th, v); }
+        await wait(mean ? 700 : 300);
+        return true;
+      }
+      ui.feedback.textContent = '';
+      ask(mean ? i.en[0] : answer);
+      ui.reveal.replaceChildren(facts(i, what));
+      if (!mean) { setCurrent(i.say || i.th, v); sayHidden(i.say || i.th, v).catch(() => {}); }
+      const p = pickChoice(['I missed it', 'I got it right'], 'pair');
+      return (await p) === 1;
+    }
+
+    async function typeAnswer({ i, ask: what }) {
       const mean = what === 'mean', v = voiceFolder();
       clearDrill(); bigGlyph(i);
       stage('speak', mean ? `${cap(names[i.kind])}: what does it mean?` : `${cap(names[i.kind])}: how is it read?`, '', '');
@@ -294,6 +383,15 @@
       bR.id = 'levelsReview'; bL.id = 'levelsLearn';
       bR.disabled = !due; bL.disabled = !fresh; bR.onclick = reviews; bL.onclick = lessons;
       row.append(bR, bL);
+      const how = h('div', 'lv-how');
+      how.setAttribute('role', 'group'); how.setAttribute('aria-label', 'How to answer');
+      how.append(h('span', 'muted small', 'Answer by'), ...[[false, '⌨ Typing'], [true, '🎤 Speaking']].map(([on, label]) => {
+        const b = h('button', !!S.levelsVoice === on ? 'on' : '', label);
+        b.setAttribute('aria-pressed', String(!!S.levelsVoice === on));
+        b.onclick = () => { S.levelsVoice = on; save(); render(); };
+        return b;
+      }));
+      const mic = S.levelsVoice ? h('p', 'muted small center', canListen ? `Say meanings in English and readings in ${L.name}. Needs internet: your voice goes to ${speechService()}.` : micOff) : null;
       const meter = h('div', 'progress'), fill = h('div'); fill.style.width = `${chars.length ? Math.min(100, (known / need) * 100) : 0}%`; meter.append(fill); meter.setAttribute('aria-hidden', 'true');
       const note = h('p', 'muted small center', (open < LAST ? `${known} of the ${need} ${many('char')} needed to open level ${open + 1}` : `${known} of ${chars.length} ${many('char')} known`)
         + (!due && isFinite(next) ? ` · next review in ${when(next - Date.now())}` : ''));
@@ -324,7 +422,7 @@
         }
         det.append(sum); fillIn(); list.append(det);
       }
-      pane.replaceChildren(h('p', 'eyebrow', `Levels · ${LAST} so far`), h('h1', 'next-title', `Level ${open}${LV.titles?.[open - 1] ? ' · ' + LV.titles[open - 1] : ''}`), stats, row, meter, note,
+      pane.replaceChildren(h('p', 'eyebrow', `Levels · ${LAST} so far`), h('h1', 'next-title', `Level ${open}${LV.titles?.[open - 1] ? ' · ' + LV.titles[open - 1] : ''}`), stats, row, how, ...(mic ? [mic] : []), meter, note,
         h('p', 'muted small', LV.about || ''), list, ...(LV.more ? [h('p', 'muted small', LV.more)] : []));
     }
     return { render };
