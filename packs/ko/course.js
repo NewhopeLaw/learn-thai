@@ -1,4 +1,4 @@
-// Korean: spoken flashcards, A1 (units 1 to 31) and A2 (units 32 to 52). Same shape as app/course.js:
+// Korean: spoken flashcards, A1 (units 1 to 37) and A2 (units 38 to 68). Same shape as app/course.js:
 //   en – the meaning, th – the Korean text, rom – romanization (Revised Romanization, as it is said),
 //   parts – optional pieces for building a long phrase from the end, note – optional narration.
 // Polite everyday forms (-요, -니다) throughout. Korean speech doesn't change with the speaker's gender,
@@ -80,7 +80,54 @@ window.COURSE = {
       ],
     },
     {
-      key: 'numbers', level: 'A1', title: 'Unit 4 · Counting: native Korean numbers',
+      key: 'countries', level: 'A1', title: 'Unit 4 · Countries and languages',
+      items: [
+        { id: 'ko3-country', en: 'country', th: '나라', rom: 'nara' },
+        { id: 'ko3-usa', en: 'America', th: '미국', rom: 'miguk' },
+        { id: 'ko3-uk', en: 'the UK', th: '영국', rom: 'yeongguk' },
+        { id: 'ko3-china', en: 'China', th: '중국', rom: 'jungguk' },
+        { id: 'ko3-japan', en: 'Japan', th: '일본', rom: 'ilbon' },
+        { id: 'ko3-thailand', en: 'Thailand', th: '태국', rom: 'taeguk' },
+        { id: 'ko3-canada-aus', en: 'Canada, Australia', th: '캐나다, 호주', rom: 'kaenada, hoju' },
+        { id: 'ko3-nationality', en: 'Japanese (person)', th: '일본 사람', rom: 'ilbon saram',
+          note: [{ en: 'Country plus saram, person, gives the nationality.' }] },
+        { id: 'ko3-chinese-lang', en: 'Chinese (language)', th: '중국어', rom: 'junggugeo' },
+        { id: 'ko3-japanese-lang', en: 'Japanese (language)', th: '일본어', rom: 'ilboneo',
+          note: [{ en: 'Country plus eo gives the language.' }] },
+        { id: 'ko3-which-country', en: 'which country are you from?', th: '어느 나라 사람이에요?', rom: 'eoneu nara saramieyo' },
+        { id: 'ko3-speak-english', en: 'do you speak English?', th: '영어 할 줄 알아요?', rom: 'yeongeo hal jul arayo' },
+        { id: 'ko3-foreigner', en: 'foreigner', th: '외국인', rom: 'oegugin' },
+      ],
+    },
+    {
+      key: 'particles', level: 'A1', title: 'Unit 5 · Little words: also, only, with, to',
+      items: [
+        { id: 'ko3-subject', en: 'the person is good (i/ga marks who or what)', th: '사람이 좋아요', rom: 'sarami joayo',
+          note: [{ en: 'i after a consonant, ga after a vowel, marks the subject. eun or neun instead says: as for this one, compared with others.' }] },
+        { id: 'ko3-also', en: 'me too; I also', th: '저도', rom: 'jeodo',
+          note: [{ en: 'do on the end of a word: also, too.' }] },
+        { id: 'ko3-coffee-too', en: 'I drink coffee too', th: '커피도 마셔요', rom: 'keopido masyeoyo' },
+        { id: 'ko3-only', en: 'only water, please', th: '물만 주세요', rom: 'mulman juseyo',
+          note: [{ en: 'man on the end of a word: only.' }] },
+        { id: 'ko3-with', en: 'with a friend', th: '친구하고 같이', rom: 'chinguhago gachi',
+          note: [{ en: 'hago, or rang in casual talk: and, with.' }] },
+        { id: 'ko3-to-person', en: 'to my friend', th: '친구한테', rom: 'chinguhante',
+          note: [{ en: 'hante after a person: to, giving or saying something to them. For places, use e.' }] },
+        { id: 'ko3-give-friend', en: 'I gave it to my friend', th: '친구한테 줬어요', rom: 'chinguhante jwosseoyo' },
+        { id: 'ko3-from-until', en: 'from nine until six', th: '아홉 시부터 여섯 시까지', rom: 'ahop sibuteo yeoseot sikkaji' },
+        { id: 'ko3-at-place', en: 'I eat at home', th: '집에서 먹어요', rom: 'jibeseo meogeoyo',
+          note: [{ en: 'eseo for where something is done; e for where you go, or where something is.' }] },
+        { id: 'ko3-my', en: 'my, mine (polite)', th: '제', rom: 'je',
+          note: [{ en: 'Short for jeo ui, of me. ui is the word for of.' }] },
+        { id: 'ko3-my-bag', en: 'my bag', th: '제 가방', rom: 'je gabang' },
+        { id: 'ko3-our', en: 'our; my (for family, home, country)', th: '우리', rom: 'uri',
+          note: [{ en: 'Koreans say our mom, our house, our country, even when it is only theirs.' }] },
+        { id: 'ko3-by-bus', en: 'by bus', th: '버스로', rom: 'beoseuro',
+          note: [{ en: 'ro, or euro after a consonant: by means of, or toward.' }] },
+      ],
+    },
+    {
+      key: 'numbers', level: 'A1', title: 'Unit 6 · Counting: native Korean numbers',
       items: [
         { id: 'ko-n4', en: 'four', th: '넷', rom: 'net',
           note: [{ en: 'Korean has two sets of numbers. These native ones are for counting things and people, for your age, and for the hour on a clock.' }] },
@@ -100,7 +147,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'money', level: 'A1', title: 'Unit 5 · Money: the other numbers',
+      key: 'money', level: 'A1', title: 'Unit 7 · Money: the other numbers',
       items: [
         { id: 'ko-s1', en: 'one (for money, dates and phone numbers)', th: '일', rom: 'il',
           note: [{ en: 'The second set of numbers comes from Chinese. It is used for money, minutes, dates, floors and phone numbers.' }] },
@@ -125,7 +172,25 @@ window.COURSE = {
       ],
     },
     {
-      key: 'food-shopping', level: 'A1', title: 'Unit 6 · Shopping and the convenience store',
+      key: 'dates', level: 'A1', title: 'Unit 8 · Months, dates and birthdays',
+      items: [
+        { id: 'ko3-january', en: 'January, February, March', th: '일월, 이월, 삼월', rom: 'irwol, iwol, samwol',
+          note: [{ en: 'Months are a number plus wol. Two irregular ones: June is yuwol and October is siwol.' }] },
+        { id: 'ko3-june-oct', en: 'June, October', th: '유월, 시월', rom: 'yuwol, siwol' },
+        { id: 'ko3-month', en: 'month (length of time)', th: '달', rom: 'dal' },
+        { id: 'ko3-what-date', en: "what's the date today?", th: '오늘 며칠이에요?', rom: 'oneul myeochirieyo' },
+        { id: 'ko3-date', en: 'the twenty-fifth of December', th: '십이월 이십오 일', rom: 'sibiwol isibo il' },
+        { id: 'ko3-year', en: 'the year 2026', th: '이천이십육 년', rom: 'icheonisimnyuk nyeon' },
+        { id: 'ko3-birthday', en: 'birthday', th: '생일', rom: 'saengil' },
+        { id: 'ko3-when-birthday', en: 'when is your birthday?', th: '생일이 언제예요?', rom: 'saengiri eonjeyeyo' },
+        { id: 'ko3-happy-birthday', en: 'happy birthday', th: '생일 축하해요', rom: 'saengil chukahaeyo' },
+        { id: 'ko3-this-month', en: 'this month, next month, last month', th: '이번 달, 다음 달, 지난달', rom: 'ibeon dal, daeum dal, jinandal' },
+        { id: 'ko3-this-year', en: 'this year, next year', th: '올해, 내년', rom: 'olhae, naenyeon' },
+        { id: 'ko3-weekday-date', en: 'on Friday the third', th: '삼 일 금요일에', rom: 'sam il geumyoire' },
+      ],
+    },
+    {
+      key: 'food-shopping', level: 'A1', title: 'Unit 9 · Shopping and the convenience store',
       items: [
         { id: 'ko-convenience', en: 'convenience store', th: '편의점', rom: 'pyeonuijeom' },
         { id: 'ko-do-you-have', en: 'do you have this?', th: '이거 있어요?', rom: 'igeo isseoyo' },
@@ -146,7 +211,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'want-have-can', level: 'A1', title: 'Unit 7 · Want, have, can',
+      key: 'want-have-can', level: 'A1', title: 'Unit 10 · Want, have, can',
       items: [
         { id: 'ko-want-go', en: 'I want to go', th: '가고 싶어요', rom: 'gago sipeoyo',
           note: [{ en: 'Verb stem plus go sipeoyo: I want to.' }] },
@@ -167,7 +232,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'question-words', level: 'A1', title: 'Unit 8 · Question words',
+      key: 'question-words', level: 'A1', title: 'Unit 11 · Question words',
       items: [
         { id: 'ko-who', en: 'who?', th: '누구예요?', rom: 'nuguyeyo' },
         { id: 'ko-when', en: 'when?', th: '언제예요?', rom: 'eonjeyeyo' },
@@ -184,7 +249,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'verbs', level: 'A1', title: 'Unit 9 · Everyday verbs',
+      key: 'verbs', level: 'A1', title: 'Unit 12 · Everyday verbs',
       items: [
         { id: 'ko-go', en: 'I go; I am going', th: '가요', rom: 'gayo',
           note: [{ en: 'The polite ending yo works for I, you, he and they alike. The same word is also a question with a rising voice.' }] },
@@ -206,7 +271,24 @@ window.COURSE = {
       ],
     },
     {
-      key: 'tense', level: 'A1', title: 'Unit 10 · Did, will, doing',
+      key: 'formal', level: 'A1', title: 'Unit 13 · The formal style: -습니다',
+      items: [
+        { id: 'ko3-formal-hello', en: 'hello (very formal)', th: '안녕하십니까', rom: 'annyeonghasimnikka',
+          note: [{ en: 'The formal style ends in mnida, or seumnida after a consonant. You will hear it in announcements, the news, the army, and from staff in shops.' }] },
+        { id: 'ko3-i-am-formal', en: 'I am Matt (formal)', th: '저는 매트입니다', rom: 'jeoneun maeteuimnida' },
+        { id: 'ko3-is-it-formal', en: 'is it? (formal question)', th: '입니까?', rom: 'imnikka' },
+        { id: 'ko3-there-is-formal', en: 'there is (formal)', th: '있습니다', rom: 'itseumnida' },
+        { id: 'ko3-go-formal', en: 'I go (formal)', th: '갑니다', rom: 'gamnida' },
+        { id: 'ko3-eat-formal', en: 'I eat (formal)', th: '먹습니다', rom: 'meokseumnida' },
+        { id: 'ko3-nice-meet-formal', en: 'pleased to meet you (formal)', th: '처음 뵙겠습니다', rom: 'cheoeum boepgetseumnida' },
+        { id: 'ko3-please-take-care', en: 'please look after me (said when you join a group)', th: '잘 부탁드립니다', rom: 'jal butakdeurimnida' },
+        { id: 'ko3-welcome-formal', en: 'welcome (in a shop)', th: '어서 오십시오', rom: 'eoseo osipsio' },
+        { id: 'ko3-next-stop', en: 'this stop is Seoul Station (subway announcement)', th: '이번 역은 서울역입니다', rom: 'ibeon yeogeun seoullyeogimnida' },
+        { id: 'ko3-understood', en: 'understood (formal)', th: '알겠습니다', rom: 'algetseumnida' },
+      ],
+    },
+    {
+      key: 'tense', level: 'A1', title: 'Unit 14 · Did, will, doing',
       items: [
         { id: 'ko-went', en: 'I went', th: '갔어요', rom: 'gasseoyo',
           note: [{ en: 'ss eoyo, or ss ayo, at the end of a verb: it already happened.' }] },
@@ -227,7 +309,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'phone', level: 'A1', title: 'Unit 11 · Phone and internet',
+      key: 'phone', level: 'A1', title: 'Unit 15 · Phone and internet',
       items: [
         { id: 'ko-phone', en: 'mobile phone', th: '핸드폰', rom: 'haendeupon' },
         { id: 'ko-wifi', en: 'is there wi-fi?', th: '와이파이 있어요?', rom: 'waipai isseoyo' },
@@ -244,7 +326,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'airport', level: 'A1', title: 'Unit 12 · Airport and arriving',
+      key: 'airport', level: 'A1', title: 'Unit 16 · Airport and arriving',
       items: [
         { id: 'ko-airport', en: 'airport', th: '공항', rom: 'gonghang' },
         { id: 'ko-passport', en: 'passport', th: '여권', rom: 'yeogwon' },
@@ -261,7 +343,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'transport', level: 'A1', title: 'Unit 13 · Subway, buses and taxis',
+      key: 'transport', level: 'A1', title: 'Unit 17 · Subway, buses and taxis',
       items: [
         { id: 'ko-subway', en: 'subway', th: '지하철', rom: 'jihacheol' },
         { id: 'ko-bus', en: 'bus', th: '버스', rom: 'beoseu' },
@@ -280,7 +362,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'getting-around', level: 'A1', title: 'Unit 14 · Getting around',
+      key: 'getting-around', level: 'A1', title: 'Unit 18 · Getting around',
       items: [
         { id: 'ko-here', en: 'here', th: '여기', rom: 'yeogi' },
         { id: 'ko-there', en: 'there (near you)', th: '거기', rom: 'geogi' },
@@ -298,7 +380,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'places', level: 'A1', title: 'Unit 15 · Places in town',
+      key: 'places', level: 'A1', title: 'Unit 19 · Places in town',
       items: [
         { id: 'ko-bank', en: 'bank', th: '은행', rom: 'eunhaeng' },
         { id: 'ko-hospital', en: 'hospital', th: '병원', rom: 'byeongwon' },
@@ -316,7 +398,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'hotel', level: 'A1', title: 'Unit 16 · At the hotel',
+      key: 'hotel', level: 'A1', title: 'Unit 20 · At the hotel',
       items: [
         { id: 'ko-reservation', en: 'I have a reservation', th: '예약했어요', rom: 'yeyakaesseoyo' },
         { id: 'ko-check-in', en: 'check-in, please', th: '체크인해 주세요', rom: 'chekeuinhae juseyo' },
@@ -333,7 +415,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'ordering-food', level: 'A1', title: 'Unit 17 · Ordering food',
+      key: 'ordering-food', level: 'A1', title: 'Unit 21 · Ordering food',
       items: [
         { id: 'ko-menu', en: 'the menu, please', th: '메뉴판 주세요', rom: 'menyupan juseyo' },
         { id: 'ko-recommend', en: 'what do you recommend?', th: '뭐가 맛있어요?', rom: 'mwoga masisseoyo',
@@ -353,7 +435,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'korean-food', level: 'A1', title: 'Unit 18 · Korean food and table manners',
+      key: 'korean-food', level: 'A1', title: 'Unit 22 · Korean food and table manners',
       items: [
         { id: 'ko-delicious', en: "it's delicious", th: '맛있어요', rom: 'masisseoyo' },
         { id: 'ko-not-tasty', en: "it doesn't taste good", th: '맛없어요', rom: 'madeopseoyo' },
@@ -373,7 +455,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'clothes', level: 'A1', title: 'Unit 19 · Clothes, colours and sizes',
+      key: 'clothes', level: 'A1', title: 'Unit 23 · Clothes, colours and sizes',
       items: [
         { id: 'ko-clothes', en: 'clothes', th: '옷', rom: 'ot' },
         { id: 'ko-try-on', en: 'can I try it on?', th: '입어 봐도 돼요?', rom: 'ibeo bwado dwaeyo' },
@@ -390,7 +472,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'about-you', level: 'A1', title: 'Unit 20 · About you',
+      key: 'about-you', level: 'A1', title: 'Unit 24 · About you',
       items: [
         { id: 'ko-from-usa', en: "I'm from America", th: '미국에서 왔어요', rom: 'migugeseo wasseoyo' },
         { id: 'ko-live-in', en: 'I live in Seoul', th: '서울에 살아요', rom: 'seoure sarayo' },
@@ -410,7 +492,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'family', level: 'A1', title: 'Unit 21 · Family',
+      key: 'family', level: 'A1', title: 'Unit 25 · Family',
       items: [
         { id: 'ko-family', en: 'family', th: '가족', rom: 'gajok' },
         { id: 'ko-mom-dad', en: 'mom, dad', th: '엄마, 아빠', rom: 'eomma, appa' },
@@ -428,7 +510,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'friends', level: 'A1', title: 'Unit 22 · Making friends',
+      key: 'friends', level: 'A1', title: 'Unit 26 · Making friends',
       items: [
         { id: 'ko-glad', en: "I'm glad to see you", th: '반가워요', rom: 'bangawoyo' },
         { id: 'ko-long-time', en: 'long time no see', th: '오랜만이에요', rom: 'oraenmanieyo' },
@@ -445,7 +527,26 @@ window.COURSE = {
       ],
     },
     {
-      key: 'small-talk', level: 'A1', title: 'Unit 23 · Small talk',
+      key: 'hobbies', level: 'A1', title: 'Unit 27 · Hobbies and sports',
+      items: [
+        { id: 'ko3-hobby-q', en: 'what are your hobbies?', th: '취미가 뭐예요?', rom: 'chwimiga mwoyeyo' },
+        { id: 'ko3-like-reading', en: 'I like reading', th: '책 읽는 것을 좋아해요', rom: 'chaek ingneun geoseul joahaeyo',
+          note: [{ en: 'neun geot: the doing of it. Verb stem plus neun geot turns a verb into a thing you can like.' }] },
+        { id: 'ko3-listen-music', en: 'listening to music', th: '음악 듣기', rom: 'eumak deutgi',
+          note: [{ en: 'gi on a verb stem also makes it a thing: deutgi, listening.' }] },
+        { id: 'ko3-sing', en: 'I like singing', th: '노래하는 거 좋아해요', rom: 'noraehaneun geo joahaeyo' },
+        { id: 'ko3-soccer', en: 'soccer', th: '축구', rom: 'chukgu' },
+        { id: 'ko3-play-soccer', en: 'I play soccer', th: '축구해요', rom: 'chukguhaeyo' },
+        { id: 'ko3-basketball', en: 'basketball, tennis', th: '농구, 테니스', rom: 'nonggu, teniseu' },
+        { id: 'ko3-swimming', en: 'swimming', th: '수영', rom: 'suyeong' },
+        { id: 'ko3-games', en: 'I play games', th: '게임해요', rom: 'geimhaeyo' },
+        { id: 'ko3-photos-hobby', en: 'taking photos', th: '사진 찍기', rom: 'sajin jjikgi' },
+        { id: 'ko3-instrument', en: 'I play the piano', th: '피아노를 쳐요', rom: 'pianoreul chyeoyo' },
+        { id: 'ko3-free-time', en: 'what do you do in your free time?', th: '시간 있을 때 뭐 해요?', rom: 'sigan isseul ttae mwo haeyo' },
+      ],
+    },
+    {
+      key: 'small-talk', level: 'A1', title: 'Unit 28 · Small talk',
       items: [
         { id: 'ko-how-korea', en: 'how do you like Korea?', th: '한국 어때요?', rom: 'hanguk eottaeyo' },
         { id: 'ko-really-good', en: "it's really good", th: '정말 좋아요', rom: 'jeongmal joayo' },
@@ -461,7 +562,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'reactions', level: 'A1', title: 'Unit 24 · Reactions',
+      key: 'reactions', level: 'A1', title: 'Unit 29 · Reactions',
       items: [
         { id: 'ko-really', en: 'really?', th: '진짜요?', rom: 'jinjjayo' },
         { id: 'ko-i-see', en: 'I see', th: '그렇군요', rom: 'geureokunyo' },
@@ -480,7 +581,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'time-feelings', level: 'A1', title: 'Unit 25 · How you feel',
+      key: 'time-feelings', level: 'A1', title: 'Unit 30 · How you feel',
       items: [
         { id: 'ko-tired', en: "I'm tired", th: '피곤해요', rom: 'pigonhaeyo' },
         { id: 'ko-sleepy', en: "I'm sleepy", th: '졸려요', rom: 'jollyeoyo' },
@@ -497,7 +598,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'days-times', level: 'A1', title: 'Unit 26 · Days and times',
+      key: 'days-times', level: 'A1', title: 'Unit 31 · Days and times',
       items: [
         { id: 'ko-today', en: 'today', th: '오늘', rom: 'oneul' },
         { id: 'ko-tomorrow', en: 'tomorrow', th: '내일', rom: 'naeil' },
@@ -515,7 +616,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'telling-time', level: 'A1', title: 'Unit 27 · Telling the time',
+      key: 'telling-time', level: 'A1', title: 'Unit 32 · Telling the time',
       items: [
         { id: 'ko-one-oclock', en: "one o'clock", th: '한 시', rom: 'han si',
           note: [{ en: 'Hours use the native numbers, minutes use the other set: han si sip bun, one ten.' }] },
@@ -533,7 +634,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'weather', level: 'A1', title: 'Unit 28 · Weather and seasons',
+      key: 'weather', level: 'A1', title: 'Unit 33 · Weather and seasons',
       items: [
         { id: 'ko-weather', en: 'the weather', th: '날씨', rom: 'nalssi' },
         { id: 'ko-weather-good', en: 'the weather is nice', th: '날씨가 좋아요', rom: 'nalssiga joayo' },
@@ -551,7 +652,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'health', level: 'A1', title: 'Unit 29 · Health and help',
+      key: 'health', level: 'A1', title: 'Unit 34 · Health and help',
       items: [
         { id: 'ko-sick', en: "I'm sick; it hurts", th: '아파요', rom: 'apayo' },
         { id: 'ko-headache', en: 'I have a headache', th: '머리가 아파요', rom: 'meoriga apayo' },
@@ -568,7 +669,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'faith', level: 'A1', title: 'Unit 30 · Church and faith',
+      key: 'faith', level: 'A1', title: 'Unit 35 · Church and faith',
       items: [
         { id: 'ko-church-go', en: 'I go to church', th: '교회에 다녀요', rom: 'gyohoee danyeoyo',
           note: [{ en: 'Danida means to go somewhere regularly, as you go to a church or a school.' }] },
@@ -589,7 +690,26 @@ window.COURSE = {
       ],
     },
     {
-      key: 'comparing', level: 'A1', title: 'Unit 31 · Describing and comparing',
+      key: 'holidays', level: 'A1', title: 'Unit 36 · Holidays and celebrations',
+      items: [
+        { id: 'ko3-seollal', en: 'Lunar New Year', th: '설날', rom: 'seollal',
+          note: [{ en: 'Families gather, bow to their elders, eat rice cake soup, and children receive money.' }] },
+        { id: 'ko3-new-year-greeting', en: 'happy new year (literally, receive many blessings)', th: '새해 복 많이 받으세요', rom: 'saehae bok mani badeuseyo' },
+        { id: 'ko3-chuseok', en: 'Chuseok, the autumn harvest festival', th: '추석', rom: 'chuseok' },
+        { id: 'ko3-hometown', en: "I'm going to my hometown", th: '고향에 가요', rom: 'gohyange gayo' },
+        { id: 'ko3-christmas', en: 'Christmas', th: '크리스마스', rom: 'keuriseumaseu' },
+        { id: 'ko3-merry-christmas', en: 'merry Christmas', th: '메리 크리스마스', rom: 'meri keuriseumaseu',
+          note: [{ en: 'Christmas Day is a public holiday in Korea.' }] },
+        { id: 'ko3-congrats', en: 'congratulations', th: '축하해요', rom: 'chukahaeyo' },
+        { id: 'ko3-gift', en: 'gift, present', th: '선물', rom: 'seonmul' },
+        { id: 'ko3-holiday', en: 'public holiday', th: '공휴일', rom: 'gonghyuil' },
+        { id: 'ko3-easter', en: 'Easter', th: '부활절', rom: 'buhwaljeol' },
+        { id: 'ko3-rice-cake-soup', en: 'rice cake soup (eaten at New Year)', th: '떡국', rom: 'tteokguk' },
+        { id: 'ko3-party', en: 'party', th: '파티', rom: 'pati' },
+      ],
+    },
+    {
+      key: 'comparing', level: 'A1', title: 'Unit 37 · Describing and comparing',
       items: [
         { id: 'ko-big', en: "it's big", th: '커요', rom: 'keoyo' },
         { id: 'ko-small', en: "it's small", th: '작아요', rom: 'jagayo' },
@@ -609,7 +729,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'already', level: 'A2', title: 'Unit 32 · Already, just, not yet',
+      key: 'already', level: 'A2', title: 'Unit 38 · Already, just, not yet',
       items: [
         { id: 'ko2-already-ate', en: 'I already ate', th: '벌써 먹었어요', rom: 'beolsseo meogeosseoyo' },
         { id: 'ko2-just-arrived', en: 'I just arrived', th: '방금 도착했어요', rom: 'banggeum dochakaesseoyo',
@@ -626,7 +746,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'future', level: 'A2', title: 'Unit 33 · Will, going to, maybe',
+      key: 'future', level: 'A2', title: 'Unit 39 · Will, going to, maybe',
       items: [
         { id: 'ko2-will-meet', en: "I'm going to meet a friend", th: '친구를 만날 거예요', rom: 'chingureul mannal geoyeyo',
           note: [{ en: 'reul, or eul after a consonant, marks the object: the thing you meet, eat or see.' }] },
@@ -644,7 +764,28 @@ window.COURSE = {
       ],
     },
     {
-      key: 'ever', level: 'A2', title: 'Unit 34 · Have you ever?',
+      key: 'intend-decide', level: 'A2', title: 'Unit 40 · Plans: intend, decide, shall we',
+      items: [
+        { id: 'ko3-plan-rest', en: "I'm planning to rest at the weekend", th: '주말에 쉬려고 해요', rom: 'jumare swiryeogo haeyo',
+          note: [{ en: '-(eu)ryeogo haeyo: I mean to, I intend to. A plan, not yet a promise.' }] },
+        { id: 'ko3-plan-learn', en: "I'm planning to learn Korean", th: '한국어를 배우려고 해요', rom: 'hangugeoreul baeuryeogo haeyo' },
+        { id: 'ko3-came-to-buy', en: 'I came to buy this', th: '이거 사러 왔어요', rom: 'igeo sareo wasseoyo',
+          note: [{ en: '-(eu)reo with gada or oda: going or coming in order to do something.' }] },
+        { id: 'ko3-decided-go', en: 'we decided to go together', th: '같이 가기로 했어요', rom: 'gachi gagiro haesseoyo',
+          note: [{ en: '-giro haesseoyo: we decided to, we agreed to.' }] },
+        { id: 'ko3-decided-quit', en: 'I decided to quit smoking', th: '담배를 끊기로 했어요', rom: 'dambaereul kkeunkiro haesseoyo' },
+        { id: 'ko3-ill-do-it', en: "I'll do it (I promise)", th: '제가 할게요', rom: 'jega halgeyo',
+          note: [{ en: '-(eu)lgeyo: I will, said as a promise or offer to the listener.' }] },
+        { id: 'ko3-ill-call', en: "I'll call you tomorrow", th: '내일 전화할게요', rom: 'naeil jeonhwahalgeyo' },
+        { id: 'ko3-shall-we-go', en: 'shall we go together?', th: '우리 같이 갈까요?', rom: 'uri gachi galkkayo',
+          note: [{ en: '-(eu)lkkayo: shall we? or shall I? A suggestion.' }] },
+        { id: 'ko3-what-shall-eat', en: 'what shall we eat?', th: '뭐 먹을까요?', rom: 'mwo meogeulkkayo' },
+        { id: 'ko3-any-plans', en: 'do you have any plans?', th: '계획이 있어요?', rom: 'gyehoegi isseoyo' },
+        { id: 'ko3-not-decided', en: "I haven't decided yet", th: '아직 안 정했어요', rom: 'ajik an jeonghaesseoyo' },
+      ],
+    },
+    {
+      key: 'ever', level: 'A2', title: 'Unit 41 · Have you ever?',
       items: [
         { id: 'ko2-been-q', en: 'have you ever been to Jeju?', th: '제주도에 가 본 적 있어요?', rom: 'jejudoe ga bon jeok isseoyo',
           note: [{ en: 'a bon jeok isseoyo: there is a time when I tried it, I have done it.' }] },
@@ -661,7 +802,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'can-know-how', level: 'A2', title: 'Unit 35 · Can, know how',
+      key: 'can-know-how', level: 'A2', title: 'Unit 42 · Can, know how',
       items: [
         { id: 'ko2-know-how-swim', en: 'I know how to swim', th: '수영할 줄 알아요', rom: 'suyeonghal jul arayo',
           note: [{ en: 'l jul arayo: know how to. l jul mollayo: do not know how to.' }] },
@@ -678,7 +819,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'must-should', level: 'A2', title: 'Unit 36 · Must, should, no need',
+      key: 'must-should', level: 'A2', title: 'Unit 43 · Must, should, no need',
       items: [
         { id: 'ko2-must-go', en: 'I have to go', th: '가야 해요', rom: 'gaya haeyo',
           note: [{ en: 'a ya haeyo, or eo ya haeyo: must, have to.' }] },
@@ -695,7 +836,26 @@ window.COURSE = {
       ],
     },
     {
-      key: 'counters', level: 'A2', title: 'Unit 37 · Counting things',
+      key: 'states', level: 'A2', title: 'Unit 44 · Is open, is sitting, does not',
+      items: [
+        { id: 'ko3-door-open', en: 'the door is open', th: '문이 열려 있어요', rom: 'muni yeollyeo isseoyo',
+          note: [{ en: '-a/eo isseoyo: a state that stays after something happened. The door was opened and is still open.' }] },
+        { id: 'ko3-window-closed', en: 'the window is shut', th: '창문이 닫혀 있어요', rom: 'changmuni dachyeo isseoyo' },
+        { id: 'ko3-light-on', en: 'the light is on', th: '불이 켜져 있어요', rom: 'buri kyeojyeo isseoyo' },
+        { id: 'ko3-phone-off', en: 'my phone is off', th: '휴대폰이 꺼져 있어요', rom: 'hyudaeponi kkeojyeo isseoyo' },
+        { id: 'ko3-sitting', en: "he's sitting on the chair", th: '의자에 앉아 있어요', rom: 'uijae anja isseoyo' },
+        { id: 'ko3-standing', en: "someone's standing there", th: '누가 서 있어요', rom: 'nuga seo isseoyo' },
+        { id: 'ko3-what-written', en: 'what does it say here?', th: '여기 뭐라고 쓰여 있어요?', rom: 'yeogi mworago sseuyeo isseoyo' },
+        { id: 'ko3-dont-eat-meat', en: "I don't eat meat", th: '고기를 먹지 않아요', rom: 'gogireul meokji anayo',
+          note: [{ en: '-ji anayo: the long way to say not. It means the same as an, and sounds a little more careful.' }] },
+        { id: 'ko3-not-expensive', en: "it isn't very expensive", th: '별로 비싸지 않아요', rom: 'byeollo bissaji anayo' },
+        { id: 'ko3-child-wants', en: 'the child wants to sleep', th: '아이가 자고 싶어해요', rom: 'aiga jago sipeohaeyo',
+          note: [{ en: '-go sipeohaeyo: he or she wants to. Use -go sipeoyo only for yourself or to ask you.' }] },
+        { id: 'ko3-sibling-wants', en: 'my brother wants to go', th: '동생이 가고 싶어해요', rom: 'dongsaengi gago sipeohaeyo' },
+      ],
+    },
+    {
+      key: 'counters', level: 'A2', title: 'Unit 45 · Counting things',
       items: [
         { id: 'ko2-cups', en: 'two cups of coffee', th: '커피 두 잔', rom: 'keopi du jan' },
         { id: 'ko2-bottles', en: 'a bottle of water', th: '물 한 병', rom: 'mul han byeong' },
@@ -712,7 +872,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'connectors', level: 'A2', title: 'Unit 38 · But, because, so, if',
+      key: 'connectors', level: 'A2', title: 'Unit 46 · But, because, so, if',
       items: [
         { id: 'ko2-but', en: "it's delicious, but expensive", th: '맛있지만 비싸요', rom: 'masitjiman bissayo',
           note: [{ en: 'jiman on the end of a verb: but.' }] },
@@ -730,7 +890,47 @@ window.COURSE = {
       ],
     },
     {
-      key: 'opinions', level: 'A2', title: 'Unit 39 · Opinions and guesses',
+      key: 'before-after', level: 'A2', title: 'Unit 47 · Before, after, while',
+      items: [
+        { id: 'ko3-before-sleep', en: 'before I sleep', th: '자기 전에', rom: 'jagi jeone',
+          note: [{ en: '-gi jeone: before doing. Noun plus jeone also works: sigan jeone.' }] },
+        { id: 'ko3-wash-before', en: 'wash your hands before eating', th: '먹기 전에 손을 씻으세요', rom: 'meokgi jeone soneul ssiseuseyo' },
+        { id: 'ko3-after-eating', en: 'after eating', th: '밥을 먹은 후에', rom: 'babeul meogeun hue',
+          note: [{ en: '-(eu)n hue: after doing. -(eu)n dwie means the same.' }] },
+        { id: 'ko3-after-work', en: 'after work', th: '퇴근한 후에', rom: 'toegeunhan hue' },
+        { id: 'ko3-and-then', en: 'I do my homework and then rest', th: '숙제를 하고 나서 쉬어요', rom: 'sukjereul hago naseo swieoyo',
+          note: [{ en: '-go naseo: and then, once that is finished.' }] },
+        { id: 'ko3-while-music', en: 'while listening to music', th: '음악을 들으면서', rom: 'eumageul deureumyeonseo',
+          note: [{ en: '-(eu)myeonseo: while, doing two things at once. Same person does both.' }] },
+        { id: 'ko3-while-walk', en: 'I talk on the phone while walking', th: '걸으면서 전화해요', rom: 'georeumyeonseo jeonhwahaeyo' },
+        { id: 'ko3-during-break', en: 'during the vacation', th: '방학 동안', rom: 'banghak dongan',
+          note: [{ en: 'dongan: for, during, a stretch of time.' }] },
+        { id: 'ko3-while-korea', en: 'while I am in Korea', th: '한국에 있는 동안', rom: 'hanguge inneun dongan' },
+        { id: 'ko3-when-uni', en: 'when I was at university', th: '대학교 때', rom: 'daehakgyo ttae',
+          note: [{ en: 'Noun plus ttae, or a verb plus -(eu)l ttae: when.' }] },
+        { id: 'ko3-when-time', en: 'when you have time', th: '시간이 있을 때', rom: 'sigani isseul ttae' },
+      ],
+    },
+    {
+      key: 'background', level: 'A2', title: 'Unit 48 · Setting the scene: -neunde',
+      items: [
+        { id: 'ko3-rain-umbrella', en: "it's raining; do you have an umbrella?", th: '비가 오는데 우산 있어요?', rom: 'biga oneunde usan isseoyo',
+          note: [{ en: '-neunde (-(eu)nde after describing words) sets the scene before the main point. It can also mean but.' }] },
+        { id: 'ko3-hungry-eat', en: "I'm hungry, so shall we eat?", th: '배고픈데 밥 먹을까요?', rom: 'baegopeunde bap meogeulkkayo' },
+        { id: 'ko3-busy-today', en: "I'm busy today, though...", th: '오늘은 좀 바쁜데요', rom: 'oneureun jom bappeundeyo',
+          note: [{ en: 'Ending a sentence in -neundeyo leaves it open, a soft way to hint or say no.' }] },
+        { id: 'ko3-this-is-good', en: 'oh, this is good', th: '이거 좋은데요', rom: 'igeo joeundeyo' },
+        { id: 'ko3-want-no-time', en: 'I want to go, but I have no time', th: '가고 싶은데 시간이 없어요', rom: 'gago sipeunde sigani eopseoyo' },
+        { id: 'ko3-went-closed', en: 'I went yesterday, but it was closed', th: '어제 갔는데 문을 닫았어요', rom: 'eoje ganneunde muneul dadasseoyo' },
+        { id: 'ko3-tasty-pricey', en: "it's tasty, but a bit expensive", th: '맛있는데 좀 비싸요', rom: 'masinneunde jom bissayo' },
+        { id: 'ko3-excuse-lost', en: "excuse me, I'm lost...", th: '저기요, 길을 잃었는데요', rom: 'jeogiyo, gireul ireonneundeyo' },
+        { id: 'ko3-by-the-way', en: 'by the way; but (quick talk)', th: '근데', rom: 'geunde',
+          note: [{ en: 'Short for geureonde, in everyday speech.' }] },
+        { id: 'ko3-have-time', en: 'I do have time tomorrow', th: '내일은 시간 있는데요', rom: 'naeireun sigan inneundeyo' },
+      ],
+    },
+    {
+      key: 'opinions', level: 'A2', title: 'Unit 49 · Opinions and guesses',
       items: [
         { id: 'ko2-i-think-good', en: 'I think it is good', th: '좋은 것 같아요', rom: 'joeun geot gatayo',
           note: [{ en: 'geot gatayo, it seems: Koreans soften almost every opinion with it.' }] },
@@ -746,7 +946,26 @@ window.COURSE = {
       ],
     },
     {
-      key: 'honorifics', level: 'A2', title: 'Unit 40 · Speaking up: honorifics',
+      key: 'become', level: 'A2', title: 'Unit 50 · Getting colder, came to know',
+      items: [
+        { id: 'ko3-got-cold', en: 'it got cold', th: '날씨가 추워졌어요', rom: 'nalssiga chuwojyeosseoyo',
+          note: [{ en: '-a/eojida on a describing word: to become, to get. chupda, cold, becomes chuwojida.' }] },
+        { id: 'ko3-got-busy', en: "I've got much busier", th: '많이 바빠졌어요', rom: 'mani bappajyeosseoyo' },
+        { id: 'ko3-got-better', en: 'your Korean has got better', th: '한국어 실력이 좋아졌어요', rom: 'hangugeo sillyeogi joajyeosseoyo' },
+        { id: 'ko3-getting-hot', en: "it's getting hotter and hotter", th: '점점 더워져요', rom: 'jeomjeom deowojyeoyo' },
+        { id: 'ko3-came-to-live', en: 'I ended up living in Seoul', th: '서울에서 살게 됐어요', rom: 'seoureseo salge dwaesseoyo',
+          note: [{ en: '-ge doeda: to come to, to end up. Something changed, often not by your own choice.' }] },
+        { id: 'ko3-came-to-know', en: 'I came to know; I found out', th: '알게 됐어요', rom: 'alge dwaesseoyo' },
+        { id: 'ko3-came-to-like', en: 'I came to like it', th: '좋아하게 됐어요', rom: 'joahage dwaesseoyo' },
+        { id: 'ko3-became-doctor', en: 'she became a doctor', th: '의사가 됐어요', rom: 'uisaga dwaesseoyo',
+          note: [{ en: 'Noun plus i/ga doeda: to become.' }] },
+        { id: 'ko3-started-rain', en: 'it started to rain', th: '비가 오기 시작했어요', rom: 'biga ogi sijakaesseoyo',
+          note: [{ en: '-gi sijakada: to start doing.' }] },
+        { id: 'ko3-grew-tall', en: 'he grew tall', th: '키가 컸어요', rom: 'kiga keosseoyo' },
+      ],
+    },
+    {
+      key: 'honorifics', level: 'A2', title: 'Unit 51 · Speaking up: honorifics',
       items: [
         { id: 'ko2-grandma-eating', en: 'grandmother is eating (honorific)', th: '할머니께서 드세요', rom: 'halmeonikkeseo deuseyo',
           note: [{ en: 'For older people Korean changes the verb itself: eat becomes deusida, sleep becomes jumusida.' }] },
@@ -763,7 +982,28 @@ window.COURSE = {
       ],
     },
     {
-      key: 'describe-people', level: 'A2', title: 'Unit 41 · Describing people',
+      key: 'casual', level: 'A2', title: 'Unit 52 · Talking to friends: casual speech',
+      items: [
+        { id: 'ko3-hi-casual', en: 'hi; bye (to a friend)', th: '안녕', rom: 'annyeong',
+          note: [{ en: 'Casual speech, banmal: drop the yo. Use it only with close friends, children, or when someone offers.' }] },
+        { id: 'ko3-doing-well-c', en: 'have you been well?', th: '잘 지냈어?', rom: 'jal jinaesseo' },
+        { id: 'ko3-what-doing-c', en: 'what are you doing?', th: '뭐 해?', rom: 'mwo hae' },
+        { id: 'ko3-ate-c', en: 'did you eat?', th: '밥 먹었어?', rom: 'bap meogeosseo',
+          note: [{ en: 'A common hello between friends.' }] },
+        { id: 'ko3-yeah', en: 'yeah', th: '응', rom: 'eung',
+          note: [{ en: 'Casual yes. Casual no is ani.' }] },
+        { id: 'ko3-hungry-c', en: "I'm hungry", th: '배고파', rom: 'baegopa' },
+        { id: 'ko3-sorry-c', en: 'sorry', th: '미안해', rom: 'mianhae' },
+        { id: 'ko3-fine-c', en: "it's fine; I'm okay", th: '괜찮아', rom: 'gwaenchana' },
+        { id: 'ko3-i-you', en: 'I, you (casual)', th: '나, 너', rom: 'na, neo',
+          note: [{ en: 'jeo becomes na, and je becomes nae. To friends, neo is you; still, names are used more.' }] },
+        { id: 'ko3-drop-formal', en: 'shall we talk casually?', th: '말 놓아도 돼요?', rom: 'mal noado dwaeyo',
+          note: [{ en: 'Asking to drop the polite ending. Wait for the older person to offer.' }] },
+        { id: 'ko3-see-you-c', en: 'see you tomorrow', th: '내일 봐', rom: 'naeil bwa' },
+      ],
+    },
+    {
+      key: 'describe-people', level: 'A2', title: 'Unit 53 · Describing people',
       items: [
         { id: 'ko2-tall', en: "he's tall", th: '키가 커요', rom: 'kiga keoyo', note: [{ en: 'Literally, his height is big.' }] },
         { id: 'ko2-short', en: "she's short", th: '키가 작아요', rom: 'kiga jagayo' },
@@ -778,7 +1018,28 @@ window.COURSE = {
       ],
     },
     {
-      key: 'describe-places', level: 'A2', title: 'Unit 42 · Describing places',
+      key: 'modifiers', level: 'A2', title: 'Unit 54 · The food I like: describing with verbs',
+      items: [
+        { id: 'ko3-food-i-like', en: 'the food I like', th: '제가 좋아하는 음식', rom: 'jega joahaneun eumsik',
+          note: [{ en: 'A verb ending in -neun goes before a noun to describe it: the food (that) I like.' }] },
+        { id: 'ko3-movie-saw', en: 'the movie I saw yesterday', th: '어제 본 영화', rom: 'eoje bon yeonghwa',
+          note: [{ en: 'Past: -(eu)n. bon yeonghwa, the movie I saw.' }] },
+        { id: 'ko3-place-will-go', en: "the place we'll go tomorrow", th: '내일 갈 곳', rom: 'naeil gal got',
+          note: [{ en: 'Future: -(eu)l. gal got, a place to go.' }] },
+        { id: 'ko3-tall-person', en: 'a tall person', th: '키가 큰 사람', rom: 'kiga keun saram',
+          note: [{ en: 'Describing words use -(eu)n: keuda, tall, becomes keun.' }] },
+        { id: 'ko3-tasty-coffee', en: 'good coffee', th: '맛있는 커피', rom: 'masinneun keopi',
+          note: [{ en: 'Words ending in itda or eopda use -neun.' }] },
+        { id: 'ko3-fun-book', en: 'an interesting book', th: '재미있는 책', rom: 'jaemiinneun chaek' },
+        { id: 'ko3-teacher-who', en: 'the teacher who teaches Korean', th: '한국어를 가르치는 선생님', rom: 'hangugeoreul gareuchineun seonsaengnim' },
+        { id: 'ko3-my-neighbourhood', en: 'the neighbourhood where I live', th: '제가 사는 동네', rom: 'jega saneun dongne' },
+        { id: 'ko3-friend-met', en: 'the friend I met last week', th: '지난주에 만난 친구', rom: 'jinanjue mannan chingu' },
+        { id: 'ko3-something-eat', en: 'is there anything to eat?', th: '먹을 거 있어요?', rom: 'meogeul geo isseoyo' },
+        { id: 'ko3-pretty-clothes', en: 'pretty clothes', th: '예쁜 옷', rom: 'yeppeun ot' },
+      ],
+    },
+    {
+      key: 'describe-places', level: 'A2', title: 'Unit 55 · Describing places',
       items: [
         { id: 'ko2-crowded', en: "it's crowded", th: '사람이 많아요', rom: 'sarami manayo' },
         { id: 'ko2-quiet', en: "it's quiet", th: '조용해요', rom: 'joyonghaeyo' },
@@ -794,7 +1055,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'routine', level: 'A2', title: 'Unit 43 · Daily routine',
+      key: 'routine', level: 'A2', title: 'Unit 56 · Daily routine',
       items: [
         { id: 'ko2-wake', en: 'I get up at seven', th: '일곱 시에 일어나요', rom: 'ilgop sie ireonayo' },
         { id: 'ko2-wash', en: 'I take a shower', th: '샤워해요', rom: 'syawohaeyo' },
@@ -810,7 +1071,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'work', level: 'A2', title: 'Unit 44 · Work',
+      key: 'work', level: 'A2', title: 'Unit 57 · Work',
       items: [
         { id: 'ko2-company', en: 'I work at a company', th: '회사에 다녀요', rom: 'hoesae danyeoyo' },
         { id: 'ko2-office', en: 'office', th: '사무실', rom: 'samusil' },
@@ -827,7 +1088,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'study', level: 'A2', title: 'Unit 45 · Studying Korean',
+      key: 'study', level: 'A2', title: 'Unit 58 · Studying Korean',
       items: [
         { id: 'ko2-learning-ko', en: "I'm learning Korean", th: '한국어를 배우고 있어요', rom: 'hangugeoreul baeugo isseoyo' },
         { id: 'ko2-difficult-ko', en: 'Korean is difficult', th: '한국어가 어려워요', rom: 'hangugeoga eoryeowoyo' },
@@ -843,7 +1104,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'weekend', level: 'A2', title: 'Unit 46 · Plans and the weekend',
+      key: 'weekend', level: 'A2', title: 'Unit 59 · Plans and the weekend',
       items: [
         { id: 'ko2-weekend-plans', en: 'what are your plans for the weekend?', th: '주말에 뭐 할 거예요?', rom: 'jumare mwo hal geoyeyo' },
         { id: 'ko2-hiking', en: "I'm going hiking", th: '등산 갈 거예요', rom: 'deungsan gal geoyeyo',
@@ -860,7 +1121,25 @@ window.COURSE = {
       ],
     },
     {
-      key: 'doctor', level: 'A2', title: 'Unit 47 · The body and the doctor',
+      key: 'travel', level: 'A2', title: 'Unit 60 · Travel and sightseeing',
+      items: [
+        { id: 'ko3-trip', en: 'a trip; to travel', th: '여행', rom: 'yeohaeng' },
+        { id: 'ko3-go-trip', en: "I'm going on a trip", th: '여행을 가요', rom: 'yeohaengeul gayo' },
+        { id: 'ko3-jeju', en: 'Jeju Island', th: '제주도', rom: 'jejudo' },
+        { id: 'ko3-train-ticket', en: 'train ticket', th: '기차표', rom: 'gichapyo' },
+        { id: 'ko3-return-ticket', en: 'a return ticket, please', th: '왕복으로 주세요', rom: 'wangbogeuro juseyo',
+          note: [{ en: 'wangbok: there and back. pyeondo: one way.' }] },
+        { id: 'ko3-booked', en: 'I booked the train', th: '기차를 예약했어요', rom: 'gichareul yeyakaesseoyo' },
+        { id: 'ko3-take-photo', en: 'could you take a photo?', th: '사진 좀 찍어 주세요', rom: 'sajin jom jjigeo juseyo' },
+        { id: 'ko3-photo-ok', en: 'may I take photos here?', th: '여기서 사진 찍어도 돼요?', rom: 'yeogiseo sajin jjigeodo dwaeyo' },
+        { id: 'ko3-entry-fee', en: 'how much is the entrance fee?', th: '입장료가 얼마예요?', rom: 'ipjangnyoga eolmayeyo' },
+        { id: 'ko3-sea', en: 'the sea', th: '바다', rom: 'bada' },
+        { id: 'ko3-climb', en: "we're climbing the mountain", th: '산에 올라가요', rom: 'sane ollagayo' },
+        { id: 'ko3-view-good', en: 'the view is beautiful', th: '경치가 좋아요', rom: 'gyeongchiga joayo' },
+      ],
+    },
+    {
+      key: 'doctor', level: 'A2', title: 'Unit 61 · The body and the doctor',
       items: [
         { id: 'ko2-head-eyes', en: 'head, eyes, nose, mouth', th: '머리, 눈, 코, 입', rom: 'meori, nun, ko, ip' },
         { id: 'ko2-arm-leg', en: 'arm, leg, foot, hand', th: '팔, 다리, 발, 손', rom: 'pal, dari, bal, son' },
@@ -876,7 +1155,26 @@ window.COURSE = {
       ],
     },
     {
-      key: 'housing', level: 'A2', title: 'Unit 48 · Housing and renting',
+      key: 'emergencies', level: 'A2', title: 'Unit 62 · Emergencies and lost things',
+      items: [
+        { id: 'ko3-save-me', en: 'help! (save me)', th: '살려 주세요!', rom: 'sallyeo juseyo' },
+        { id: 'ko3-police', en: 'police', th: '경찰', rom: 'gyeongchal' },
+        { id: 'ko3-call-police', en: 'please call the police', th: '경찰을 불러 주세요', rom: 'gyeongchareul bulleo juseyo' },
+        { id: 'ko3-ambulance', en: 'ambulance', th: '구급차', rom: 'gugeupcha' },
+        { id: 'ko3-call-119', en: 'call 119 (fire and ambulance)', th: '119에 전화하세요', rom: 'irilgue jeonhwahaseyo',
+          note: [{ en: '112 is the police. 1330 is the tourist helpline, in English.' }] },
+        { id: 'ko3-fire', en: 'fire!', th: '불이야!', rom: 'buriya' },
+        { id: 'ko3-accident', en: "there's been an accident", th: '사고가 났어요', rom: 'sagoga nasseoyo' },
+        { id: 'ko3-bag-stolen', en: 'my bag was stolen', th: '가방을 도둑맞았어요', rom: 'gabangeul dodungmajasseoyo' },
+        { id: 'ko3-lost-found', en: 'lost and found', th: '분실물 센터', rom: 'bunsilmul senteo' },
+        { id: 'ko3-left-phone', en: 'I left my phone on the bus', th: '버스에 휴대폰을 두고 내렸어요', rom: 'beoseue hyudaeponeul dugo naeryeosseoyo' },
+        { id: 'ko3-embassy', en: 'embassy', th: '대사관', rom: 'daesagwan' },
+        { id: 'ko3-dangerous', en: "it's dangerous", th: '위험해요', rom: 'wiheomhaeyo' },
+        { id: 'ko3-careful', en: 'watch out!', th: '조심해요!', rom: 'josimhaeyo' },
+      ],
+    },
+    {
+      key: 'housing', level: 'A2', title: 'Unit 63 · Housing and renting',
       items: [
         { id: 'ko2-apartment', en: 'apartment', th: '아파트', rom: 'apateu' },
         { id: 'ko2-studio', en: 'a studio flat (one room)', th: '원룸', rom: 'wollum' },
@@ -893,7 +1191,25 @@ window.COURSE = {
       ],
     },
     {
-      key: 'calls', level: 'A2', title: 'Unit 49 · Calls and messages',
+      key: 'errands', level: 'A2', title: 'Unit 64 · Bank, post office, hair salon',
+      items: [
+        { id: 'ko3-bank', en: 'I have to go to the bank', th: '은행에 가야 돼요', rom: 'eunhaenge gaya dwaeyo' },
+        { id: 'ko3-open-account', en: "I'd like to open an account", th: '통장을 만들고 싶어요', rom: 'tongjangeul mandeulgo sipeoyo' },
+        { id: 'ko3-exchange', en: "I'd like to change money", th: '환전하고 싶어요', rom: 'hwanjeonhago sipeoyo' },
+        { id: 'ko3-take-number', en: 'please take a number', th: '번호표를 뽑으세요', rom: 'beonhopyoreul ppobeuseyo' },
+        { id: 'ko3-id-card', en: 'ID; identification', th: '신분증', rom: 'sinbunjeung',
+          note: [{ en: 'For foreigners, the passport or the residence card.' }] },
+        { id: 'ko3-post-office', en: 'post office', th: '우체국', rom: 'ucheguk' },
+        { id: 'ko3-send-parcel', en: "I'd like to send a parcel", th: '소포를 보내고 싶어요', rom: 'soporeul bonaego sipeoyo' },
+        { id: 'ko3-how-long-us', en: 'how long does it take to America?', th: '미국까지 얼마나 걸려요?', rom: 'migukkaji eolmana geollyeoyo' },
+        { id: 'ko3-hair-salon', en: 'hair salon', th: '미용실', rom: 'miyongsil' },
+        { id: 'ko3-cut-hair', en: "I'd like a haircut", th: '머리를 자르고 싶어요', rom: 'meorireul jareugo sipeoyo' },
+        { id: 'ko3-just-a-little', en: 'just a little off, please', th: '조금만 잘라 주세요', rom: 'jogeumman jalla juseyo' },
+        { id: 'ko3-dry-cleaner', en: 'dry cleaner', th: '세탁소', rom: 'setakso' },
+      ],
+    },
+    {
+      key: 'calls', level: 'A2', title: 'Unit 65 · Calls and messages',
       items: [
         { id: 'ko2-who-calling', en: 'who is calling, please?', th: '누구세요?', rom: 'nuguseyo' },
         { id: 'ko2-this-is', en: 'this is Matt speaking', th: '매트인데요', rom: 'maeteuindeyo' },
@@ -909,7 +1225,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'invitations', level: 'A2', title: 'Unit 50 · Invitations and saying no',
+      key: 'invitations', level: 'A2', title: 'Unit 66 · Invitations and saying no',
       items: [
         { id: 'ko2-want-to-come', en: 'do you want to come with us?', th: '같이 갈래요?', rom: 'gachi gallaeyo' },
         { id: 'ko2-love-to', en: "I'd love to", th: '좋아요, 갈게요', rom: 'joayo, galgeyo' },
@@ -926,7 +1242,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'past', level: 'A2', title: 'Unit 51 · Last week, ago, since',
+      key: 'past', level: 'A2', title: 'Unit 67 · Last week, ago, since',
       items: [
         { id: 'ko2-last-week', en: 'last week', th: '지난주', rom: 'jinanju' },
         { id: 'ko2-last-year', en: 'last year', th: '작년', rom: 'jangnyeon' },
@@ -941,7 +1257,7 @@ window.COURSE = {
       ],
     },
     {
-      key: 'story', level: 'A2', title: 'Unit 52 · Telling a story',
+      key: 'story', level: 'A2', title: 'Unit 68 · Telling a story',
       items: [
         { id: 'ko2-first', en: 'first', th: '먼저', rom: 'meonjeo' },
         { id: 'ko2-then', en: 'after that', th: '그다음에', rom: 'geudaeume' },

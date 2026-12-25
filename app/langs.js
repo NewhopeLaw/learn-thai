@@ -68,7 +68,7 @@ window.LANGS = {
     code: 'ko', name: 'Korean', native: '한국어', glyph: '한', speech: 'ko-KR',
     title: 'Learn Korean',
     tagline: 'Hangul through words, then a full course by ear.',
-    about: 'Hangul in twelve lessons, spelling practice, 52 units of everyday Korean (A1 and A2), a spoken conversation for each, and listening practice.',
+    about: 'Hangul in twelve lessons, spelling practice, 68 units of everyday Korean (A1 and A2), a spoken conversation for each, and listening practice.',
     store: 'learn-ko',
     files: ['packs/ko/course.js', 'packs/ko/dialogues.js', 'packs/ko/drills.js', 'packs/ko/sounds.js', 'packs/ko/letters.js',
       'packs/ko/jamo.js', 'packs/ko/hangul.js', 'packs/ko/sound-changes.js', 'packs/ko/spell.js', 'packs/ko/audio-manifest.js'],
