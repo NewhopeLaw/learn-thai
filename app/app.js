@@ -3505,7 +3505,7 @@
   // the app calls, each optional: render(), to fill in its screens whenever the tabs are drawn, and
   // introLetter() / recallLetter(), which replace a letter's flashcards and return true for the ones they handled.
   const practice = window.PRACTICE ? window.PRACTICE({
-    $, h, S, ui, store, save, dayKey, DAY, step, stage, ask, en, wait, waitNext, clearDrill, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
+    $, h, S, L, PAUSE, hideLyric, ui, store, save, dayKey, DAY, step, stage, ask, en, wait, waitNext, clearDrill, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
     commit, tally, tallyOf, need, stored: id => store.items[id], rand, weighted, shuffle,
     pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
     LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL, toneCase, toneOption, showWordReveal,
