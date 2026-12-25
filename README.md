@@ -67,6 +67,7 @@ app/tones.js      tone from spelling: the rules, the chart, tone and sound contr
 app/drills.js     new sentences for the listening drill  ← add sets here
 app/app.js        player, scheduling, speech, drills
 app/trace.js      the tracing pad, for any script: draws strokes and checks them (tools/check_trace.js)
+app/levels.js     the Levels course, for any script: parts, characters, words, typed reviews (tools/check_levels.js)
 app/style.css
 hangul/           Hangul through words: the Korean alphabet in 12 lessons (data: packs/ko/hangul.js,
                   checked by tools/check_hangul.js)
@@ -75,7 +76,8 @@ packs/zh/         Chinese (Mandarin): course.js (125 units, A1–B2), dialogues.
                   sentences), tones.js (Mandarin tones and tricky sounds), characters.js (HSK 1–5),
                   write.js (characters traced part by part, then written from memory) and strokes.js
                   (their strokes, made by tools/build_zh_strokes.py);
-                  checked by tools/check_zh.js
+                  checked by tools/check_zh.js. Levels: levels.js (what is in each level, pinyin
+                  checking), stories.js (memory stories, written for this site), parts.js (made with strokes.js)
 ```
 
 GitHub Pages serves everything from `main`, so pushing a change publishes it.
