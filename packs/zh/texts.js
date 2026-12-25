@@ -1,0 +1,210 @@
+// Short texts to read in Chinese (Characters › Read › Short texts): signs, menus, messages and stories,
+// A1 to B2. Same format as app/texts.js:
+//   { key, level, title, kind, lines: [[Chinese, pinyin, English], …],
+//     questions: [[question, right answer, wrong, wrong], …] }
+// The answers are shuffled when shown. A text's key holds the learner's result: never change one.
+window.TEXTS = [
+  // ---------------------------------------------------------------- A1
+  { key: 'signs', level: 'A1', title: 'Signs in the station', kind: 'Signs', lines: [
+    ['入口', 'rùkǒu', 'Entrance'],
+    ['出口', 'chūkǒu', 'Exit'],
+    ['洗手间', 'xǐshǒujiān', 'Toilets'],
+    ['请勿吸烟', 'qǐng wù xīyān', 'No smoking'],
+    ['售票处 早上七点到晚上十点', 'shòupiàochù, zǎoshang qī diǎn dào wǎnshang shí diǎn', 'Ticket office, 7 a.m. to 10 p.m.'],
+  ], questions: [
+    ['Which sign shows the way out?', '出口', '入口', '洗手间'],
+    ['What does 请勿吸烟 tell you?', 'You must not smoke', 'You can smoke here', 'Smoking room'],
+    ['When does the ticket office close?', 'At 10 p.m.', 'At 7 p.m.', 'At 7 a.m.'],
+  ] },
+  { key: 'menu', level: 'A1', title: 'A noodle shop menu', kind: 'A menu', lines: [
+    ['牛肉面 二十八块', 'niúròu miàn, èrshíbā kuài', 'Beef noodles, 28 yuan'],
+    ['鸡蛋炒饭 十八块', 'jīdàn chǎofàn, shíbā kuài', 'Egg fried rice, 18 yuan'],
+    ['饺子 一份十五个 二十块', 'jiǎozi, yí fèn shíwǔ ge, èrshí kuài', 'Dumplings, 15 a plate, 20 yuan'],
+    ['加一个鸡蛋 两块', 'jiā yí ge jīdàn, liǎng kuài', 'Add an egg, 2 yuan'],
+    ['绿茶 五块', 'lǜchá, wǔ kuài', 'Green tea, 5 yuan'],
+    ['可乐 六块', 'kělè, liù kuài', 'Cola, 6 yuan'],
+  ], questions: [
+    ['How much are beef noodles with an extra egg?', '30 yuan', '28 yuan', '20 yuan'],
+    ['How many dumplings come on a plate?', '15', '20', '10'],
+    ['You have 25 yuan. What can you buy together?', 'Fried rice and a cola', 'Beef noodles and a tea', 'Dumplings and a cola'],
+  ] },
+  { key: 'hello-note', level: 'A1', title: 'Wang Fang introduces herself', kind: 'An introduction', lines: [
+    ['大家好，我叫王芳。', 'dàjiā hǎo, wǒ jiào Wáng Fāng.', 'Hello everyone, my name is Wang Fang.'],
+    ['我是北京人，今年二十五岁。', 'wǒ shì Běijīng rén, jīnnián èrshíwǔ suì.', "I'm from Beijing, and I'm 25 this year."],
+    ['我家有四口人：爸爸、妈妈、哥哥和我。', 'wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.', 'There are four of us: Dad, Mum, my older brother and me.'],
+    ['我在一家医院工作，我是护士。', 'wǒ zài yì jiā yīyuàn gōngzuò, wǒ shì hùshi.', 'I work at a hospital. I am a nurse.'],
+    ['我喜欢看电影，不喜欢运动。', 'wǒ xǐhuan kàn diànyǐng, bù xǐhuan yùndòng.', "I like watching films. I don't like sport."],
+  ], questions: [
+    ['How old is Wang Fang?', '25', '20', '45'],
+    ['Who is in her family?', 'An older brother', 'A younger sister', 'A younger brother'],
+    ['What is her job?', 'A nurse', 'A doctor', 'A teacher'],
+    ['What does she not like?', 'Sport', 'Films', 'Her job'],
+  ] },
+  { key: 'chat-late', level: 'A1', title: 'Where are you?', kind: 'Chat messages', lines: [
+    ['你到了吗？', 'nǐ dào le ma?', 'Are you there yet?'],
+    ['还没有，下雨了，路上车很多。', 'hái méiyǒu, xià yǔ le, lùshang chē hěn duō.', "Not yet. It's raining and there's a lot of traffic."],
+    ['没关系，我在咖啡店等你。', 'méi guānxi, wǒ zài kāfēidiàn děng nǐ.', "No problem, I'm waiting for you at the coffee shop."],
+    ['好的，还有十分钟。', 'hǎo de, hái yǒu shí fēnzhōng.', 'OK, ten more minutes.'],
+    ['我给你买一杯茶吧？', 'wǒ gěi nǐ mǎi yì bēi chá ba?', 'Shall I buy you a cup of tea?'],
+    ['谢谢！不要太热的。', 'xièxie! búyào tài rè de.', "Thanks! Not too hot."],
+  ], questions: [
+    ['Why is one of them late?', 'Rain and traffic', 'Work', 'They got lost'],
+    ['Where will they meet?', 'At a coffee shop', 'At the station', 'At a restaurant'],
+    ['What will the friend buy?', 'A cup of tea', 'A coffee', 'Nothing'],
+  ] },
+  // ---------------------------------------------------------------- A2
+  { key: 'room-for-rent', level: 'A2', title: 'Room for rent', kind: 'An advertisement', lines: [
+    ['出租：地铁站旁边，一室一厅', 'chūzū: dìtiězhàn pángbiān, yí shì yì tīng', 'For rent: next to the metro, one bedroom and a living room'],
+    ['有空调、冰箱和洗衣机', 'yǒu kōngtiáo, bīngxiāng hé xǐyījī', 'Air-con, fridge and washing machine'],
+    ['每月三千五百元，水电费另付', 'měi yuè sānqiān wǔbǎi yuán, shuǐdiànfèi lìng fù', '3,500 yuan a month, water and electricity paid separately'],
+    ['最少租一年', 'zuì shǎo zū yì nián', 'Minimum one year'],
+    ['不能养宠物', 'bù néng yǎng chǒngwù', 'No pets'],
+    ['有兴趣的话，晚上六点以后给李先生打电话。', 'yǒu xìngqù de huà, wǎnshang liù diǎn yǐhòu gěi Lǐ xiānsheng dǎ diànhuà.', 'If you are interested, call Mr Li after 6 p.m.'],
+  ], questions: [
+    ['What do you pay on top of the rent?', 'Water and electricity', 'The washing machine', 'Nothing'],
+    ['Who could not live here?', 'Someone with a dog', 'Someone who takes the metro', 'Someone staying two years'],
+    ['When should you call?', 'After 6 p.m.', 'Before 6 p.m.', 'In the morning'],
+    ['What is the shortest stay?', 'One year', 'One month', 'Six months'],
+  ] },
+  { key: 'medicine', level: 'A2', title: 'A medicine label', kind: 'A label', lines: [
+    ['感冒药', 'gǎnmào yào', 'Cold medicine'],
+    ['一天三次，一次两片', 'yì tiān sān cì, yí cì liǎng piàn', 'Three times a day, two tablets each time'],
+    ['饭后吃', 'fàn hòu chī', 'Take after meals'],
+    ['吃药以后不要开车', 'chī yào yǐhòu búyào kāichē', 'Do not drive after taking it'],
+    ['小孩儿不能吃', 'xiǎoháir bù néng chī', 'Not for children'],
+    ['三天以后还发烧的话，请去医院。', 'sān tiān yǐhòu hái fāshāo de huà, qǐng qù yīyuàn.', 'If you still have a fever after three days, please go to hospital.'],
+  ], questions: [
+    ['How many tablets a day?', 'Six', 'Three', 'Two'],
+    ['When do you take it?', 'After eating', 'Before eating', 'Before bed'],
+    ['What should you not do after taking it?', 'Drive', 'Eat', 'Sleep'],
+  ] },
+  { key: 'holiday-message', level: 'A2', title: 'A postcard from Guilin', kind: 'A message', lines: [
+    ['小林：', 'Xiǎo Lín:', 'Xiao Lin,'],
+    ['我们昨天晚上到了桂林。', 'wǒmen zuótiān wǎnshang dào le Guìlín.', 'We got to Guilin last night.'],
+    ['这里的山和水都特别漂亮，比照片上的还好看。', 'zhèlǐ de shān hé shuǐ dōu tèbié piàoliang, bǐ zhàopiàn shang de hái hǎokàn.', 'The mountains and rivers here are beautiful, even better than in the photos.'],
+    ['今天我们坐船游了漓江，坐了四个小时。', 'jīntiān wǒmen zuò chuán yóu le Lí Jiāng, zuò le sì ge xiǎoshí.', 'Today we took a boat on the Li River for four hours.'],
+    ['就是天气有点儿热，而且人太多了。', 'jiùshì tiānqì yǒudiǎnr rè, érqiě rén tài duō le.', "The only thing is it's a bit hot, and there are too many people."],
+    ['我们星期六回去，给你带了礼物！', 'wǒmen xīngqīliù huíqu, gěi nǐ dài le lǐwù!', "We're coming back on Saturday, and we've got you a present!"],
+  ], questions: [
+    ['When did they arrive?', 'Last night', 'This morning', 'Last week'],
+    ['What did they do today?', 'Took a boat trip', 'Climbed a mountain', 'Went shopping'],
+    ['What do they not like?', 'The heat and the crowds', 'The food', 'The mountains'],
+    ['When are they going home?', 'Saturday', 'Today', 'In four hours'],
+  ] },
+  { key: 'bad-morning', level: 'A2', title: 'A bad morning', kind: 'A story', lines: [
+    ['今天早上，我的手机没电了，闹钟没响。', 'jīntiān zǎoshang, wǒ de shǒujī méi diàn le, nàozhōng méi xiǎng.', 'This morning my phone ran out of battery, so the alarm didn\'t go off.'],
+    ['我醒的时候已经八点半了。', 'wǒ xǐng de shíhou yǐjīng bā diǎn bàn le.', 'When I woke up it was already half past eight.'],
+    ['我没吃早饭就跑出去了。', 'wǒ méi chī zǎofàn jiù pǎo chūqu le.', 'I ran out without having breakfast.'],
+    ['可是公共汽车刚走，我只好打车。', 'kěshì gōnggòng qìchē gāng zǒu, wǒ zhǐhǎo dǎchē.', 'But the bus had just left, so I had to take a taxi.'],
+    ['到了公司，同事告诉我：今天是星期六！', 'dào le gōngsī, tóngshì gàosu wǒ: jīntiān shì xīngqīliù!', 'When I got to the office, a colleague told me: today is Saturday!'],
+  ], questions: [
+    ['Why did the alarm not go off?', 'The phone battery was dead', 'It was broken', 'They turned it off'],
+    ['How did they get to work?', 'By taxi', 'By bus', 'On foot'],
+    ['What was the surprise?', 'It was Saturday', 'The office was closed for repairs', 'They were early'],
+  ] },
+  // ---------------------------------------------------------------- B1
+  { key: 'neighbor-notice', level: 'B1', title: 'A notice in the lift', kind: 'A notice', lines: [
+    ['各位住户：', 'gèwèi zhùhù:', 'Dear residents,'],
+    ['因为要检查和维修，本楼下星期三上午九点到下午三点停水。', 'yīnwèi yào jiǎnchá hé wéixiū, běn lóu xià xīngqīsān shàngwǔ jiǔ diǎn dào xiàwǔ sān diǎn tíng shuǐ.', 'Because of checks and repairs, the water in this building will be off next Wednesday from 9 a.m. to 3 p.m.'],
+    ['请大家提前准备好用水。', 'qǐng dàjiā tíqián zhǔnbèi hǎo yòng shuǐ.', 'Please get some water ready in advance.'],
+    ['另外，最近有人把垃圾放在楼道里，影响了别人的生活。', 'lìngwài, zuìjìn yǒu rén bǎ lājī fàng zài lóudào lǐ, yǐngxiǎng le biérén de shēnghuó.', 'Also, someone has recently been leaving rubbish in the corridor, which affects other people.'],
+    ['请把垃圾分类以后扔到楼下的垃圾桶里。', 'qǐng bǎ lājī fēnlèi yǐhòu rēng dào lóuxià de lājītǒng lǐ.', 'Please sort your rubbish and put it in the bins downstairs.'],
+    ['如果有问题，请联系物业，谢谢合作！', 'rúguǒ yǒu wèntí, qǐng liánxì wùyè, xièxie hézuò!', 'If you have any questions, please contact building management. Thank you for your cooperation!'],
+  ], questions: [
+    ['Why will the water be off?', 'For checks and repairs', 'To save water', 'Because of the rubbish'],
+    ['How long will the water be off?', 'Six hours', 'All day', 'Three hours'],
+    ['What is the problem with the rubbish?', 'It is left in the corridor', 'The bins are full', 'Nobody sorts it at all'],
+  ] },
+  { key: 'restaurant-review', level: 'B1', title: 'A restaurant review', kind: 'A review', lines: [
+    ['这家四川饭馆是上个月新开的，我和朋友周末去试了试。', 'zhè jiā Sìchuān fànguǎn shì shàng ge yuè xīn kāi de, wǒ hé péngyou zhōumò qù shì le shì.', 'This Sichuan restaurant opened last month. My friend and I tried it at the weekend.'],
+    ['菜的味道很地道，特别是麻婆豆腐，又麻又辣。', 'cài de wèidào hěn dìdao, tèbié shì mápó dòufu, yòu má yòu là.', 'The food tastes authentic, especially the mapo tofu: numbing and spicy.'],
+    ['价格也不贵，两个人才花了一百五。', 'jiàgé yě bú guì, liǎng ge rén cái huā le yìbǎi wǔ.', "It isn't expensive either: two of us spent only 150 yuan."],
+    ['不过服务员太少了，我们等了半个小时才上菜。', 'búguò fúwùyuán tài shǎo le, wǒmen děng le bàn ge xiǎoshí cái shàng cài.', 'But there are too few waiters: we waited half an hour for the food.'],
+    ['而且里面很吵，不适合聊天。', 'érqiě lǐmiàn hěn chǎo, bú shìhé liáotiān.', "And it's very noisy inside, not good for a chat."],
+    ['总的来说，如果你喜欢吃辣的，值得去一次。', 'zǒng de lái shuō, rúguǒ nǐ xǐhuan chī là de, zhíde qù yí cì.', "All in all, if you like spicy food, it's worth a visit."],
+  ], questions: [
+    ['What did the writer like most?', 'The mapo tofu', 'The service', 'The quiet room'],
+    ['What was the problem?', 'Slow service', 'High prices', 'The food was cold'],
+    ['Who would enjoy it most?', 'People who like spicy food', 'People who want a quiet talk', 'People in a hurry'],
+    ['How much did each person spend?', 'About 75 yuan', 'About 150 yuan', 'About 30 yuan'],
+  ] },
+  { key: 'email-boss', level: 'B1', title: 'An email to the manager', kind: 'An email', lines: [
+    ['张经理，您好！', 'Zhāng jīnglǐ, nín hǎo!', 'Dear Manager Zhang,'],
+    ['我昨天晚上开始发烧，今天早上去医院看了病。', 'wǒ zuótiān wǎnshang kāishǐ fāshāo, jīntiān zǎoshang qù yīyuàn kàn le bìng.', 'I started running a fever last night and saw a doctor this morning.'],
+    ['医生说我得了流感，让我在家休息两天。', 'yīshēng shuō wǒ dé le liúgǎn, ràng wǒ zài jiā xiūxi liǎng tiān.', 'The doctor said I have the flu and told me to rest at home for two days.'],
+    ['所以我想请两天病假，星期四回来上班。', 'suǒyǐ wǒ xiǎng qǐng liǎng tiān bìngjià, xīngqīsì huílai shàngbān.', "So I'd like to take two days of sick leave and come back on Thursday."],
+    ['明天的会议，我已经请小王帮我参加了，材料也发给他了。', 'míngtiān de huìyì, wǒ yǐjīng qǐng Xiǎo Wáng bāng wǒ cānjiā le, cáiliào yě fā gěi tā le.', "I've asked Xiao Wang to go to tomorrow's meeting for me, and sent him the papers."],
+    ['给您添麻烦了，谢谢！', 'gěi nín tiān máfan le, xièxie!', "Sorry for the trouble, and thank you!"],
+    ['李明', 'Lǐ Míng', 'Li Ming'],
+  ], questions: [
+    ['Why is Li Ming writing?', 'To ask for sick leave', 'To ask for a holiday', 'To book a meeting'],
+    ['What did the doctor tell him?', 'To rest at home for two days', 'To go back to work', 'To stay in hospital'],
+    ['Who will go to the meeting?', 'Xiao Wang', 'Manager Zhang', 'Li Ming'],
+    ['When will he be back?', 'Thursday', 'Tomorrow', 'Next week'],
+  ] },
+  { key: 'mountain-teacher', level: 'B1', title: 'The teacher in the mountains', kind: 'A story', lines: [
+    ['大学毕业以后，小陈没有留在城市，而是去了一个山村当老师。', 'dàxué bìyè yǐhòu, Xiǎo Chén méiyǒu liú zài chéngshì, ér shì qù le yí ge shāncūn dāng lǎoshī.', "After university, Xiao Chen didn't stay in the city, but went to teach in a mountain village."],
+    ['学校只有二十几个学生，很多孩子的父母都在外地打工。', 'xuéxiào zhǐ yǒu èrshí jǐ ge xuésheng, hěn duō háizi de fùmǔ dōu zài wàidì dǎgōng.', 'The school had just over twenty pupils, and many of their parents worked far away.'],
+    ['刚开始的时候，她觉得生活很不习惯，连上网都很难。', 'gāng kāishǐ de shíhou, tā juéde shēnghuó hěn bù xíguàn, lián shàngwǎng dōu hěn nán.', 'At first she found life hard to get used to: even getting online was difficult.'],
+    ['但是孩子们非常努力，每天早上都走一个小时的山路来上学。', 'dànshì háizimen fēicháng nǔlì, měi tiān zǎoshang dōu zǒu yí ge xiǎoshí de shānlù lái shàngxué.', 'But the children worked very hard, and walked an hour along mountain paths to school every morning.'],
+    ['三年过去了，她的学生有两个考上了县里最好的中学。', 'sān nián guòqu le, tā de xuésheng yǒu liǎng ge kǎo shàng le xiàn lǐ zuì hǎo de zhōngxué.', "Three years later, two of her pupils got into the county's best secondary school."],
+    ['她说，这是她这辈子最骄傲的事。', 'tā shuō, zhè shì tā zhè bèizi zuì jiāo\'ào de shì.', 'She says it is the thing she is proudest of in her life.'],
+  ], questions: [
+    ['Where did Xiao Chen go to work?', 'A mountain village', 'A city school', 'A university'],
+    ['Where were many of the parents?', 'Working far away', 'At the school', 'In the fields'],
+    ['What was hard for her at first?', 'Getting used to the life', 'The pupils were lazy', 'Walking to school'],
+    ['What is she proudest of?', 'Two pupils got into a top school', 'She learnt to farm', 'She went back to the city'],
+  ] },
+  // ---------------------------------------------------------------- B2
+  { key: 'news-heat', level: 'B2', title: 'Record heat in the south', kind: 'A news report', lines: [
+    ['据气象台报道，本周南方多个城市的最高气温超过了四十度，创下了历史纪录。', 'jù qìxiàngtái bàodào, běn zhōu nánfāng duō ge chéngshì de zuì gāo qìwēn chāoguò le sìshí dù, chuàngxià le lìshǐ jìlù.', 'According to the weather service, the top temperature in several southern cities passed 40 degrees this week, setting a record.'],
+    ['由于用电量急剧增加，部分地区出现了停电的情况。', 'yóuyú yòngdiànliàng jíjù zēngjiā, bùfen dìqū chūxiàn le tíngdiàn de qíngkuàng.', 'Because electricity use rose sharply, some areas had power cuts.'],
+    ['医院表示，最近中暑的病人明显增多，其中大部分是老人。', 'yīyuàn biǎoshì, zuìjìn zhòngshǔ de bìngrén míngxiǎn zēngduō, qízhōng dà bùfen shì lǎorén.', 'Hospitals say heatstroke cases have clearly risen recently, most of them elderly people.'],
+    ['专家提醒市民，中午尽量避免外出，多喝水。', 'zhuānjiā tíxǐng shìmín, zhōngwǔ jǐnliàng bìmiǎn wàichū, duō hē shuǐ.', 'Experts remind people to avoid going out at midday where possible and to drink plenty of water.'],
+    ['预计这种天气还会持续一个星期左右。', 'yùjì zhè zhǒng tiānqì hái huì chíxù yí ge xīngqī zuǒyòu.', 'This weather is expected to last about another week.'],
+  ], questions: [
+    ['What caused the power cuts?', 'People used much more electricity', 'A storm', 'Repairs to the network'],
+    ['Who is most affected by heatstroke?', 'Old people', 'Children', 'Outdoor workers'],
+    ['What do experts advise?', 'Stay in at midday and drink water', 'Leave the city', 'Use less air-con'],
+    ['How long will the heat last?', 'About another week', 'Until tomorrow', 'All summer'],
+  ] },
+  { key: 'work-from-home', level: 'B2', title: 'Should everyone work from home?', kind: 'An opinion piece', lines: [
+    ['这几年，越来越多的公司允许员工在家办公。', 'zhè jǐ nián, yuè lái yuè duō de gōngsī yǔnxǔ yuángōng zài jiā bàngōng.', 'In recent years, more and more companies let staff work from home.'],
+    ['支持的人认为，这样不但节省了上下班的时间，而且工作效率更高。', 'zhīchí de rén rènwéi, zhèyàng búdàn jiéshěng le shàngxiàbān de shíjiān, érqiě gōngzuò xiàolǜ gèng gāo.', 'Supporters think it not only saves commuting time but also makes people more productive.'],
+    ['可是反对的人指出，在家很难把工作和生活分开，有的人反而更累了。', 'kěshì fǎnduì de rén zhǐchū, zài jiā hěn nán bǎ gōngzuò hé shēnghuó fēnkāi, yǒu de rén fǎn\'ér gèng lèi le.', 'But opponents point out that at home it is hard to keep work and life apart, and some people end up more tired.'],
+    ['另外，同事之间缺乏交流，年轻人也少了向别人学习的机会。', 'lìngwài, tóngshì zhī jiān quēfá jiāoliú, niánqīng rén yě shǎo le xiàng biérén xuéxí de jīhuì.', 'Also, colleagues talk less, and young people have fewer chances to learn from others.'],
+    ['我觉得最好的办法是两者结合：每周去公司两三天，其余时间在家。', 'wǒ juéde zuì hǎo de bànfǎ shì liǎng zhě jiéhé: měi zhōu qù gōngsī liǎng sān tiān, qíyú shíjiān zài jiā.', 'I think the best way is to combine the two: two or three days a week in the office, and the rest at home.'],
+  ], questions: [
+    ['What do supporters say?', 'It saves time and people work better', 'It is cheaper for companies', 'It makes people less tired'],
+    ['What worry do opponents raise?', 'Work and life get mixed together', 'The internet is too slow', 'Homes are too small'],
+    ['Who loses the most, according to the text?', 'Young people, who learn less from others', 'Managers', 'Older staff'],
+    ['What does the writer suggest?', 'A mix of office and home', 'Always at home', 'Always in the office'],
+  ] },
+  { key: 'deposit-letter', level: 'B2', title: 'A letter about a deposit', kind: 'A formal letter', lines: [
+    ['尊敬的赵先生：', 'zūnjìng de Zhào xiānsheng:', 'Dear Mr Zhao,'],
+    ['我于上月三十日按照合同搬出了您的房子，并已把钥匙交还给您。', 'wǒ yú shàng yuè sānshí rì ànzhào hétong bān chū le nín de fángzi, bìng yǐ bǎ yàoshi jiāohuán gěi nín.', 'On the 30th of last month I moved out of your flat as the contract says, and returned the keys to you.'],
+    ['搬走之前，房间已经打扫干净，家具也没有任何损坏。', 'bān zǒu zhīqián, fángjiān yǐjīng dǎsǎo gānjìng, jiājù yě méiyǒu rènhé sǔnhuài.', 'Before leaving, the flat was cleaned and the furniture was undamaged.'],
+    ['然而，到目前为止，我仍未收到六千元押金。', 'rán\'ér, dào mùqián wéizhǐ, wǒ réng wèi shōudào liùqiān yuán yājīn.', 'However, I have still not received my 6,000 yuan deposit.'],
+    ['根据合同规定，押金应在退房后十天内退还。', 'gēnjù hétong guīdìng, yājīn yīng zài tuìfáng hòu shí tiān nèi tuìhuán.', 'Under the contract, the deposit must be returned within ten days of moving out.'],
+    ['请您尽快处理。如有疑问，欢迎随时与我联系。', 'qǐng nín jǐnkuài chǔlǐ. rú yǒu yíwèn, huānyíng suíshí yǔ wǒ liánxì.', 'Please deal with this as soon as possible. If you have any questions, feel free to contact me at any time.'],
+  ], questions: [
+    ['Why is the writer writing?', 'The deposit has not been returned', 'The flat was damaged', 'The rent went up'],
+    ['What state was the flat left in?', 'Clean, with nothing damaged', 'Dirty', 'With broken furniture'],
+    ['How long does the landlord have to return it?', 'Ten days', 'Thirty days', 'Six days'],
+    ['What tone does the letter have?', 'Polite but firm', 'Angry and rude', 'Friendly and casual'],
+  ] },
+  { key: 'lost-horse', level: 'B2', title: 'The old man who lost his horse', kind: 'A tale', lines: [
+    ['古时候，边境住着一位老人，大家叫他塞翁。', 'gǔ shíhou, biānjìng zhù zhe yí wèi lǎorén, dàjiā jiào tā Sài Wēng.', 'Long ago an old man lived on the border. People called him Sai Weng.'],
+    ['有一天，他的马跑丢了，邻居们都来安慰他，他却说：“谁知道这不是好事呢？”', 'yǒu yì tiān, tā de mǎ pǎo diū le, línjūmen dōu lái ānwèi tā, tā què shuō: “shéi zhīdào zhè bú shì hǎo shì ne?”', 'One day his horse ran away. The neighbours came to comfort him, but he said: "Who knows this isn\'t a good thing?"'],
+    ['几个月后，那匹马竟然带着一匹好马回来了。', 'jǐ ge yuè hòu, nà pǐ mǎ jìngrán dài zhe yì pǐ hǎo mǎ huílai le.', 'A few months later, the horse came back, bringing a fine horse with it.'],
+    ['他的儿子很喜欢骑这匹新马，结果从马上摔下来，把腿摔断了。', 'tā de érzi hěn xǐhuan qí zhè pǐ xīn mǎ, jiéguǒ cóng mǎ shang shuāi xiàlai, bǎ tuǐ shuāi duàn le.', 'His son loved riding the new horse, and fell off and broke his leg.'],
+    ['一年后，发生了战争，年轻人都要去当兵，很多人死在了战场上。', 'yì nián hòu, fāshēng le zhànzhēng, niánqīng rén dōu yào qù dāng bīng, hěn duō rén sǐ zài le zhànchǎng shang.', 'A year later war broke out. Young men had to become soldiers, and many died in battle.'],
+    ['他的儿子因为腿受了伤，不用去打仗，所以保住了性命。', 'tā de érzi yīnwèi tuǐ shòu le shāng, búyòng qù dǎzhàng, suǒyǐ bǎo zhù le xìngmìng.', 'Because of his injured leg, his son did not have to fight, and so his life was saved.'],
+    ['这就是成语“塞翁失马，焉知非福”的来历。', 'zhè jiù shì chéngyǔ “Sài Wēng shī mǎ, yān zhī fēi fú” de láilì.', 'This is where the saying "Sai Weng lost his horse, but who knows it was not luck?" comes from.'],
+  ], questions: [
+    ['How did the old man react when the horse ran away?', 'He said it might be good', 'He was very sad', 'He went to find it'],
+    ['What happened when the horse came back?', 'It brought another horse', 'It was hurt', 'It ran away again'],
+    ['Why did the son not go to war?', 'His leg was injured', 'He was too old', 'He ran away'],
+    ['What does the saying mean?', 'Bad luck can turn out to be good', 'Look after your horse', 'Always listen to old people'],
+  ] },
+];

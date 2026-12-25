@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 global.window = {};
 const dir = path.join(__dirname, '..', 'packs', 'zh');
-for (const f of ['course.js', 'dialogues.js', 'drills.js', 'tones.js', 'characters.js'])
+for (const f of ['course.js', 'dialogues.js', 'drills.js', 'tones.js', 'characters.js', 'texts.js'])
   if (fs.existsSync(path.join(dir, f))) require(path.join(dir, f));
 let bad = 0;
 const fail = (...m) => { bad++; console.log(...m); };
@@ -51,7 +51,15 @@ if (fs.existsSync(hsk)) {
   }
 }
 const n = units.reduce((a, u) => a + u.items.length, 0);
+// Short texts: three fields a line, a right answer and two wrong ones a question, keys unique.
+const textKeys = new Set();
+for (const t of window.TEXTS || []) {
+  if (textKeys.has(t.key)) fail('duplicate text key', t.key); textKeys.add(t.key);
+  if (!['A1', 'A2', 'B1', 'B2'].includes(t.level)) fail('text with a bad level', t.key);
+  for (const l of t.lines) if (l.length !== 3 || l.some(x => !x)) fail('text line needs Chinese, pinyin and English', t.key, l[0]);
+  for (const q of t.questions) if (q.length !== 4 || new Set(q.slice(1)).size !== 3) fail('text question needs 3 different answers', t.key, q[0]);
+}
 console.log(`${units.length} units, ${n} phrases, ${Object.keys(window.DIALOGUES || {}).length} Talk lessons, ` +
-  `${(window.SENTENCES || []).length} sentence sets, ${(window.LETTERS?.groups || []).reduce((a, g) => a + g.items.length, 0)} characters` +
+  `${(window.SENTENCES || []).length} sentence sets, ${(window.TEXTS || []).length} texts, ${(window.LETTERS?.groups || []).reduce((a, g) => a + g.items.length, 0)} characters` +
   (bad ? ` · ${bad} problems` : ' · all good'));
 process.exit(bad ? 1 : 0);
