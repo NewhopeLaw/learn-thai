@@ -1,4 +1,4 @@
-packs/ja/strokes.js, strokes-11-20.js and strokes-21-30.js: stroke shapes for hiragana, katakana and kanji.
+packs/ja/strokes.js and strokes-11-20.js to strokes-71-80.js: stroke shapes for hiragana, katakana and kanji.
 
 Source: @k1low/hanzi-writer-data-jp 0.8.0 (https://github.com/k1LoW/hanzi-writer-data-jp), derived from
 AnimCJK, Copyright 2016-2019 Francois Mizessyn (https://github.com/parsimonhi/animCJK), and Make Me a Hanzi
