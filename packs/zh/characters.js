@@ -2794,6 +2794,606 @@
 聋|lóng|deaf|聋人=lóngrén=deaf person
 窜|cuàn|to flee, to scurry|窜=cuàn=to flee, to scurry|逃窜=táocuàn=to flee
 裕|yù|plentiful|富裕=fùyù=prosperous|充裕=chōngyù=ample`],
+    ['HSK 7–9', 'Part 68', `
+坪|píng|level ground|草坪=cǎopíng=lawn
+穆|mù|solemn|穆斯林=mùsīlín=Muslim|肃穆=sùmù=solemn
+僻|pì|remote|偏僻=piānpì=remote|僻静=pìjìng=secluded
+崖|yá|cliff|悬崖=xuányá=cliff
+衍|yǎn|to spread out|衍生=yǎnshēng=to derive|敷衍=fūyǎn=to do half-heartedly
+痹|bì|numb|麻痹=mábì=paralysis, to numb
+绅|shēn|gentleman|绅士=shēnshì=gentleman
+哑|yǎ|mute, hoarse|哑=yǎ=mute, hoarse|聋哑=lóngyǎ=deaf and mute`],
+    ['HSK 7–9', 'Part 69', `
+盏|zhǎn|small cup; (for lamps)|盏=zhǎn=small cup, for lamps
+揉|róu|to rub, to knead|揉=róu=to rub, to knead
+鲨|shā|shark|鲨鱼=shāyú=shark
+壤|rǎng|soil|土壤=tǔrǎng=soil
+婪|lán|greedy|贪婪=tānlán=greedy
+侈|chǐ|extravagant|奢侈=shēchǐ=luxurious
+峻|jùn|steep; severe|严峻=yánjùn=grim, severe
+舆|yú|the public; carriage|舆论=yúlùn=public opinion`],
+    ['HSK 7–9', 'Part 70', `
+弓|gōng|bow (for arrows)|弓=gōng=bow (for arrows)
+叭|bā|horn (in 喇叭)|喇叭=lǎba=horn, loudspeaker
+喇|lǎ|horn (in 喇叭)|喇叭=lǎba=horn, loudspeaker
+愣|lèng|dazed|愣=lèng=dazed|发愣=fālèng=to stare blankly
+勃|bó|thriving; suddenly|蓬勃=péngbó=vigorous|朝气蓬勃=zhāoqìpéngbó=full of youthful energy
+翁|wēng|old man|富翁=fùwēng=rich man
+崛|jué|to rise abruptly|崛起=juéqǐ=to rise suddenly
+蝇|yíng|fly (insect)|苍蝇=cāngying=fly`],
+    ['HSK 7–9', 'Part 71', `
+搂|lǒu|to hug|搂=lǒu=to hug
+袱|fú|cloth wrapper|包袱=bāofu=bundle, burden
+豁|huō|to break open · also huò, clear, open|豁出去=huōchuqu=to go all out|豁达=huòdá=open-minded
+蕴|yùn|to contain, to hold|蕴藏=yùncáng=to hold in store|底蕴=dǐyùn=inside depth
+锈|xiù|rust|生锈=shēngxiù=to rust|锈=xiù=rust
+畸|jī|abnormal|畸形=jīxíng=deformed, abnormal
+蔽|bì|to cover, to hide|隐蔽=yǐnbì=to hide, hidden
+揪|jiū|to grab|揪=jiū=to grab`],
+    ['HSK 7–9', 'Part 72', `
+锡|xī|tin|锡=xī=tin|无锡=Wúxī=Wuxi (city)
+畔|pàn|bank, side|河畔=hépàn=riverside
+肇|zhào|to cause, to start|肇事=zhàoshì=to cause an accident
+窍|qiào|knack; opening|窍门=qiàomén=knack, trick|诀窍=juéqiào=secret, trick
+诵|sòng|to recite|朗诵=lǎngsòng=to read aloud|背诵=bèisòng=to recite from memory
+拢|lǒng|to gather together|拉拢=lālǒng=to win over|靠拢=kàolǒng=to draw close
+蹭|cèng|to rub against|蹭=cèng=to rub against, to scrounge
+蛙|wā|frog|青蛙=qīngwā=frog`],
+    ['HSK 7–9', 'Part 73', `
+葱|cōng|spring onion|葱=cōng=spring onion|洋葱=yángcōng=onion
+亩|mǔ|mu (a sixth of an acre)|亩=mǔ=mu (a sixth of an acre)
+撬|qiào|to pry open|撬=qiào=to pry open
+屡|lǚ|repeatedly|屡次=lǚcì=repeatedly|屡=lǚ=repeatedly
+倔|jué|stubborn|倔强=juéjiàng=stubborn
+慷|kāng|generous (in 慷慨)|慷慨=kāngkǎi=generous
+绰|chuò|ample; graceful|绰号=chuòhào=nickname|阔绰=kuòchuò=lavish
+唾|tuò|saliva, to spit|唾液=tuòyè=saliva|唾沫=tuòmo=spittle`],
+    ['HSK 7–9', 'Part 74', `
+溅|jiàn|to splash|溅=jiàn=to splash
+叼|diāo|to hold in the mouth|叼=diāo=to hold in the mouth
+磕|kē|to knock against|磕=kē=to knock against|磕头=kētóu=to kowtow
+衅|xìn|quarrel|挑衅=tiǎoxìn=to provoke
+膨|péng|to swell|膨胀=péngzhàng=to expand
+滤|lǜ|to filter|过滤=guòlǜ=to filter|滤=lǜ=to filter
+津|jīn|saliva; ford|津津有味=jīnjīnyǒuwèi=with relish|津贴=jīntiē=allowance
+泊|bó|to moor · also pō, lake|停泊=tíngbó=to anchor|湖泊=húpō=lake`],
+    ['HSK 7–9', 'Part 75', `
+翔|xiáng|to soar|飞翔=fēixiáng=to soar|翱翔=áoxiáng=to soar
+糙|cāo|rough|粗糙=cūcāo=rough, coarse
+焚|fén|to burn|焚烧=fénshāo=to burn|心急如焚=xīnjírúfén=burning with impatience
+掺|chān|to mix in|掺=chān=to mix in
+妄|wàng|absurd, rash|妄想=wàngxiǎng=wishful thinking
+卓|zhuó|outstanding|卓越=zhuóyuè=outstanding
+瀑|pù|waterfall|瀑布=pùbù=waterfall
+鳄|è|crocodile|鳄鱼=èyú=crocodile`],
+    ['HSK 7–9', 'Part 76', `
+辟|pì|to open up|开辟=kāipì=to open up|开天辟地=kāitiānpìdì=since the world began
+痰|tán|phlegm|痰=tán=phlegm
+潇|xiāo|carefree (in 潇洒)|潇洒=xiāosǎ=carefree, natural
+烁|shuò|to sparkle|闪烁=shǎnshuò=to twinkle
+卵|luǎn|egg, ovum|卵=luǎn=egg, ovum|产卵=chǎnluǎn=to lay eggs
+棺|guān|coffin|棺材=guāncai=coffin
+虏|lǔ|captive|俘虏=fúlǔ=captive
+赁|lìn|to rent|租赁=zūlìn=to rent`],
+    ['HSK 7–9', 'Part 77', `
+唠|láo|to chatter (in 唠叨)|唠叨=láodao=to nag
+耸|sǒng|to tower; to shrug|耸立=sǒnglì=to tower|耸肩=sǒngjiān=to shrug
+畜|chù|livestock · also xù, to raise animals|牲畜=shēngchù=livestock|畜牧=xùmù=animal husbandry
+辖|xiá|to govern|管辖=guǎnxiá=to have jurisdiction over
+斑|bān|spot, stripe|斑点=bāndiǎn=spot|斑马=bānmǎ=zebra
+绯|fēi|scarlet|绯闻=fēiwén=sex scandal
+酥|sū|crispy, flaky|酥=sū=crispy, flaky
+拙|zhuō|clumsy|笨拙=bènzhuō=clumsy|拙劣=zhuōliè=clumsy, inferior`],
+    ['HSK 7–9', 'Part 78', `
+譬|pì|example|譬如=pìrú=for example
+韧|rèn|tough but flexible|坚韧=jiānrèn=tough|韧性=rènxìng=toughness
+稽|jī|to examine|滑稽=huájī=comical|稽查=jīchá=to inspect
+谬|miù|absurd, wrong|荒谬=huāngmiù=absurd
+喧|xuān|noisy|喧闹=xuānnào=noisy|喧哗=xuānhuá=uproar
+奠|diàn|to lay (a foundation); to make offerings|奠定=diàndìng=to establish|祭奠=jìdiàn=to hold a memorial ceremony
+沐|mù|to bathe|沐浴=mùyù=to bathe|沐浴露=mùyùlù=shower gel
+寡|guǎ|few; widowed|寡妇=guǎfu=widow|孤陋寡闻=gūlòuguǎwén=ignorant and ill-informed`],
+    ['HSK 7–9', 'Part 79', `
+俭|jiǎn|thrifty|节俭=jiéjiǎn=thrifty|勤俭=qínjiǎn=hardworking and thrifty
+萎|wěi|to wither|萎缩=wěisuō=to wither, to shrink
+墟|xū|ruins|废墟=fèixū=ruins
+仁|rén|benevolent|仁慈=réncí=benevolent|见仁见智=jiànrénjiànzhì=opinions differ
+踹|chuài|to kick|踹=chuài=to kick
+苛|kē|harsh|苛刻=kēkè=harsh
+锯|jù|saw|锯=jù=saw|锯子=jùzi=saw
+蚀|shí|to erode, to eat away|腐蚀=fǔshí=to corrode`],
+    ['HSK 7–9', 'Part 80', `
+垄|lǒng|ridge (in a field)|垄断=lǒngduàn=to monopolize
+赫|hè|grand, striking|显赫=xiǎnhè=illustrious|赫然=hèrán=strikingly
+螺|luó|snail; spiral|螺丝=luósī=screw|螺丝钉=luósīdīng=screw
+酝|yùn|to brew|酝酿=yùnniàng=to brew, to prepare
+拣|jiǎn|to pick out|拣=jiǎn=to pick out
+捍|hàn|to defend|捍卫=hànwèi=to defend
+君|jūn|lord, gentleman|君子=jūnzǐ=man of noble character
+拎|līn|to carry (in the hand)|拎=līn=to carry (in the hand)`],
+    ['HSK 7–9', 'Part 81', `
+驭|yù|to drive, to control|驾驭=jiàyù=to drive, to control
+鸣|míng|to cry (of birds); to sound|共鸣=gòngmíng=resonance|鸣=míng=to cry (of birds)
+扳|bān|to pull|扳=bān=to pull
+丐|gài|beggar|乞丐=qǐgài=beggar
+诧|chà|astonished|诧异=chàyì=astonished|惊诧=jīngchà=amazed
+攒|zǎn|to save up|攒=zǎn=to save up
+虔|qián|devout|虔诚=qiánchéng=devout
+逊|xùn|modest; inferior|谦逊=qiānxùn=modest|逊色=xùnsè=inferior`],
+    ['HSK 7–9', 'Part 82', `
+驯|xùn|tame|驯=xùn=tame, to tame
+庸|yōng|mediocre|庸俗=yōngsú=vulgar|中庸=zhōngyōng=golden mean
+哗|huá|uproar|喧哗=xuānhuá=uproar|哗然=huárán=in an uproar
+撇|piē|to cast aside · also piě, to fling|撇=piē=to cast aside
+搓|cuō|to rub (between the hands)|搓=cuō=to rub (between the hands)
+秤|chèng|scales|秤=chèng=scales
+缸|gāng|vat, tank|缸=gāng=vat, tank|浴缸=yùgāng=bathtub
+跤|jiāo|a fall|摔跤=shuāijiāo=to fall over, to wrestle`],
+    ['HSK 7–9', 'Part 83', `
+桨|jiǎng|oar|船桨=chuánjiǎng=oar|桨=jiǎng=oar
+彰|zhāng|to make known; clear|表彰=biǎozhāng=to honour
+赎|shú|to redeem|赎=shú=to redeem
+菊|jú|chrysanthemum|菊花=júhuā=chrysanthemum
+捂|wǔ|to cover (with the hand)|捂=wǔ=to cover (with the hand)
+敛|liǎn|to hold back; to collect|收敛=shōuliǎn=to restrain oneself
+掰|bāi|to break apart (with the hands)|掰=bāi=to break apart (with the hands)
+筝|zhēng|kite; zither|风筝=fēngzheng=kite|古筝=gǔzhēng=zither`],
+    ['HSK 7–9', 'Part 84', `
+陡|dǒu|steep|陡=dǒu=steep|陡峭=dǒuqiào=steep
+昆|kūn|insect (in 昆虫)|昆虫=kūnchóng=insect
+梢|shāo|tip (of a branch)|树梢=shùshāo=treetop
+汹|xiōng|surging (in 汹涌)|汹涌=xiōngyǒng=surging
+郑|zhèng|solemn (in 郑重); (a surname)|郑重=zhèngzhòng=solemn, serious
+阐|chǎn|to explain|阐述=chǎnshù=to expound
+廓|kuò|outline; wide|轮廓=lúnkuò=outline
+蒜|suàn|garlic|蒜=suàn=garlic|大蒜=dàsuàn=garlic`],
+    ['HSK 7–9', 'Part 85', `
+槛|kǎn|threshold|门槛=ménkǎn=threshold, doorstep
+婿|xù|son-in-law|女婿=nǚxu=son-in-law
+抒|shū|to express (feelings)|抒情=shūqíng=to express emotion|各抒己见=gèshūjǐjiàn=everyone gives their own view
+坝|bà|dam|堤坝=dībà=dams and dikes|坝=bà=dam
+杠|gàng|bar, lever|杠杆=gànggǎn=lever|杠铃=gànglíng=barbell
+涕|tì|tears; snot|鼻涕=bítì=snot
+绽|zhàn|to burst open|绽放=zhànfàng=to blossom
+爪|zhuǎ|claw · also zhǎo, claw|爪子=zhuǎzi=claw, paw`],
+    ['HSK 7–9', 'Part 86', `
+蹬|dēng|to step on, to push with the foot|蹬=dēng=to push with the foot
+枉|wǎng|in vain; to wrong|冤枉=yuānwang=to wrong someone
+溯|sù|to go upstream; to trace back|追溯=zhuīsù=to trace back to
+魁|kuí|chief|夺魁=duókuí=to win first place|罪魁祸首=zuìkuíhuòshǒu=chief culprit
+颊|jiá|cheek|脸颊=liǎnjiá=cheek
+畴|chóu|category; field|范畴=fànchóu=category
+剃|tì|to shave|剃=tì=to shave
+芭|bā|banana plant; (in ballet)|芭蕾=bālěi=ballet`],
+    ['HSK 7–9', 'Part 87', `
+蕾|lěi|flower bud|芭蕾=bālěi=ballet|花蕾=huālěi=flower bud
+垒|lěi|to build (by piling up); rampart|堡垒=bǎolěi=fortress|垒=lěi=to build by piling up
+杖|zhàng|walking stick|拐杖=guǎizhàng=walking stick
+缉|jī|to arrest|通缉=tōngjī=to order an arrest
+焕|huàn|shining|焕发=huànfā=to glow, to shine|容光焕发=róngguānghuànfā=glowing with health
+捎|shāo|to bring along (for someone)|捎=shāo=to bring along (for someone)
+萌|méng|to sprout; cute|萌芽=méngyá=to sprout, bud|萌发=méngfā=to sprout
+矣|yǐ|(final particle, literary)|矣=yǐ=final particle (literary)`],
+    ['HSK 7–9', 'Part 88', `
+诫|jiè|to warn|告诫=gàojiè=to warn
+妖|yāo|demon|妖怪=yāoguài=monster
+绞|jiǎo|to twist, to wring|绞=jiǎo=to twist, to wring
+掠|lüè|to plunder|掠夺=lüèduó=to plunder
+晋|jìn|to advance, to promote|晋升=jìnshēng=to be promoted
+溶|róng|to dissolve|溶解=róngjiě=to dissolve
+矫|jiǎo|to correct|矫正=jiǎozhèng=to correct
+凳|dèng|stool|凳子=dèngzi=stool`],
+    ['HSK 7–9', 'Part 89', `
+稠|chóu|thick, dense|稠密=chóumì=dense|稠=chóu=thick, dense
+捣|dǎo|to pound; to disturb|捣乱=dǎoluàn=to make trouble
+媳|xí|daughter-in-law|媳妇=xífu=daughter-in-law, wife
+囊|náng|bag|胶囊=jiāonáng=capsule
+巅|diān|summit|巅峰=diānfēng=summit, peak
+淆|xiáo|to mix up|混淆=hùnxiáo=to confuse, to mix up
+禽|qín|birds, poultry|家禽=jiāqín=poultry|飞禽走兽=fēiqínzǒushòu=birds and beasts
+甘|gān|sweet; willing|甘心=gānxīn=to be willing|苦尽甘来=kǔjìngānlái=after hardship comes happiness`],
+    ['HSK 7–9', 'Part 90', `
+髓|suǐ|marrow|精髓=jīngsuǐ=essence, marrow
+惦|diàn|to keep thinking about|惦记=diànji=to keep thinking about
+屿|yǔ|islet|岛屿=dǎoyǔ=islands
+灸|jiǔ|moxibustion|针灸=zhēnjiǔ=acupuncture
+惰|duò|lazy|懒惰=lǎnduò=lazy
+酗|xù|to drink too much|酗酒=xùjiǔ=heavy drinking
+塘|táng|pond|池塘=chítáng=pond
+胚|pēi|embryo|胚胎=pēitāi=embryo`],
+    ['HSK 7–9', 'Part 91', `
+兆|zhào|omen; million|预兆=yùzhào=omen|兆头=zhàotou=omen
+晤|wù|to meet|会晤=huìwù=to meet
+唬|hǔ|to scare|吓唬=xiàhu=to scare
+拴|shuān|to tie up|拴=shuān=to tie up
+拱|gǒng|to arch; arch|拱=gǒng=to arch, arch
+缕|lǚ|strand|缕=lǚ=strand, wisp
+仲|zhòng|middle; second brother|仲裁=zhòngcái=arbitration
+躯|qū|body|身躯=shēnqū=body`],
+    ['HSK 7–9', 'Part 92', `
+瓣|bàn|petal, segment|花瓣=huābàn=petal|瓣=bàn=petal, segment
+腺|xiàn|gland|腺=xiàn=gland|汗腺=hànxiàn=sweat gland
+岔|chà|to branch off; fork|打岔=dǎchà=to interrupt
+呐|nà|to shout (in 呐喊)|呐喊=nàhǎn=to shout
+躬|gōng|to bow; in person|鞠躬=jūgōng=to bow
+鞠|jū|to bow (in 鞠躬)|鞠躬=jūgōng=to bow
+闸|zhá|sluice gate; brake|闸=zhá=sluice gate, brake
+缆|lǎn|cable|缆车=lǎnchē=cable car|光缆=guānglǎn=optical cable`],
+    ['HSK 7–9', 'Part 93', `
+逝|shì|to pass away|逝世=shìshì=to pass away
+哺|bǔ|to feed (a baby)|哺乳=bǔrǔ=to breastfeed|哺育=bǔyù=to nurture
+逞|chěng|to show off|逞能=chěngnéng=to show off one's ability|逞强=chěngqiáng=to try to look strong
+觅|mì|to look for|寻觅=xúnmì=to look for
+焊|hàn|to weld|焊=hàn=to weld|焊接=hànjiē=to weld
+钦|qīn|to admire|钦佩=qīnpèi=to admire
+蘸|zhàn|to dip (in sauce)|蘸=zhàn=to dip (in sauce)
+贤|xián|virtuous|贤惠=xiánhuì=virtuous (of a wife)|圣贤=shèngxián=sages`],
+    ['HSK 7–9', 'Part 94', `
+谤|bàng|to slander|诽谤=fěibàng=to slander
+诽|fěi|to slander (in 诽谤)|诽谤=fěibàng=to slander
+峙|zhì|to stand facing, to tower|对峙=duìzhì=to confront each other
+煲|bāo|to cook slowly (in a pot)|煲=bāo=to cook slowly|煲汤=bāotāng=to make soup
+蓬|péng|vigorous; dishevelled|蓬勃=péngbó=vigorous|朝气蓬勃=zhāoqìpéngbó=full of youthful energy
+孵|fū|to hatch|孵化=fūhuà=to hatch
+霞|xiá|rosy clouds|彩霞=cǎixiá=rosy clouds
+曙|shǔ|dawn|曙光=shǔguāng=first light of dawn`],
+    ['HSK 7–9', 'Part 95', `
+嫂|sǎo|elder brother's wife|嫂子=sǎozi=elder brother's wife
+膛|táng|chest (cavity)|胸膛=xiōngtáng=chest
+煽|shān|to incite|煽动=shāndòng=to incite
+渺|miǎo|tiny; vast and vague|渺小=miǎoxiǎo=tiny
+逸|yì|ease; to escape|安逸=ānyì=easy and comfortable
+胧|lóng|dim (in 朦胧)|朦胧=ménglóng=dim, hazy
+朦|méng|dim, hazy (in 朦胧)|朦胧=ménglóng=dim, hazy
+茂|mào|lush|茂盛=màoshèng=lush|茂密=màomì=dense (of plants)`],
+    ['HSK 7–9', 'Part 96', `
+媚|mèi|charming; to flatter|明媚=míngmèi=bright and beautiful
+窑|yáo|kiln|窑=yáo=kiln|窑洞=yáodòng=cave dwelling
+铸|zhù|to cast (metal)|铸造=zhùzào=to cast (metal)
+黏|nián|sticky|黏=nián=sticky
+遏|è|to stop, to check|遏制=èzhì=to check, to contain
+抨|pēng|to attack (in words)|抨击=pēngjī=to attack (in words)
+瞅|chǒu|to look at|瞅=chǒu=to look at
+昔|xī|the past|昔日=xīrì=in former days`],
+    ['HSK 7–9', 'Part 97', `
+涮|shuàn|to rinse; to dip in hot broth|涮=shuàn=to rinse, to dip in broth|涮羊肉=shuànyángròu=mutton hotpot
+廷|tíng|royal court|宫廷=gōngtíng=royal court
+猩|xīng|ape (in 猩猩)|猩猩=xīngxing=orangutan
+惋|wǎn|to feel sorry|惋惜=wǎnxī=to feel sorry about
+撰|zhuàn|to write, to compose|撰写=zhuànxiě=to write, to compose
+秃|tū|bald|秃=tū=bald
+酌|zhuó|to consider; to pour wine|酌情=zhuóqíng=to act as the situation requires|斟酌=zhēnzhuó=to consider carefully
+稼|jià|crops|庄稼=zhuāngjia=crops`],
+    ['HSK 7–9', 'Part 98', `
+嗜|shì|to be fond of|嗜好=shìhào=hobby, habit
+腥|xīng|fishy smell|腥=xīng=fishy (smell)|血腥=xuèxīng=bloody
+睦|mù|friendly, harmonious|和睦=hémù=harmonious
+侃|kǎn|to chat idly|侃大山=kǎndàshān=to chat idly|调侃=tiáokǎn=to tease
+缀|zhuì|to adorn; to sew on|点缀=diǎnzhuì=to embellish
+抠|kōu|to dig out (with a finger); stingy|抠=kōu=to dig out, stingy
+颓|tuí|dejected, decadent|颓废=tuífèi=decadent, dispirited
+窥|kuī|to peep|偷窥=tōukuī=to peep`],
+    ['HSK 7–9', 'Part 99', `
+囱|cōng|chimney|烟囱=yāncōng=chimney
+倘|tǎng|if|倘若=tǎngruò=if, supposing
+纺|fǎng|to spin (thread)|纺织=fǎngzhī=textile, spinning and weaving
+曰|yuē|to say (literary)|曰=yuē=to say (literary)
+溉|gài|to irrigate|灌溉=guàngài=to irrigate
+弛|chí|to loosen|松弛=sōngchí=slack, to relax
+朽|xiǔ|rotten|腐朽=fǔxiǔ=rotten, decayed
+厄|è|disaster|厄运=èyùn=bad luck`],
+    ['HSK 7–9', 'Part 100', `
+沼|zhǎo|swamp|沼泽=zhǎozé=swamp
+嗅|xiù|to smell|嗅觉=xiùjué=sense of smell
+凄|qī|desolate, chilly|凄凉=qīliáng=desolate
+匠|jiàng|craftsman|木匠=mùjiàng=carpenter|别具匠心=biéjùjiàngxīn=showing ingenuity
+捶|chuí|to pound (with the fist)|捶=chuí=to pound (with the fist)
+饵|ěr|bait|诱饵=yòu'ěr=bait
+栓|shuān|bolt, plug|血栓=xuèshuān=blood clot|栓=shuān=bolt, plug
+陨|yǔn|to fall from the sky|陨石=yǔnshí=meteorite`],
+    ['HSK 7–9', 'Part 101', `
+狈|bèi|in a sorry state (in 狼狈)|狼狈=lángbèi=in a sorry state
+俄|é|Russian; suddenly|俄语=Éyǔ=Russian (language)|俄罗斯=Éluósī=Russia
+睬|cǎi|to pay attention to|理睬=lǐcǎi=to pay attention to
+缅|miǎn|to recall; remote|缅怀=miǎnhuái=to cherish the memory of
+萧|xiāo|desolate|萧条=xiāotiáo=depression, bleak
+毙|bì|to die, to be killed|枪毙=qiāngbì=to execute by shooting
+川|chuān|river|山川=shānchuān=mountains and rivers|川流不息=chuānliúbùxī=in an endless stream
+肖|xiào|to resemble|肖像=xiàoxiàng=portrait`],
+    ['HSK 7–9', 'Part 102', `
+涛|tāo|great wave|波涛=bōtāo=great waves|波涛汹涌=bōtāoxiōngyǒng=with surging waves
+祀|sì|to offer sacrifice|祭祀=jìsì=to offer sacrifices
+辫|biàn|braid|辫子=biànzi=braid, pigtail
+敦|dūn|honest, sincere|敦促=dūncù=to urge|敦厚=dūnhòu=honest and sincere
+椰|yē|coconut|椰子=yēzi=coconut
+歼|jiān|to annihilate|歼灭=jiānmiè=to annihilate
+怠|dài|idle, negligent|怠慢=dàimàn=to neglect (a guest)|怠工=dàigōng=to work slowly on purpose
+筐|kuāng|basket|筐=kuāng=basket`],
+    ['HSK 7–9', 'Part 103', `
+沧|cāng|dark blue (of the sea)|沧桑=cāngsāng=great changes over time|饱经沧桑=bǎojīngcāngsāng=to have been through a lot
+婉|wǎn|tactful, gentle|委婉=wěiwǎn=tactful
+阀|fá|valve; powerful clique|阀门=fámén=valve
+帕|pà|handkerchief|手帕=shǒupà=handkerchief
+沛|pèi|abundant|充沛=chōngpèi=abundant
+纬|wěi|latitude; woof|纬度=wěidù=latitude|经纬=jīngwěi=longitude and latitude
+媲|pì|to match, to compare|媲美=pìměi=to match, to rival
+刨|páo|to dig · also bào, to plane|刨=páo=to dig`],
+    ['HSK 7–9', 'Part 104', `
+遛|liù|to walk (a dog), to stroll|遛=liù=to walk (a dog)|遛狗=liùgǒu=to walk the dog
+卉|huì|grasses, flowering plants|花卉=huāhuì=flowers and plants
+菩|pú|(in 菩萨) Bodhisattva|菩萨=púsà=Bodhisattva
+萨|sà|(in 菩萨) Bodhisattva|菩萨=púsà=Bodhisattva
+怯|qiè|timid|胆怯=dǎnqiè=timid
+隘|ài|narrow; pass|狭隘=xiá'ài=narrow, narrow-minded
+瘟|wēn|plague|瘟疫=wēnyì=plague
+昼|zhòu|daytime|昼夜=zhòuyè=day and night`],
+    ['HSK 7–9', 'Part 105', `
+酵|jiào|to ferment; yeast|发酵=fājiào=to ferment
+蔼|ǎi|friendly|和蔼=hé'ǎi=kindly
+渊|yuān|deep pool, abyss|渊源=yuānyuán=origin|深渊=shēnyuān=abyss
+燕|yàn|swallow (bird)|燕子=yànzi=swallow
+颂|sòng|to praise|歌颂=gēsòng=to sing the praises of
+兰|lán|orchid|兰花=lánhuā=orchid|伊斯兰教=Yīsīlánjiào=Islam
+伊|yī|he, she (literary); (in names)|伊斯兰教=Yīsīlánjiào=Islam
+茎|jīng|stem|茎=jīng=stem`],
+    ['HSK 7–9', 'Part 106', `
+嵌|qiàn|to inlay, to set|镶嵌=xiāngqiàn=to inlay
+巫|wū|witch|巫婆=wūpó=witch
+挟|xié|to hold under the arm; to coerce|挟持=xiéchí=to hold by force
+莽|mǎng|rash; thick grass|鲁莽=lǔmǎng=rash
+倚|yǐ|to lean on|倚=yǐ=to lean on|倚靠=yǐkào=to lean on
+杜|dù|to stop, to prevent|杜绝=dùjué=to put an end to
+丹|dān|red|牡丹=mǔdan=peony|丹=dān=red (literary)
+牡|mǔ|male (of animals)|牡丹=mǔdan=peony`],
+    ['HSK 7–9', 'Part 107', `
+鹤|hè|crane (bird)|仙鹤=xiānhè=red-crowned crane|鹤立鸡群=hèlìjīqún=to stand out in a crowd
+耕|gēng|to plough|耕地=gēngdì=farmland
+闺|guī|lady's room|闺女=guīnü=daughter, girl
+缔|dì|to conclude, to form (a treaty)|取缔=qǔdì=to ban|缔结=dìjié=to conclude (a treaty)
+澜|lán|big waves|波澜=bōlán=billows
+抡|lūn|to swing|抡=lūn=to swing
+滔|tāo|torrential|滔滔不绝=tāotāobùjué=talking on and on
+楷|kǎi|model; regular script|楷模=kǎimó=model, example|楷书=kǎishū=regular script`],
+    ['HSK 7–9', 'Part 108', `
+莲|lián|lotus|莲子=liánzǐ=lotus seed|莲花=liánhuā=lotus
+韵|yùn|rhyme; charm|韵味=yùnwèi=lasting charm|押韵=yāyùn=to rhyme
+阂|hé|barrier|隔阂=géhé=estrangement, barrier
+柄|bǐng|handle|把柄=bǎbǐng=something to use against someone|柄=bǐng=handle
+迪|dí|to enlighten|启迪=qǐdí=to enlighten
+屯|tún|to stockpile; village|屯=tún=to stockpile, village
+僧|sēng|monk|僧人=sēngrén=monk
+膳|shàn|meal|膳食=shànshí=meals, food`],
+    ['HSK 7–9', 'Part 109', `
+寨|zhài|stronghold, mountain village|山寨=shānzhài=mountain stronghold, knock-off
+浆|jiāng|thick liquid, pulp|豆浆=dòujiāng=soy milk
+枢|shū|hub, pivot|枢纽=shūniǔ=hub
+勘|kān|to survey|勘探=kāntàn=to explore (for minerals)
+顷|qǐng|hectare unit; moment|公顷=gōngqǐng=hectare|顷刻=qǐngkè=in a moment
+芳|fāng|fragrant|芬芳=fēnfāng=fragrant
+芬|fēn|fragrance|芬芳=fēnfāng=fragrant
+荆|jīng|thorn bush|荆棘=jīngjí=thorns`],
+    ['HSK 7–9', 'Part 110', `
+窘|jiǒng|embarrassed, hard up|窘迫=jiǒngpò=in great difficulty
+函|hán|letter|函授=hánshòu=to teach by correspondence|公函=gōnghán=official letter
+娇|jiāo|delicate; to spoil|娇惯=jiāoguàn=to spoil (a child)|娇气=jiāoqì=delicate
+屹|yì|to stand firm|屹立=yìlì=to stand tall and firm
+仆|pú|servant|公仆=gōngpú=public servant|仆人=púrén=servant
+飙|biāo|to soar; violent wind|飙升=biāoshēng=to soar (of prices)
+藻|zǎo|algae, seaweed|海藻=hǎizǎo=seaweed
+殃|yāng|disaster|遭殃=zāoyāng=to suffer disaster`],
+    ['HSK 7–9', 'Part 111', `
+侠|xiá|knight-errant, hero|武侠=wǔxiá=martial arts hero|侠义=xiáyì=chivalrous
+靶|bǎ|target|靶子=bǎzi=target
+碧|bì|bluish green, jade|碧绿=bìlǜ=dark green|碧玉=bìyù=jasper
+馁|něi|discouraged|气馁=qìněi=to be discouraged
+鼎|dǐng|ancient three-legged pot|大名鼎鼎=dàmíngdǐngdǐng=very famous|鼎=dǐng=ancient three-legged pot
+潭|tán|deep pool|泥潭=nítán=quagmire
+讳|huì|taboo|忌讳=jìhuì=taboo
+柬|jiǎn|invitation card|请柬=qǐngjiǎn=invitation card`],
+    ['HSK 7–9', 'Part 112', `
+戈|gē|dagger-axe; war|戈壁=gēbì=Gobi (desert)|干戈=gāngē=weapons, war
+尼|ní|nun|尼姑=nígū=nun|尼龙=nílóng=nylon
+笛|dí|flute|笛子=dízi=bamboo flute
+俯|fǔ|to bow down|俯首=fǔshǒu=to bow one's head|俯仰=fǔyǎng=to look down and up
+叮|dīng|to urge; to sting|叮嘱=dīngzhǔ=to urge again and again
+馋|chán|greedy (for food)|馋=chán=greedy (for food)|嘴馋=zuǐchán=greedy
+刁|diāo|tricky, sly|刁难=diāonàn=to make things hard for someone
+猖|chāng|ferocious, wild|猖狂=chāngkuáng=savage, furious`],
+    ['HSK 7–9', 'Part 113', `
+哆|duō|to tremble (in 哆嗦)|哆嗦=duōsuo=to tremble
+嗦|suō|to tremble (in 哆嗦); to suck|哆嗦=duōsuo=to tremble|啰嗦=luōsuo=long-winded
+巢|cháo|nest|鸟巢=niǎocháo=bird's nest
+窟|kū|cave, hole|窟窿=kūlong=hole
+窿|lóng|hole (in 窟窿)|窟窿=kūlong=hole
+逾|yú|to exceed|逾期=yúqī=to be overdue
+浩|hào|vast|浩劫=hàojié=calamity|浩大=hàodà=huge
+缤|bīn|abundant (in 缤纷)|缤纷=bīnfēn=in rich profusion`],
+    ['HSK 7–9', 'Part 114', `
+竣|jùn|to complete|竣工=jùngōng=to complete (a building)
+棱|léng|edge, corner|棱角=léngjiǎo=edges and corners
+贮|zhù|to store|贮藏=zhùcáng=to store
+漾|yàng|to ripple|荡漾=dàngyàng=to ripple
+锦|jǐn|brocade|锦旗=jǐnqí=silk banner|锦绣前程=jǐnxiùqiánchéng=a bright future
+碟|dié|small plate; disc|光碟=guāngdié=optical disc
+恍|huǎng|suddenly; dimly|恍然大悟=huǎngrándàwù=to suddenly realize
+枣|zǎo|date (fruit)|枣=zǎo=date (fruit)`],
+    ['HSK 7–9', 'Part 115', `
+辽|liáo|vast, faraway|辽阔=liáokuò=vast
+礁|jiāo|reef|礁石=jiāoshí=reef
+挎|kuà|to carry (on the arm or shoulder)|挎=kuà=to carry on the arm
+拄|zhǔ|to lean on (a stick)|拄=zhǔ=to lean on (a stick)
+蒂|dì|stem (of a fruit)|根深蒂固=gēnshēndìgù=deep-rooted
+贞|zhēn|loyal, chaste|忠贞=zhōngzhēn=loyal and steadfast
+舶|bó|ocean-going ship|船舶=chuánbó=ships
+徐|xú|slowly|徐徐=xúxú=slowly`],
+    ['HSK 7–9', 'Part 116', `
+秽|huì|dirty|污秽=wūhuì=filthy
+辙|zhé|wheel track; way out|没辙=méizhé=to be at one's wit's end
+骏|jùn|fine horse|骏马=jùnmǎ=fine horse
+灼|zhuó|to burn|灼热=zhuórè=scorching hot
+冗|rǒng|superfluous|冗长=rǒngcháng=long and tedious
+吭|kēng|to utter a sound|一声不吭=yīshēngbùkēng=not to say a word
+凯|kǎi|triumphant|凯歌=kǎigē=song of triumph
+陵|líng|hill; royal tomb|丘陵=qiūlíng=hills|陵墓=língmù=tomb, mausoleum`],
+    ['HSK 7–9', 'Part 117', `
+丘|qiū|mound, hill|丘陵=qiūlíng=hills
+竿|gān|bamboo pole|竹竿=zhúgān=bamboo pole
+粽|zòng|rice dumpling in leaves|粽子=zòngzi=rice dumpling in leaves
+赡|shàn|to support (one's parents)|赡养=shànyǎng=to support (one's parents)
+孪|luán|twin|孪生=luánshēng=twin
+钳|qián|pliers|钳子=qiánzi=pliers
+兢|jīng|careful, cautious|兢兢业业=jīngjīngyèyè=conscientious
+殷|yīn|earnest; abundant|殷勤=yīnqín=attentive`],
+    ['HSK 7–9', 'Part 118', `
+慑|shè|to frighten, to deter|威慑=wēishè=to deter
+阎|yán|(in 阎王) King of Hell|阎王=Yánwang=King of Hell
+柳|liǔ|willow|柳树=liǔshù=willow tree
+舵|duò|rudder, helm|舵手=duòshǒu=helmsman
+疆|jiāng|border, frontier|边疆=biānjiāng=border region
+驮|tuó|to carry on the back|驮=tuó=to carry on the back
+沃|wò|fertile|肥沃=féiwò=fertile
+骇|hài|to be shocked|骇人听闻=hàiréntīngwén=shocking`],
+    ['HSK 7–9', 'Part 119', `
+莹|yíng|lustrous|晶莹=jīngyíng=sparkling and clear
+酣|hān|to one's heart's content|酣睡=hānshuì=to sleep soundly|酣畅=hānchàng=to one's heart's content
+脊|jǐ|spine; ridge|脊梁=jǐliáng=backbone|脊椎=jǐzhuī=spine
+栖|qī|to perch|两栖=liǎngqī=amphibious|栖息=qīxī=to perch, to rest
+彬|bīn|refined (in 彬彬有礼)|彬彬有礼=bīnbīnyǒulǐ=refined and courteous
+荫|yīn|shade|树荫=shùyīn=shade of a tree
+斧|fǔ|axe|斧子=fǔzi=axe
+侍|shì|to serve|侍候=shìhòu=to wait on`],
+    ['HSK 7–9', 'Part 120', `
+翠|cuì|emerald green; kingfisher|翠绿=cuìlǜ=emerald green
+芦|lú|reed|芦花=lúhuā=reed flower|芦苇=lúwěi=reed
+寥|liáo|few, sparse|寥寥无几=liáoliáowújǐ=very few
+佐|zuǒ|to assist|佐料=zuǒliào=seasoning
+攘|rǎng|to push away; to jostle|熙熙攘攘=xīxīrǎngrǎng=bustling with people
+熙|xī|bright; bustling|熙熙攘攘=xīxīrǎngrǎng=bustling with people
+簇|cù|cluster|簇拥=cùyōng=to crowd around
+搀|chān|to support by the arm; to mix|搀=chān=to support by the arm|搀扶=chānfú=to support by the arm`],
+    ['HSK 7–9', 'Part 121', `
+棚|péng|shed|大棚=dàpéng=greenhouse|棚=péng=shed
+讥|jī|to ridicule|讥笑=jīxiào=to sneer at
+瞻|zhān|to look up at|瞻仰=zhānyǎng=to look at with reverence
+贾|gǔ|merchant · also jiǎ, (a surname)|商贾=shānggǔ=merchants
+磋|cuō|to discuss; to polish|磋商=cuōshāng=to consult
+奸|jiān|treacherous|奸诈=jiānzhà=treacherous
+垦|kěn|to reclaim (land)|开垦=kāikěn=to reclaim (land)
+亭|tíng|pavilion, kiosk|亭子=tíngzi=pavilion|报亭=bàotíng=newspaper kiosk`],
+    ['HSK 7–9', 'Part 122', `
+砂|shā|grit, sand|砂糖=shātáng=granulated sugar
+旭|xù|rising sun|旭日=xùrì=rising sun
+呜|wū|(sound of crying)|呜咽=wūyè=to sob
+汪|wāng|vast (of water)|汪洋=wāngyáng=vast ocean
+旷|kuàng|vast, empty; to skip (work, class)|旷课=kuàngkè=to skip class
+吏|lì|government official|官吏=guānlì=government officials
+辰|chén|time; (in birthday)|诞辰=dànchén=birthday|时辰=shíchen=time, hour
+浊|zhuó|muddy, turbid|混浊=hùnzhuó=muddy|污浊=wūzhuó=filthy`],
+    ['HSK 7–9', 'Part 123', `
+涤|dí|to wash|洗涤剂=xǐdíjì=detergent
+臊|sào|shy · also sāo, foul smell|害臊=hàisào=to be shy
+秧|yāng|seedling|秧歌=yāngge=yangge (folk dance)|秧=yāng=seedling
+弘|hóng|great; to enlarge|弘扬=hóngyáng=to carry forward, to promote
+夷|yí|safe, smooth; barbarian|化险为夷=huàxiǎnwéiyí=to turn danger into safety
+咧|liě|to grin|咧嘴=liězuǐ=to grin|大大咧咧=dàdaliēliē=careless
+俏|qiào|pretty|俊俏=jùnqiào=good-looking
+磊|lěi|heap of stones; open and upright|光明磊落=guāngmínglěiluò=open and honest`],
+    ['HSK 7–9', 'Part 124', `
+钧|jūn|(ancient weight) 15 kilos|千钧一发=qiānjūnyīfà=in imminent danger
+砌|qì|to lay (bricks)|堆砌=duīqì=to pile up|砌=qì=to lay (bricks)
+袍|páo|robe, gown|旗袍=qípáo=qipao dress
+嬉|xī|to play|嬉笑=xīxiào=to laugh and play
+荷|hé|lotus · also hè, to carry|荷花=héhuā=lotus|负荷=fùhè=load
+涡|wō|whirlpool|旋涡=xuánwō=whirlpool
+甸|diàn|heavy (in 沉甸甸); outskirts|沉甸甸=chéndiàndiàn=heavy
+柏|bǎi|cypress|柏树=bǎishù=cypress tree`],
+    ['HSK 7–9', 'Part 125', `
+沏|qī|to make (tea)|沏=qī=to make (tea)|沏茶=qīchá=to make tea
+嫦|cháng|(in 嫦娥) moon goddess|嫦娥=Cháng'é=Chang'e, the moon goddess
+娥|é|(in 嫦娥) beautiful woman|嫦娥=Cháng'é=Chang'e, the moon goddess
+岭|lǐng|mountain ridge|山岭=shānlǐng=mountain ridge
+踊|yǒng|to leap|踊跃=yǒngyuè=eagerly, to leap
+醇|chún|mellow (of wine)|醇厚=chúnhòu=mellow and rich
+灶|zào|kitchen stove|炉灶=lúzào=kitchen stove
+赃|zāng|stolen goods|分赃=fēnzāng=to share out stolen goods`],
+    ['HSK 7–9', 'Part 126', `
+轴|zhóu|axle|车轴=chēzhóu=axle|轴=zhóu=axle
+徽|huī|emblem, badge|国徽=guóhuī=national emblem
+讹|é|to swindle; mistake|讹诈=ézhà=to extort
+秉|bǐng|to grasp, to hold|秉承=bǐngchéng=to carry on (a tradition)
+侨|qiáo|to live abroad|华侨=huáqiáo=overseas Chinese
+禾|hé|grain (standing)|禾苗=hémiáo=grain seedlings
+絮|xù|cotton wadding; long-winded|絮叨=xùdao=long-winded
+杨|yáng|poplar|杨树=yángshù=poplar tree`],
+    ['HSK 7–9', 'Part 127', `
+弈|yì|to play chess|对弈=duìyì=to play chess (against someone)
+雀|què|sparrow, small bird|鸦雀无声=yāquèwúshēng=dead silent|麻雀=máquè=sparrow
+鸦|yā|crow|鸦雀无声=yāquèwúshēng=dead silent|乌鸦=wūyā=crow
+岂|qǐ|how could it be?|岂有此理=qǐyǒucǐlǐ=that's outrageous
+泰|tài|peaceful, safe; Thai|泰国=Tàiguó=Thailand|泰斗=tàidǒu=leading authority
+瑞|ruì|lucky, auspicious|瑞雪=ruìxuě=timely snow
+雁|yàn|wild goose|大雁=dàyàn=wild goose
+潦|liáo|sloppy|潦草=liáocǎo=sloppy (writing)`],
+    ['HSK 7–9', 'Part 128', `
+乔|qiáo|tall; to disguise|乔装=qiáozhuāng=to disguise oneself
+萍|píng|duckweed|萍水相逢=píngshuǐxiāngféng=to meet by chance
+恤|xù|to pity, to give relief|抚恤=fǔxù=to comfort and compensate|体恤=tǐxù=to show understanding for
+咏|yǒng|to chant|歌咏=gēyǒng=singing
+桂|guì|osmanthus, cassia|桂花=guìhuā=osmanthus flower
+卒|zú|soldier; to die|小卒=xiǎozú=foot soldier
+怡|yí|happy, content|怡然自得=yíránzìdé=happy and content
+馅|xiàn|filling|馅儿=xiànr=filling (in food)|馅=xiàn=filling`],
+    ['HSK 7–9', 'Part 129', `
+炊|chuī|to cook|野炊=yěchuī=to have a cookout
+涝|lào|flooded|涝=lào=flooded|旱涝=hànlào=drought and flood
+卤|lǔ|salt; to stew in soy sauce|卤味=lǔwèi=stewed food in soy sauce
+耿|gěng|upright, honest|耿直=gěngzhí=upright, frank
+藤|téng|vine, rattan|藤椅=téngyǐ=rattan chair
+矢|shǐ|arrow|有的放矢=yǒudìfàngshǐ=to have a clear aim
+沽|gū|to buy, to sell|沽名钓誉=gūmíngdiàoyù=to fish for fame
+腊|là|twelfth lunar month; cured (meat)|腊月=làyuè=twelfth lunar month|腊肉=làròu=cured meat`],
+    ['HSK 7–9', 'Part 130', `
+朱|zhū|bright red|朱红=zhūhóng=bright red
+暮|mù|dusk|朝三暮四=zhāosānmùsì=always changing one's mind
+禅|chán|Zen, meditation|禅杖=chánzhàng=Zen monk's staff
+橱|chú|cupboard, cabinet|书橱=shūchú=bookcase
+迭|dié|repeatedly; to alternate|迭起=diéqǐ=to occur repeatedly|更迭=gēngdié=to alternate
+槐|huái|locust tree|槐树=huáishù=locust tree
+冶|yě|to smelt|陶冶=táoyě=to mould (one's character)|冶炼=yěliàn=to smelt
+冈|gāng|ridge (of a hill)|山冈=shāngāng=hill, ridge`],
+    ['HSK 7–9', 'Part 131', `
+弧|hú|arc|括弧=kuòhú=brackets|弧=hú=arc
+遂|suì|to satisfy, as one wishes; then|遂心=suìxīn=to one's liking
+鹏|péng|giant mythical bird, roc|鹏程万里=péngchéngwànlǐ=to have a bright future
+盹|dǔn|nap|打盹儿=dǎdǔnr=to doze off
+汛|xùn|flood season, high water|防汛=fángxùn=flood prevention
+澳|ào|bay; Macau; Australia|澳门=Àomén=Macau|澳大利亚=Àodàlìyà=Australia
+曹|cáo|(a surname)|曹操=CáoCāo=Cao Cao (a warlord)
+邓|dèng|(a surname)|邓=Dèng=a surname`],
+    ['HSK 7–9', 'Part 132', `
+冯|féng|(a surname)|冯=Féng=a surname
+郭|guō|(a surname); outer city wall|郭=Guō=a surname
+韩|hán|Korea; (a surname)|韩国=Hánguó=South Korea|韩语=Hányǔ=Korean (language)
+杭|háng|Hangzhou (in 杭州)|杭州=Hángzhōu=Hangzhou
+沪|hù|Shanghai (short name)|沪=Hù=Shanghai (short name)
+淮|huái|the Huai River|淮河=Huáihé=Huai River
+刘|liú|(a surname)|刘=Liú=a surname
+吕|lǚ|(a surname)|吕=Lǚ=a surname`],
+    ['HSK 7–9', 'Part 133', `
+孟|mèng|(a surname); first month of a season|孟子=Mèngzǐ=Mencius
+潘|pān|(a surname)|潘=Pān=a surname
+浦|pǔ|river mouth; (in Pudong)|浦东=Pǔdōng=Pudong (in Shanghai)
+秦|qín|the Qin dynasty|秦始皇=Qínshǐhuáng=the first emperor|秦朝=Qíncháo=Qin dynasty
+蜀|shǔ|Sichuan (short name)|蜀=Shǔ=Sichuan (short name)
+宋|sòng|the Song dynasty|宋朝=Sòngcháo=Song dynasty|宋代=Sòngdài=Song dynasty
+魏|wèi|(a surname); the Wei kingdom|魏=Wèi=a surname, the Wei kingdom
+吴|wú|(a surname); the Wu kingdom|吴=Wú=a surname, the Wu kingdom`],
+    ['HSK 7–9', 'Part 134', `
+渝|yú|Chongqing (short name)|渝=Yú=Chongqing (short name)
+袁|yuán|(a surname)|袁=Yuán=a surname
+粤|yuè|Guangdong; Cantonese|粤语=Yuèyǔ=Cantonese|粤菜=yuècài=Cantonese food
+赵|zhào|(a surname)|赵=Zhào=a surname
+浙|zhè|Zhejiang province|浙江=Zhèjiāng=Zhejiang province`],
   ];
 
   const groups = [], seen = new Set(), count = {};
