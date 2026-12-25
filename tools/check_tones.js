@@ -1,8 +1,7 @@
 // Checks app/tones.js against the course: every one-syllable word whose romanization is known must
 // come out with the tone its romanization shows. Run: node tools/check_tones.js
 global.window = {};
-require('../app/course.js'); require('../app/dialogues.js'); require('../app/songs.js');
-require('../app/letters.js'); require('../app/etymology.js'); require('../app/audio-manifest.js');
+require('./thai-files.js').load(); require('../app/etymology.js'); require('../app/audio-manifest.js');
 const T = require('../app/tones.js');
 const fill = s => s.replace(/\{Pbq\}|\{Pb\}|\{Pq\}|\{P\}/g, '').replace(/\{Ib\}|\{I\}/g, '').trim();
 const pairs = new Map();

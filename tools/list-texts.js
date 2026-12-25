@@ -1,11 +1,5 @@
 // Prints every Thai string the app can speak, as a JSON array (both polite-speech variants).
-global.window = {};
-require('../app/course.js');
-require('../app/dialogues.js');
-require('../app/songs.js'); // adds each song's key words as a unit
-require('../app/letters.js');
-require('../app/drills.js'); // new sentences for the listening drill
-require('../app/texts.js'); // short texts to read
+require('./thai-files.js').load(); // the course, Talk, songs, letters, new sentences and texts
 const TONES = require('../app/tones.js'); // example words for the tone chart and the ear drills
 
 const MALE = { P: 'ครับ', Pq: 'ครับ', I: 'ผม' };

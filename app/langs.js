@@ -31,6 +31,7 @@ window.LANGS = {
     files: ['app/course.js', 'app/dialogues.js', 'app/songs.js', 'app/letters.js', 'app/audio-manifest.js',
       'app/audio-timing.js', 'app/etymology.js', 'app/lexicon.js', 'app/tones.js', 'app/drills.js',
       'app/syllables.js', 'app/trace.js', 'app/thai-strokes.js', 'app/thai-lookalikes.js', 'app/thai-practice.js',
+      'app/more.js', 'app/more-a1.js', 'app/more-a2.js', 'app/more-b1.js', 'app/more-b2.js',
       'app/texts.js'],
     audio: 'audio/',
     voices: { male: 'Niwat', female: 'Premwadee' },

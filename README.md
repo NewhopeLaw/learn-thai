@@ -23,7 +23,7 @@ The app has two modes, side by side:
 - **Listen** is practice the app marks for you; nothing is self-rated.
   - *Hear the tone:* one word plays, in either voice. Name its tone, or pick which of two or three look-alike words it was (มา / ม้า / หมา). The answer shows the spelling that gives that tone.
   - *Tricky sounds:* pairs that differ in one sound only (p / ph, short / long vowel, n / ng, the cut-off k / t / p at the end).
-  - *New sentences:* sentences that are not taught anywhere in the course, built from words already learned ([app/drills.js](app/drills.js)). Listen, pick the meaning. A set opens when its unit's words are learned; so far Units 1 to 30 have sets.
+  - *New sentences:* sentences that are not taught anywhere in the course, built from words already learned ([app/drills.js](app/drills.js)). Listen, pick the meaning. A set opens when its unit's words are learned; every unit of the course has one.
 
 - **Letters › Sounds** is flashcards for the sound each letter makes, where Learn asks for its name. A consonant or vowel comes up; say its sound, tap the card to turn it over, and the voice says it the way Thai children learn it (ก = กอ). A consonant's card also shows what it becomes at the end of a syllable (ส: s at the start, t at the end); a vowel's card has an example word. The part that makes the sound stands out (a vowel without the อ it is written around, the same vowel inside its example word, a consonant in its key word) and lights up while it is said; tap the letter or the word to hear it again. Rate yourself Again / Got it: a missed card comes back before the round ends and more often afterwards. Each round brings six new letters. Under the Start button every sound is listed group by group, like the letter list under Learn: tap a row to hear it, or press Practise to go through one group in full.
 
@@ -45,7 +45,14 @@ Optional extras:
 
 **Tracking progress:** *Words › Progress* shows the last 14 days of practice, totals, and each unit's phrases as learning / known / mastered; *Letters › Progress* does the same for each group of letters. Progress is saved in your browser and syncs through your personal link; *More › Offline & sync* also has a backup file.
 
-Course: 58 units in two stages. A1 (units 1 to 30) is travel-shaped: greetings and basics, numbers and money, phone, arriving and getting around, hotel and food, people, time and weather, health, culture and faith. A2 (units 31 to 57) builds on it with grammar patterns (already, will, -ing, ever, can, should, want, counting words, but, because, if) and everyday topics (opinions, people and places, routine, work, study, weekends, beaches, the body, massage, renting, calls, invitations, telling a story) and a tone workout on the tongue twister ไม้ใหม่ไม่ไหม้ไหม. 900+ phrases, a Talk lesson for every unit, plus songs. Press **Learn** next to any unit in the Words tab to study it now (**Replay** drills a finished unit again as practice); replay any lesson from the Talk tab. A suggested month-long schedule is in [30-DAY-PLAN.md](30-DAY-PLAN.md).
+Course: 120 units, A1 to B2, 1,900+ phrases, with a Talk lesson and a set of new sentences for every unit, plus songs and 16 short texts.
+
+- A1 (45 units) is travel-shaped: greetings and basics, numbers and money, phone, getting around, hotel and food, people, home, clothes, jobs, feelings, time and dates, weather, health, culture and faith.
+- A2 (45 units) builds on it with grammar patterns (already, will, -ing, ever, can, should, that and which, when, give and let, reported speech, particles) and everyday topics (opinions, routine, work, study, the post office and bank, forms, long trips, cooking, celebrations, renting, telling a story).
+- B1 (16 units) connects ideas (reasons, although, supposing, guessing) and covers work, health, relationships, customs, the environment, money, problems on a trip and discussion.
+- B2 (14 units) covers formal and written Thai, argument, regrets, idioms, the economy, society, law, technology, education, the mind, the news, negotiating, fine shades of feeling and natural hedging.
+
+Press **Learn** next to any unit in the Words tab to study it now (**Replay** drills a finished unit again as practice); replay any lesson from the Talk tab. A suggested month-long schedule is in [30-DAY-PLAN.md](30-DAY-PLAN.md).
 
 Once you're comfortable speaking, **[Stage 2: Reading](lessons/)** teaches the Thai script, vowels and tone rules.
 
@@ -54,6 +61,7 @@ Once you're comfortable speaking, **[Stage 2: Reading](lessons/)** teaches the T
 ```
 index.html        audio app (the home page)
 app/course.js     course content: units and phrases  ← add material here
+app/more*.js      units added later, A1 to B2, each with its Talk and new sentences in one compact block (format in more.js)
 app/letters.js    the script: consonants, vowels, tone marks (Letters tab)
 app/tones.js      tone from spelling: the rules, the chart, tone and sound contrasts
 app/drills.js     new sentences for the listening drill  ← add sets here
@@ -74,7 +82,9 @@ GitHub Pages serves everything from `main`, so pushing a change publishes it.
 
 ### Adding phrases
 
-Add an item to a unit in `app/course.js`:
+New units go in the `app/more-*.js` file of their level, in the format explained at the top of `app/more.js`. After any change to the Thai content run `node tools/check_course.js` and `node tools/check_tones.js`. Never rename a unit's key or an item's id: saved progress uses them.
+
+To add an item to an existing unit in `app/course.js`:
 
 ```js
 { id: 'good-morning', en: 'good morning', th: 'อรุณสวัสดิ์{P}', rom: 'a-run sa-wàt {P}',
