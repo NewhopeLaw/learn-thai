@@ -284,7 +284,7 @@
       if (seen.has(th)) continue;
       seen.add(th);
       items.push({ id: 'Z:' + th, th, name: th, rom, kind: 'character', en,
-        say: `It means: ${en}`, readings: other ? `also ${other}` : '', example: words[0] });
+        say: `It means: ${en}`, readings: other ? `also ${other}` : '', example: words[0], words });
     }
     groups.push({ key: `${level}-${n}`.replace(/\s/g, '').toLowerCase(), title: `${level} · ${name}`, items });
   }

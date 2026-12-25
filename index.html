@@ -137,6 +137,7 @@
     <section id="letters" class="view" hidden>
       <nav class="seg" role="tablist" aria-label="Letters">
         <button role="tab" data-pane="learn">Learn</button>
+        <button role="tab" data-pane="levels">Levels</button>
         <button role="tab" data-pane="spell">Spell</button>
         <button role="tab" data-pane="sounds">Sounds</button>
         <button role="tab" data-pane="syllables">Build</button>
@@ -172,6 +173,8 @@
           </div>
         </div>
       </div>
+      <!-- Levels: parts, then characters, then words (app/levels.js fills it in) -->
+      <div class="pane" data-pane="levels" role="tabpanel" hidden><div id="levelsPane"></div></div>
       <!-- Spell: Korean's own practice (packs/ko/spell.js): build syllable blocks, spell by ear, sound changes -->
       <div class="pane" data-pane="spell" role="tabpanel" hidden>
         <p class="eyebrow">Letters · build it, then spell it by ear</p>

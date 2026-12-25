@@ -3505,12 +3505,13 @@
   // the app calls, each optional: render(), to fill in its screens whenever the tabs are drawn, and
   // introLetter() / recallLetter(), which replace a letter's flashcards and return true for the ones they handled.
   const practice = window.PRACTICE ? window.PRACTICE({
-    $, h, S, ui, store, DAY, stage, ask, en, wait, waitNext, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
+    $, h, S, ui, store, save, dayKey, DAY, step, stage, ask, en, wait, waitNext, clearDrill, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
     commit, tally, tallyOf, need, stored: id => store.items[id], rand, weighted, shuffle,
     pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
     LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL, toneCase, toneOption, showWordReveal,
     showGlyph, stageLetter, groupTitle, introduced, cardWait, openGrades, finishCard,
     setCurrent: (text, folder = null) => { currentText = text; currentFolder = folder; },
+    hear: async text => { silence(); if (!(await playRecorded(text, voiceFolder(), undefined, false))) await rawSpeak(text, 'th', S.thaiRate); }, // outside a lesson
     setSound: text => { currentText = text; }, // what Replay plays; null for nothing
     // Whether a text can be heard here: recorded, or said by a voice of this language on the device. Some
     // browsers list no voices at all but do speak, so only a list without the language counts as no.

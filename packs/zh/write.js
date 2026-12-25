@@ -19,6 +19,7 @@
     s.onerror = () => { loading = null; s.remove(); fail(new Error('strokes did not load')); };
     document.body.appendChild(s);
   })));
+  window.loadHanziStrokes = load; // for the Levels lessons (packs/zh/levels.js)
 
   // ---------- pinyin ----------
   const MARKS = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' };
