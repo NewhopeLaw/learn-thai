@@ -33,7 +33,7 @@ if (window.TONES?.check) {
     if (!window.TONES.check(th, rom)) fail('no tone for', th, rom);
 }
 for (const g of window.LETTERS?.groups || []) for (const c of g.items) if (!c.example || !c.example.th.includes(c.th)) fail('example without its character', c.th);
-// The HSK word lists (tools/zh_hsk.txt, A1 = HSK 1-2, A2 = HSK 3; B1 = HSK 4, B2 = HSK 5 once added): every
+// The HSK word lists (tools/zh_hsk.txt, A1 = HSK 1-2, A2 = HSK 3; B1 = HSK 4, B2 = HSK 5): every
 // word is taught in a Words phrase, and every character of those words has a Characters card.
 const hsk = path.join(__dirname, 'zh_hsk.txt');
 if (fs.existsSync(hsk)) {

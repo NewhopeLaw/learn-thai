@@ -5,7 +5,7 @@
 // The first word is the card's example, and every word on the line uses the character. Characters
 // with more than one common reading list the others after the meaning: 还|hái|still · also huán, to return
 //
-// The characters are those of HSK levels 1 to 4 (the standard lists, A1 to B1), grouped by theme, most
+// The characters are those of HSK levels 1 to 5 (the standard lists, A1 to B2), grouped by theme, most
 // of them met first by ear in Words. Simplified characters.
 (() => {
   const GROUPS = [
@@ -1218,6 +1218,724 @@
 丽|lì|beautiful|美丽=měilì=beautiful
 悉|xī|to know|熟悉=shúxī=familiar
 养|yǎng|to raise|养成习惯=yǎngchéng xíguàn=to form a habit`],
+    ['HSK 5', 'Money and bargaining', `
+付|fù|to pay|付款=fùkuǎn=to pay
+惠|huì|benefit, discount|有优惠吗=yǒu yōuhuì ma=is there a discount?
+充|chōng|to fill, to supply|充分=chōngfèn=full, ample
+登|dēng|to climb; to record|登记=dēngjì=to register
+延|yán|to defer, to delay|延长=yáncháng=to extend
+线|xiàn|line, thread|占线=zhànxiàn=the line is busy
+拐|guǎi|to turn; to kidnap|拐弯=guǎiwān=to turn a corner
+迷|mí|to be lost; fan|球迷=qiúmí=(sports) fan`],
+    ['HSK 5', 'Places', `
+派|pài|clique, faction|派出所=pàichūsuǒ=police station
+含|hán|to contain|包含=bāohán=to contain
+存|cún|to keep, to save|保存=bǎocún=to save, to keep
+餐|cān|to eat, to dine|餐厅=cāntīng=restaurant, dining hall
+退|tuì|to retreat, to step back|退休=tuìxiū=to retire
+订|dìng|to book, to order|预订=yùdìng=to book
+素|sù|plain|因素=yīnsù=factor
+荐|jiàn|to recommend|推荐=tuījiàn=to recommend`],
+    ['HSK 5', 'Chinese dishes', `
+炒|chǎo|to stir-fry|炒饭=chǎofàn=fried rice
+丁|dīng|small cube; (a surname)|宫保鸡丁=gōngbǎo jīdīng=kung pao chicken
+豆|dòu|beans, peas|豆腐=dòufu=tofu
+腐|fu|(in "tofu"); to rot|豆腐=dòufu=tofu
+锅|guō|cooking-pot, saucepan|火锅=huǒguō=hotpot
+蔬|shū|vegetables, greens|蔬菜=shūcài=vegetables
+尺|chǐ|ruler, tape-measure|尺子=chǐzi=ruler
+鞋|xié|shoes, footwear in general|皮鞋=píxié=leather shoes`],
+    ['HSK 5', 'Reactions', `
+糟|zāo|messy, bad|糟糕=zāogāo=oh no!
+敏|mǐn|quick, sharp|我对…过敏=wǒ duì… guòmǐn=I'm allergic to…
+救|jiù|aid, help|救命=jiùmìng=help!
+财|cái|riches, wealth|财产=cáichǎn=property
+拜|bài|to bow, to salute|礼拜天=lǐbàitiān=Sunday
+兄|xiōng|elder brother|兄弟=xiōngdì=brothers
+待|dài|to treat; to wait|期待=qīdài=to look forward to
+谓|wèi|to call, to say|所谓=suǒwèi=so-called`],
+    ['HSK 5', 'The body and the doctor', `
+背|bèi|back; to memorize · also bēi, to carry|背=bèi=back
+嗓|sǎng|throat|嗓子=sǎngzi=throat
+晕|yūn|dizzy, faint|我头晕=wǒ tóu yūn=I'm dizzy
+厅|tīng|hall, central room|客厅=kètīng=living room
+递|dì|to deliver, to hand over|传递=chuándì=to pass on
+寓|yù|residence, lodge|公寓=gōngyù=apartment
+卧|wò|to crouch|卧室=wòshì=bedroom
+骂|mà|to accuse, to blame|骂=mà=to scold`],
+    ['HSK 5', 'Things that happened to you: 被', `
+偷|tōu|to steal|小偷=xiǎotōu=thief
+频|pín|frequency|频道=píndào=channel
+载|zài|to carry · also zǎi, to record|下载=xiàzài=to download
+钢|gāng|steel|钢铁=gāngtiě=steel
+慰|wèi|to calm, to comfort|安慰=ānwèi=to comfort
+悲|bēi|sorrow, sadness|悲观=bēiguān=pessimistic
+惭|cán|ashamed, humiliated|惭愧=cánkuì=ashamed
+愧|kuì|ashamed, regretful|惭愧=cánkuì=ashamed`],
+    ['HSK 5', 'Feelings, deeper', `
+操|cāo|to exercise; to manage|操场=cāochǎng=sports ground
+愁|chóu|anxious, worried|发愁=fāchóu=to worry
+荣|róng|glory, honor|荣幸=róngxìng=honoured
+愤|fèn|anger, indignation|愤怒=fènnù=angry
+怒|nù|anger, passion|愤怒=fènnù=angry
+疯|fēng|crazy, insane|疯狂=fēngkuáng=crazy
+狂|kuáng|insane, mad|疯狂=fēngkuáng=crazy
+念|niàn|to think of, to recall|念=niàn=to read aloud`],
+    ['HSK 5', 'Feelings, deeper 2', `
+豪|háo|brave, heroic|自豪=zìháo=proud
+恨|hèn|to dislike, to hate|恨=hèn=to hate
+慌|huāng|frantic, nervous|慌张=huāngzhāng=flustered
+灰|huī|ash; grey|灰=huī=grey; ash
+寂|jì|still, silent|寂寞=jìmò=lonely
+寞|mò|silent, still|寂寞=jìmò=lonely
+怖|bù|frightened, terrified|恐怖=kǒngbù=terrifying
+盼|pàn|to look forward to|盼望=pànwàng=to look forward to`],
+    ['HSK 5', 'Feelings, deeper 3', `
+绪|xù|mental state|情绪=qíngxù=mood
+忍|rěn|to endure, to bear|忍不住=rěnbuzhù=can't help (doing)
+舍|shè|house · also shě, to give up|宿舍=sùshè=dormitory
+痛|tòng|ache, pain|痛苦=tòngkǔ=pain; painful
+委|wěi|to entrust|委屈=wěiqu=to feel wronged
+屈|qū|to bend; wronged|委屈=wěiqu=to feel wronged
+奈|nài|(in "helpless")|无奈=wúnài=helpless
+吓|xià|to scare|吓了一跳=xià le yí tiào=gave me a fright`],
+    ['HSK 5', 'Feelings, deeper 4', `
+遗|yí|to leave behind|遗憾=yíhàn=a pity
+憾|hàn|regret, remorse|遗憾=yíhàn=pity, regret
+犹|yóu|still; as if|犹豫=yóuyù=to hesitate
+豫|yù|hesitant|犹豫=yóuyù=to hesitate
+恳|kěn|sincere, earnest|诚恳=chéngkěn=sincere
+纯|chún|pure, clean|单纯=dānchún=simple, pure
+胆|dǎn|courage; gall bladder|胆小=dǎnxiǎo=timid
+鬼|guǐ|ghost|胆小鬼=dǎnxiǎoguǐ=coward`],
+    ['HSK 5', 'Character and behaviour', `
+善|shàn|good, virtuous|善良=shànliáng=kind-hearted
+乖|guāi|obedient, well-behaved|乖=guāi=good, well-behaved
+糊|hú|paste; muddled|糊涂=hútu=muddled
+涂|tú|to smear|糊涂=hútu=muddled
+率|shuài|frank; to lead · also lǜ, rate|坦率=tǎnshuài=frank
+强|qiáng|strong · also qiǎng, to force|坚强=jiānqiáng=strong (inside)
+狡|jiǎo|cunning, deceitful|狡猾=jiǎohuá=cunning
+猾|huá|crafty, cunning|狡猾=jiǎohuá=cunning`],
+    ['HSK 5', 'Character and behaviour 2', `
+谨|jǐn|prudent, cautious|谨慎=jǐnshèn=careful
+慎|shèn|cautious, prudent|谨慎=jǐnshèn=careful
+敬|jìng|to respect, to honor|尊敬=zūnjìng=to respect
+劳|láo|to labor, to toil|勤劳=qínláo=hard-working
+良|liáng|good, virtuous|善良=shànliáng=kind-hearted
+灵|líng|quick; spirit|灵活=línghuó=flexible
+魅|mèi|magic, enchantment|魅力=mèilì=charm
+佩|pèi|to admire; to wear|佩服=pèifu=to admire`],
+    ['HSK 5', 'Character and behaviour 3', `
+谦|qiān|humble, modest|谦虚=qiānxū=modest
+虚|xū|empty; modest|谦虚=qiānxū=modest
+勤|qín|industrious, diligent|勤奋=qínfèn=diligent
+傻|shǎ|foolish, silly|傻=shǎ=silly
+私|sī|personal, private|自私=zìsī=selfish
+坦|tǎn|flat; frank|坦率=tǎnshuài=frank
+贴|tiē|to stick; close|体贴=tǐtiē=caring
+柔|róu|soft, supple|温柔=wēnróu=gentle`],
+    ['HSK 5', 'Character and behaviour 4', `
+孝|xiào|filial piety, obedience|孝顺=xiàoshùn=good to your parents
+肃|sù|serious|严肃=yánsù=serious
+毒|dú|poison|病毒=bìngdú=virus
+脖|bó|neck|脖子=bózi=neck
+残|cán|damaged|残疾=cánjí=disabled
+疾|jí|sickness, illness|残疾=cánjí=disabled
+厕|cè|toilet, washroom|厕所=cèsuǒ=toilet
+呼|hū|to breathe, to exhale|呼吸=hūxī=to breathe`],
+    ['HSK 5', 'Body and health', `
+膀|bǎng|shoulder, upper arm|肩膀=jiānbǎng=shoulder
+喷|pēn|to blow, to puff|打喷嚏=dǎpēntì=to sneeze
+嚏|tì|to sneeze|打喷嚏=dǎpēntì=to sneeze
+肺|fèi|lungs|肺=fèi=lung
+胳|gē|arms|胳膊=gēbo=arm
+膊|bo|(in "arm")|胳膊=gēbo=arm
+骨|gǔ|bone|骨头=gǔtou=bone
+胡|hú|reckless; beard|胡说=húshuō=nonsense!`],
+    ['HSK 5', 'Body and health 2', `
+肌|jī|muscle|肌肉=jīròu=muscle
+肩|jiān|shoulders|肩膀=jiānbǎng=shoulder
+营|yíng|camp; to run|营养=yíngyǎng=nutrition
+眉|méi|eyebrows|眉毛=méimao=eyebrows
+苗|miáo|sprout|苗条=miáotiao=slim
+疲|pí|weak, tired|疲劳=píláo=tired
+舌|shé|tongue|舌头=shétou=tongue
+眠|mián|sleep|失眠=shīmián=insomnia`],
+    ['HSK 5', 'Body and health 3', `
+寿|shòu|long life|寿命=shòumìng=lifespan
+拳|quán|fist|太极拳=tàijíquán=tai chi
+治|zhì|to treat, to cure; to govern|治疗=zhìliáo=treatment
+卫|wèi|to guard, to protect|卫生间=wèishēngjiān=bathroom
+胃|wèi|stomach|胃=wèi=stomach
+胸|xiōng|breast, bosom|胸=xiōng=chest
+痒|yǎng|to itch|痒=yǎng=itchy
+腰|yāo|waist, lower back|腰=yāo=waist, lower back`],
+    ['HSK 5', 'Body and health 4', `
+防|fáng|to protect, to defend|预防=yùfáng=to prevent
+诊|zhěn|to diagnose|诊断=zhěnduàn=diagnosis
+疗|liáo|to treat|治疗=zhìliáo=treatment
+装|zhuāng|to pack; to install; clothes|装=zhuāng=to pack; to install; to pretend
+摆|bǎi|to arrange, to display|摆=bǎi=to put, to set out
+叉|chā|fork|叉子=chāzi=fork
+插|chā|to insert, to stick in|插=chā=to insert, to plug in
+拆|chāi|to break open, to split up|拆=chāi=to take apart, to tear open`],
+    ['HSK 5', 'At home', `
+架|jià|frame, rack|书架=shūjià=bookshelf
+库|kù|storehouse|车库=chēkù=garage
+屉|ti|(in "drawer")|抽屉=chōuti=drawer
+帘|lián|curtain|窗帘=chuānglián=curtain
+毯|tǎn|rug, carpet|地毯=dìtǎn=carpet
+皂|zào|soap|肥皂=féizào=soap
+隔|gé|to separate, to partition|隔壁=gébì=next door
+壁|bì|partition, wall|隔壁=gébì=next door`],
+    ['HSK 5', 'At home 2', `
+壶|hú|jar, pot|壶=hú=kettle, pot
+夹|jiā|to pinch; clip|夹子=jiāzi=clip
+捡|jiǎn|to pick up, to gather|捡=jiǎn=to pick up
+剪|jiǎn|scissors|剪刀=jiǎndāo=scissors
+浇|jiāo|to spray, to sprinkle|浇=jiāo=to water (plants)
+胶|jiāo|glue, gum|胶水=jiāoshuǐ=glue
+盆|pén|basin, bowl|盆=pén=basin, pot
+扇|shàn|fan|扇子=shànzi=fan (hand-held)`],
+    ['HSK 5', 'At home 3', `
+勺|sháo|spoon, ladle|勺子=sháozi=spoon
+绳|shéng|string, rope|绳子=shéngzi=rope
+梳|shū|brush, comb|梳子=shūzi=comb
+锁|suǒ|lock, padlock|锁=suǒ=lock; to lock
+屋|wū|room, house|屋子=wūzi=room
+橡|xiàng|rubber; oak|橡皮=xiàngpí=eraser
+枕|zhěn|pillow|枕头=zhěntou=pillow
+饰|shì|to decorate|装饰=zhuāngshì=decoration`],
+    ['HSK 5', 'Cooking and food', `
+醋|cù|vinegar|醋=cù=vinegar
+淡|dàn|light, weak (taste)|淡=dàn=light, weak (taste, colour)
+滴|dī|to drip|滴=dī=a drop; to drip
+冻|dòng|to freeze|冻=dòng=to freeze
+罐|guàn|jar, jug|罐头=guàntou=tin, can
+柴|chái|firewood|火柴=huǒchái=match
+煎|jiān|to fry in fat or oil|煎=jiān=to fry
+酱|jiàng|sauce, paste|酱油=jiàngyóu=soy sauce`],
+    ['HSK 5', 'Cooking and food 2', `
+桔|jú|orange, tangerine|桔子=júzi=tangerine
+烤|kǎo|to bake, to cook|烤鸭=kǎoyā=roast duck
+鸭|yā|duck|烤鸭=kǎoyā=roast duck
+颗|kē|(for small round things)|颗=kē=(for small round things)
+矿|kuàng|mine; mineral|矿泉水=kuàngquánshuǐ=mineral water
+泉|quán|spring, fountain|矿泉水=kuàngquánshuǐ=mineral water
+蜡|là|wax|蜡烛=làzhú=candle
+烛|zhú|candle, taper|蜡烛=làzhú=candle`],
+    ['HSK 5', 'Cooking and food 3', `
+椒|jiāo|pepper, spice|辣椒=làjiāo=chilli
+烂|làn|overcooked, overripe|烂=làn=rotten; overcooked
+梨|lí|pear|梨=lí=pear
+粒|lì|grain|粒=lì=grain; (for small grains)
+粮|liáng|food, grain|粮食=liángshi=grain, food
+麦|mài|wheat, barley|小麦=xiǎomài=wheat
+馒|mán|steamed buns|馒头=mántou=steamed bun
+嫩|nèn|soft, delicate|嫩=nèn=tender`],
+    ['HSK 5', 'Cooking and food 4', `
+浓|nóng|strong, thick|浓=nóng=strong, thick
+碎|suì|to break, to smash|碎=suì=broken (into pieces)
+桃|táo|peach|桃=táo=peach
+土|tǔ|earth, soil|土豆=tǔdòu=potato
+炸|zhá|to deep-fry · also zhà, to explode|油炸=yóuzhá=deep-fried
+玉|yù|jade|玉米=yùmǐ=corn
+煮|zhǔ|to boil, to cook|煮=zhǔ=to boil
+领|lǐng|to lead; collar|领导=lǐngdǎo=leader`],
+    ['HSK 5', 'Shopping and services', `
+产|chǎn|to produce|产品=chǎnpǐn=product
+贷|dài|to borrow|贷款=dàikuǎn=loan
+款|kuǎn|funds, payment|付款=fùkuǎn=to pay
+牌|pái|sign; brand; card|名牌=míngpái=famous brand
+罚|fá|penalty, fine|罚款=fákuǎn=fine
+档|dàng|file; grade|档案=dàng'àn=file, record
+柜|guì|cabinet, cupboard|柜台=guìtái=counter
+汇|huì|to gather; to send money|汇率=huìlǜ=exchange rate`],
+    ['HSK 5', 'Shopping and services 2', `
+账|zhàng|accounts, bills|结账=jiézhàng=to pay the bill
+戒|jiè|to give up (a habit); ring|戒指=jièzhi=ring
+赔|péi|to compensate, to pay damages|赔偿=péicháng=compensation
+偿|cháng|to repay, to recompense|赔偿=péicháng=compensation
+欠|qiàn|to lack, to owe|欠=qiàn=to owe
+套|tào|cover; set|套=tào=set; (for flats, suits)
+税|shuì|taxes|税=shuì=tax
+艳|yàn|bright, colourful|鲜艳=xiānyàn=bright`],
+    ['HSK 5', 'Shopping and services 3', `
+项|xiàng|item|项目=xiàngmù=project
+链|liàn|chain, wire|项链=xiàngliàn=necklace
+询|xún|to ask about, to inquire into|咨询=zīxún=to consult
+咨|zī|to inquire, to consult|咨询=zīxún=to consult
+紫|zǐ|purple, violet|紫=zǐ=purple
+器|qì|device|机器=jīqì=machine
+统|tǒng|to unite; system|系统=xìtǒng=system
+施|shī|to carry out|设施=shèshī=facilities`],
+    ['HSK 5', 'Money and business', `
+厂|chǎng|factory|工厂=gōngchǎng=factory
+股|gǔ|share, portion|股票=gǔpiào=shares, stock
+设|shè|to set up|设备=shèbèi=equipment
+属|shǔ|to belong to|金属=jīnshǔ=metal
+益|yì|to profit, to benefit|利益=lìyì=interest, benefit
+贸|mào|commerce, trade|贸易=màoyì=trade
+煤|méi|coal|煤炭=méitàn=coal
+炭|tàn|charcoal|煤炭=méitàn=coal`],
+    ['HSK 5', 'Money and business 2', `
+源|yuán|source|资源=zīyuán=resources
+企|qǐ|to hope; enterprise|企业=qǐyè=company
+投|tóu|to throw; to invest|投资=tóuzī=investment
+销|xiāo|to sell|销售=xiāoshòu=sales
+骤|zhòu|sudden; step|步骤=bùzhòu=step
+席|xí|seat; to attend|出席=chūxí=to attend
+辞|cí|words, speech|辞职=cízhí=to resign
+措|cuò|to arrange|措施=cuòshī=measure`],
+    ['HSK 5', 'At the office', `
+余|yú|extra, the rest|其余=qíyú=the rest
+雇|gù|to hire|雇佣=gùyōng=to employ
+佣|yōng|to hire|雇佣=gùyōng=to employ
+模|mó|model; to imitate|模仿=mófǎng=to imitate
+录|lù|to record|记录=jìlù=to record; record
+阶|jiē|stairs, steps|阶段=jiēduàn=stage
+秘|mì|secret, mysterious|秘书=mìshū=secretary
+召|zhào|to call together|召开=zhàokāi=to hold (a meeting)`],
+    ['HSK 5', 'At the office 2', `
+挣|zhèng|to earn · also zhēng, to struggle|挣钱=zhèng qián=to earn money
+执|zhí|to hold; to carry out|执照=zhízhào=licence
+裁|cái|to cut; to judge|总裁=zǒngcái=president (of a company)
+辑|jí|to edit|编辑=biānjí=editor
+测|cè|to measure|测验=cèyàn=test, quiz
+卷|juǎn|to roll up · also juàn, volume|卷=juǎn=to roll up; roll
+逻|luó|(in "logic")|逻辑=luójí=logic
+谜|mí|riddle, puzzle|谜语=míyǔ=riddle`],
+    ['HSK 5', 'University and learning', `
+摄|shè|to take (photos)|摄影=shèyǐng=photography
+诗|shī|poetry|诗=shī=poem
+践|jiàn|to carry out|实践=shíjiàn=practice
+宿|sù|to stay overnight|宿舍=sùshè=dormitory
+纲|gāng|outline|提纲=tígāng=outline
+哲|zhé|wise|哲学=zhéxué=philosophy
+辩|biàn|to argue, to dispute|辩论=biànlùn=debate
+赞|zàn|to praise|赞成=zànchéng=to agree with`],
+    ['HSK 5', 'Ideas and arguments', `
+承|chéng|to undertake, to bear|承认=chéngrèn=to admit
+析|xī|to analyse|分析=fēnxī=to analyse
+核|hé|core; nucleus|核心=héxīn=core
+建|jiàn|to build, to erect|建议=jiànyì=suggestion; to suggest
+抗|kàng|to resist|抗议=kàngyì=to protest
+显|xiǎn|clear, evident|明显=míngxiǎn=obvious
+劝|quàn|to recommend, to advise|劝=quàn=to advise, to urge
+倡|chàng|to advocate|提倡=tíchàng=to promote`],
+    ['HSK 5', 'Linking words, formal', `
+亏|kuī|to lose; thanks to|幸亏=xìngkuī=luckily
+凡|fán|ordinary; every|平凡=píngfán=ordinary
+仿|fǎng|to imitate, to copy|仿佛=fǎngfú=as if
+佛|fó|Buddha; (in "as if")|仿佛=fǎngfú=as if
+宁|nìng|would rather · also níng, calm|宁可=nìngkě=would rather
+似|sì|similar; to seem|似乎=sìhū=it seems
+未|wèi|not yet|未来=wèilái=future
+旦|dàn|dawn; day|元旦=Yuándàn=New Year's Day`],
+    ['HSK 5', 'Time and order', `
+傍|bàng|near (in time)|傍晚=bàngwǎn=dusk
+曾|céng|once, before|曾经=céngjīng=once
+立|lì|to stand; at once|立即=lìjí=immediately
+初|chū|beginning, initial|最初=zuìchū=at first
+古|gǔ|old, ancient|古代=gǔdài=ancient times
+临|lín|to draw near, to approach|临时=línshí=temporary; at the last minute
+陆|lù|land|陆地=lùdì=land
+轮|lún|wheel|轮流=lúnliú=to take turns`],
+    ['HSK 5', 'Time and order 2', `
+依|yī|to rely on|依然=yīrán=still
+旬|xún|ten-day period|中旬=zhōngxún=middle of the month
+彼|bǐ|that, those|彼此=bǐcǐ=each other
+匆|cōng|hastily, hurriedly|匆忙=cōngmáng=in a hurry
+独|dú|alone, independent|单独=dāndú=alone
+致|zhì|to send; to cause|一致=yīzhì=unanimous; consistent
+赶|gǎn|to pursue, to overtake|赶紧=gǎnjǐn=hurry up
+急|jí|anxious, worried|急忙=jímáng=hastily`],
+    ['HSK 5', 'How it happens: adverbs', `
+均|jūn|equal, even|平均=píngjūn=average
+匀|yún|equal|均匀=jūnyún=even
+悄|qiāo|quiet, silent|悄悄=qiāoqiāo=quietly
+丝|sī|silk, fine thread|丝毫=sīháo=the slightest
+毫|háo|fine hair|丝毫=sīháo=the slightest
+稳|wěn|steady, stable|稳定=wěndìng=stable
+迅|xùn|quick, hasty|迅速=xùnsù=rapid
+敌|dí|enemy, foe|敌人=dírén=enemy`],
+    ['HSK 5', 'People around us', `
+姑|gū|father's sister|姑姑=gūgu=aunt (father's sister)
+娘|niáng|mother; young woman|姑娘=gūniang=girl
+官|guān|official, public servant|官=guān=official
+华|huá|splendid; China|华裔=huáyì=ethnic Chinese
+裔|yì|progeny, descendants|华裔=Huáyì=of Chinese descent
+皇|huáng|royal, imperial|皇帝=huángdì=emperor
+伙|huǒ|partner|伙伴=huǒbàn=partner
+伴|bàn|companion, comrade|伙伴=huǒbàn=partner, companion`],
+    ['HSK 5', 'People around us 2', `
+嘉|jiā|excellent|嘉宾=jiābīn=guest
+舅|jiù|mother's brother, uncle|舅舅=jiùjiu=uncle (mother's brother)
+姥|lǎo|grandma (mother's side)|姥姥=lǎolao=grandma
+青|qīng|green, blue; young|青少年=qīngshàonián=teenager
+兵|bīng|soldier|士兵=shìbīng=soldier
+王|wáng|king|王子=wángzǐ=prince
+雄|xióng|male; heroic|英雄=yīngxióng=hero
+移|yí|to shift, to move about|移民=yímín=to immigrate; immigrant`],
+    ['HSK 5', 'People around us 3', `
+祖|zǔ|ancestor, forefather|祖先=zǔxiān=ancestors
+罪|zuì|sin, vice|罪犯=zuìfàn=criminal
+犯|fàn|criminal|罪犯=zuìfàn=criminal
+宝|bǎo|treasure, jewel|宝贝=bǎobèi=baby, darling; treasure
+贝|bèi|shell|宝贝=bǎobèi=darling
+称|chēng|to call; to weigh|称呼=chēnghu=to call, to address
+沟|gōu|ditch, drain|沟通=gōutōng=to communicate
+姻|yīn|relatives by marriage|婚姻=hūnyīn=marriage`],
+    ['HSK 5', 'Love, marriage and getting on', `
+庭|tíng|courtyard; court|家庭=jiātíng=family
+乡|xiāng|country, village|家乡=jiāxiāng=hometown
+嫁|jià|to marry (a man)|嫁=jià=to marry (a man)
+聚|jù|to assemble, to collect|聚会=jùhuì=party, get-together
+恋|liàn|love|恋爱=liànài=to be in love
+矛|máo|spear, lance|矛盾=máodùn=contradiction; conflict
+盾|dùn|shield|矛盾=máodùn=contradiction; conflict
+娶|qǔ|to marry, to take a wife|娶=qǔ=to marry (a woman)`],
+    ['HSK 5', 'Love, marriage and getting on 2', `
+吻|wěn|to kiss|吻=wěn=kiss
+宴|yàn|banquet, feast|宴会=yànhuì=banquet
+拥|yōng|to hold; to crowd|拥抱=yōngbào=to hug
+布|bù|cloth; to announce|布=bù=cloth
+革|gé|to change; leather|改革=gǎigé=reform
+军|jūn|army, military|军事=jūnshì=military
+矩|jǔ|rule; carpenter's square|规矩=guīju=rules, manners
+籍|jí|register, record|国籍=guójí=nationality`],
+    ['HSK 5', 'Society and government', `
+枪|qiāng|gun|枪=qiāng=gun
+侵|qīn|to invade, to encroach upon|侵略=qīnlu:è=invasion
+略|lüè|outline; to leave out|省略=shěnglüè=to leave out
+权|quán|authority, power|权力=quánlì=power
+战|zhàn|war, fighting|战争=zhànzhēng=war
+威|wēi|might, power|威胁=wēixié=threat
+胁|xié|to threaten, to coerce|威胁=wēixié=threat
+违|wéi|to violate, to disobey|违反=wéifǎn=to break (a rule)`],
+    ['HSK 5', 'Society and government 2', `
+武|wǔ|military|武器=wǔqì=weapon
+宣|xuān|to proclaim, to declare|宣布=xuānbù=to announce
+义|yì|right conduct, propriety|义务=yìwù=duty
+政|zhèng|government, politics|政府=zhèngfǔ=government
+策|cè|plan, policy|政策=zhèngcè=policy
+府|fǔ|seat of government|政府=zhèngfǔ=government
+秩|zhì|order|秩序=zhìxù=order
+遵|zūn|to follow, to comply with|遵守=zūnshǒu=to obey (rules)`],
+    ['HSK 5', 'Society and government 3', `
+守|shǒu|to defend, to guard|遵守=zūnshǒu=to obey (rules)
+岸|àn|beach, coast|岸=àn=shore, bank
+虹|hóng|rainbow|彩虹=cǎihóng=rainbow
+岛|dǎo|island|岛=dǎo=island
+震|zhèn|shake, quake|地震=dìzhèn=earthquake
+吨|dūn|ton|吨=dūn=ton
+固|gù|solid, firm|固定=gùdìng=fixed
+雷|léi|thunder|雷=léi=thunder`],
+    ['HSK 5', 'Nature and the environment', `
+厘|lí|one hundredth; centi-|厘米=límǐ=centimetre
+秒|miǎo|second (of time)|秒=miǎo=second (of time)
+木|mù|wood|木头=mùtou=wood
+氛|fēn|atmosphere|气氛=qìfēn=atmosphere
+燃|rán|to ignite, to burn|燃烧=ránshāo=to burn
+融|róng|to melt, to fuse|融化=rónghuà=to melt
+漠|mò|desert|沙漠=shāmò=desert
+滩|tān|beach|沙滩=shātān=beach`],
+    ['HSK 5', 'Nature and the environment 2', `
+闪|shǎn|flash, lightning|闪电=shǎndiàn=lightning
+石|shí|stone, rock|石头=shítou=stone
+田|tián|field, farm|田野=tiányě=fields
+野|yě|field, open country|田野=tiányě=fields
+透|tòu|to pierce, to penetrate|透明=tòumíng=transparent
+雾|wù|fog, mist|雾=wù=fog
+灭|miè|to extinguish|消灭=xiāomiè=to wipe out
+液|yè|fluid, liquid|液体=yètǐ=liquid`],
+    ['HSK 5', 'Nature and the environment 3', `
+宇|yǔ|space, universe|宇宙=yǔzhòu=universe
+宙|zhòu|(in "universe")|宇宙=yǔzhòu=universe
+灾|zāi|disaster, catastrophe|灾害=zāihài=disaster
+竹|zhú|bamboo|竹子=zhúzi=bamboo
+翅|chì|wings|翅膀=chìbǎng=wing
+宠|chǒng|to spoil; pet|宠物=chǒngwù=pet
+钓|diào|fishhook|钓=diào=to fish (with a rod)
+洞|dòng|cave, grotto|洞=dòng=hole, cave`],
+    ['HSK 5', 'Animals', `
+鸽|gē|pigeon, dove|鸽子=gēzi=pigeon
+蝴|hú|butterfly|蝴蝶=húdié=butterfly
+蝶|dié|butterfly|蝴蝶=húdié=butterfly
+狼|láng|wolf|狼=láng=wolf
+鼠|shǔ|rat, mouse|老鼠=lǎoshǔ=mouse, rat
+龙|lóng|dragon|龙=lóng=dragon
+蜜|mì|honey, nectar|蜜蜂=mìfēng=bee
+蜂|fēng|bee, wasp|蜜蜂=mìfēng=bee`],
+    ['HSK 5', 'Animals 2', `
+蛇|shé|snake|蛇=shé=snake
+兔|tù|rabbit, hare|兔子=tùzi=rabbit
+尾|wěi|tail|尾巴=wěiba=tail
+巴|bā|to hope for; (ending of some nouns)|尾巴=wěiba=tail
+裹|guǒ|to wrap, to encircle|包裹=bāoguǒ=parcel
+厢|xiāng|side-room, wing|车厢=chēxiāng=train carriage
+弯|wān|bend, curve|弯=wān=bent; to bend
+驾|jià|to drive, to ride|驾驶=jiàshǐ=to drive`],
+    ['HSK 5', 'Travel and transport', `
+驶|shǐ|to drive, to pilot|驾驶=jiàshǐ=to drive
+落|luò|to fall|降落=jiàngluò=to land
+郊|jiāo|suburbs, outskirts|郊区=jiāoqū=suburbs
+俱|jù|all, together|俱乐部=jùlèbù=club
+览|lǎn|to look over, to inspect|游览=yóulǎn=to go sightseeing
+胜|shèng|victory|名胜=míngshèng=famous sight
+摩|mó|to rub|摩托车=mótuōchē=motorbike
+托|tuō|to hold up; to entrust|委托=wěituō=to entrust`],
+    ['HSK 5', 'Travel and transport 2', `
+途|tú|way, road|长途=chángtú=long-distance
+寺|sì|temple|寺庙=sìmiào=temple
+庙|miào|temple, shrine|寺庙=sìmiào=temple
+塔|tǎ|tower, spire|塔=tǎ=tower, pagoda
+返|fǎn|to restore, to return|往返=wǎngfǎn=return (journey)
+置|zhì|to place|位置=wèizhì=position
+县|xiàn|county, district|县=xiàn=county
+封|fēng|envelope, letter|信封=xìnfēng=envelope`],
+    ['HSK 5', 'Travel and transport 3', `
+挤|jǐ|to squeeze, to push against|拥挤=yōngjǐ=crowded
+局|jú|office; situation|邮局=yóujú=post office
+编|biān|to knit, to weave|编辑=biānjí=to edit; editor
+采|cǎi|to collect, to gather|采访=cǎifǎng=to interview
+池|chí|pool, pond|电池=diànchí=battery
+版|bǎn|printing block, edition|出版=chūbǎn=to publish
+磁|cí|magnetic|磁带=cídài=cassette tape
+幕|mù|curtain, screen|字幕=zìmù=subtitles`],
+    ['HSK 5', 'Media and technology', `
+浏|liú|(in "to browse")|浏览=liúlǎn=to browse
+删|shān|to delete|删除=shānchú=to delete
+讯|xùn|news, information|通讯=tōngxùn=communication
+示|shì|to show|显示=xiǎnshì=to show, to display
+粘|zhān|viscous, sticky|粘贴=zhāntiē=to paste
+占|zhàn|to take up|占线=zhànxiàn=the line is busy
+振|zhèn|to shake; to rouse|振动=zhèndòng=to vibrate
+鞭|biān|whip|鞭炮=biānpào=firecrackers`],
+    ['HSK 5', 'Sport and free time', `
+炮|pào|cannon, artillery|鞭炮=biānpào=firecrackers
+夕|xī|evening|除夕=Chúxī=New Year's Eve
+俗|sú|custom; vulgar|风俗=fēngsú=custom
+冠|guàn|first, champion · also guān, cap|冠军=guànjūn=champion
+滑|huá|to slip, to slide|滑冰=huábīng=to skate
+庆|qìng|to congratulate, to celebrate|庆祝=qìngzhù=to celebrate
+闲|xián|idle, free|休闲=xiūxián=leisure
+射|shè|to shoot, to eject|射击=shèjī=shooting`],
+    ['HSK 5', 'Sport and free time 2', `
+击|jī|to strike, to hit|射击=shèjī=shooting
+棋|qí|chess|下棋=xià qí=to play chess
+欣|xīn|glad|欣赏=xīnshǎng=to appreciate
+赏|shǎng|reward|欣赏=xīnshǎng=to appreciate
+娱|yú|pleasure, enjoyment|娱乐=yúlè=entertainment
+避|bì|to avoid, to turn away|逃避=táobì=to avoid, to escape
+踩|cǎi|to step on|踩=cǎi=to step on
+冲|chōng|to rush; to rinse|冲=chōng=to rush`],
+    ['HSK 5', 'Doing things with your hands', `
+闯|chuǎng|to rush in, to charge in|闯=chuǎng=to rush, to charge
+吹|chuī|to blow, to puff|吹=chuī=to blow
+挡|dǎng|to block, to obstruct|挡=dǎng=to block
+倒|dǎo|to fall over · also dào, to pour|倒霉=dǎoméi=unlucky
+堆|duī|crowd, heap|堆=duī=pile; to pile up
+蹲|dūn|to squat, to crouch|蹲=dūn=to squat
+躲|duǒ|to evade, to escape|躲藏=duǒcáng=to hide
+藏|cáng|to conceal, to hide|躲藏=duǒcáng=to hide`],
+    ['HSK 5', 'Doing things with your hands 2', `
+挥|huī|to wave|挥=huī=to wave
+扶|fú|to support, to protect|扶=fú=to support (with your hand)
+滚|gǔn|to boil, to roll|滚=gǔn=to roll; get lost!
+捐|juān|to give, to donate|捐=juān=to donate
+拦|lán|to block, to hinder|拦=lán=to stop, to block
+摸|mō|to caress, to stroke|摸=mō=to touch
+拍|pāi|to clap, to tap|拍=pāi=to pat; to take (a photo)
+披|pī|to drape over the shoulders|披=pī=to drape over your shoulders`],
+    ['HSK 5', 'Doing things with your hands 3', `
+牵|qiān|to drag, to pull|牵=qiān=to lead (by the hand)
+抢|qiǎng|to grab, to rob|抢=qiāng=to grab; to rob
+洒|sǎ|to sprinkle, to spill|洒=sǎ=to spill, to sprinkle
+晒|shài|to dry in the sun|晒=shài=to dry in the sun; sunny
+伸|shēn|to extend, to stretch out|伸=shēn=to stretch out
+摔|shuāi|to fall, to stumble|摔=shuāi=to fall; to drop
+甩|shuǎi|to throw away, to fling|甩=shuǎi=to swing, to fling
+撕|sī|to rip, to tear|撕=sī=to tear`],
+    ['HSK 5', 'Doing things with your hands 4', `
+逃|táo|to abscond, to dodge|逃=táo=to run away
+吐|tǔ|to vomit, to spew out|吐=tǔ=to spit
+摇|yáo|to rock, to shake|摇=yáo=to shake
+咬|yǎo|to bite, to gnaw|咬=yǎo=to bite
+摘|zhāi|to pick, to pluck|摘=zhāi=to pick; to take off
+睁|zhēng|to open one's eyes|睁=zhēng=to open (your eyes)
+抓|zhuā|to clutch, to grab|抓紧=zhuājǐn=to hurry, to make the most of
+促|cù|to urge|促进=cùjìn=to promote`],
+    ['HSK 5', 'Change and results', `
+繁|fán|many; complex|繁荣=fánróng=prosperous
+恢|huī|to recover|恢复=huīfù=to recover
+趋|qū|to hurry, to hasten|趋势=qūshì=trend
+势|shì|power, force|趋势=qūshì=trend
+升|shēng|to rise|升=shēng=to rise
+损|sǔn|to damage, to harm|损失=sǔnshī=loss
+缩|suō|to withdraw, to shrink|缩短=suōduǎn=to shorten
+形|xíng|form, shape|形成=xíngchéng=to form`],
+    ['HSK 5', 'Change and results 2', `
+涨|zhǎng|to rise (prices, water)|涨=zhǎng=to rise (price)
+转|zhuǎn|to turn; to pass on|转变=zhuǎnbiàn=to change
+薄|báo|thin|薄=báo=thin
+型|xíng|pattern, model|大型=dàxíng=large
+横|héng|horizontal, across|横=héng=horizontal
+尖|jiān|sharp, pointed|尖锐=jiānruì=sharp
+锐|ruì|sharp, pointed|尖锐=jiānruì=sharp
+巨|jù|large, huge|巨大=jùdà=huge`],
+    ['HSK 5', 'Describing things', `
+朴|pǔ|plain|朴素=pǔsù=plain
+浅|qiǎn|shallow; light (colour)|浅=jiān=shallow; light (colour)
+髦|máo|(in "fashionable")|时髦=shímáo=fashionable
+尚|shàng|still; to value|时尚=shíshàng=fashion
+殊|shū|different, special|特殊=tèshū=special
+征|zhēng|to recruit; sign|特征=tèzhēng=feature
+歪|wāi|slanted, askew|歪=wāi=crooked
+伟|wěi|great, imposing|雄伟=xióngwěi=magnificent`],
+    ['HSK 5', 'Describing things 2', `
+斜|xié|slanting, sloping|斜=xié=slanting
+册|cè|book, volume|册=cè=volume, copy (of a book)
+催|cuī|to press, to urge|催=cuī=to hurry (someone)
+霉|méi|mould|倒霉=dǎoméi=unlucky
+废|fèi|useless; to abolish|废话=fèihuà=nonsense
+令|lìng|order; to make|命令=mìnglìng=order
+嘱|zhǔ|to tell, to instruct|嘱咐=zhǔfu=to tell, to instruct
+咐|fù|to instruct|嘱咐=zhǔfu=to tell, to instruct`],
+    ['HSK 5', 'More useful words', `
+唉|āi|(a sigh)|唉=āi=sigh; oh well
+棒|bàng|stick, club|棒=bàng=great!; stick
+丙|bǐng|third|丙=bǐng=third (C, in a list)
+朝|cháo|dynasty; towards · also zhāo, morning|朝代=cháodài=dynasty
+丑|chǒu|ugly|丑=chǒu=ugly
+臭|chòu|to reek, to smell|臭=chòu=smelly
+呆|dāi|to stay; dull|呆=dāi=to stay; dull
+幅|fú|(for pictures)|一幅画=yì fú huà=a painting`],
+    ['HSK 5', 'More useful words 2', `
+构|gòu|to build|结构=jiégòu=structure
+哈|hā|ha|哈哈=hāha=ha ha
+甲|jiǎ|first; shell|甲=jiǎ=first (A, in a list)
+届|jiè|(for events, graduating years)|届=jiè=(for events, graduating classes)
+类|lèi|kind, type|人类=rénlèi=humanity
+某|mǒu|a certain|某=mǒu=a certain
+匹|pǐ|(for horses)|一匹马=yì pǐ mǎ=a horse
+迹|jì|trace|奇迹=qíjì=miracle`],
+    ['HSK 5', 'More useful words 3', `
+圈|quān|circle|圈=juān=circle, ring
+团|tuán|group; ball|团=tuán=group
+瞎|xiā|blind, reckless|瞎=xiā=blind
+状|zhuàng|shape; state|状态=zhuàngtài=state
+乙|yǐ|second|乙=yǐ=second (B, in a list)
+阵|zhèn|(for bursts: rain, wind)|一阵雨=yí zhèn yǔ=a shower
+宗|zōng|ancestor; religion|宗教=zōngjiào=religion
+综|zōng|to sum up|综合=zōnghé=comprehensive`],
+    ['HSK 5', 'Skills, methods and making things', `
+创|chuàng|to create|创造=chuàngzào=to create
+配|pèi|to match; to go with|配合=pèihé=to cooperate
+辅|fǔ|to help|辅导=fǔdǎo=to tutor
+筑|zhù|to build|建筑=jiànzhù=building
+训|xùn|to train; to teach|训练=xùnliàn=to train
+控|kòng|to control|控制=kòngzhì=to control
+培|péi|to cultivate|培养=péiyǎng=to train
+维|wéi|to maintain|维护=wéihù=to maintain`],
+    ['HSK 5', 'Skills, methods and making things 2', `
+协|xié|to help; jointly|协调=xiétiáo=to coordinate
+域|yù|area, field|领域=lǐngyù=field
+斗|dòu|to fight|奋斗=fèndòu=to strive
+贡|gòng|tribute|贡献=gòngxiàn=contribution
+献|xiàn|to offer|贡献=gòngxiàn=contribution
+幻|huàn|illusion|幻想=huànxiǎng=fantasy
+迫|pò|to force|迫切=pòqiè=urgent
+誉|yù|reputation|荣誉=róngyù=honour`],
+    ['HSK 5', 'Dreams and goals', `
+挑|tiǎo|to stir up · also tiāo, to choose|挑战=tiǎozhàn=challenge
+享|xiǎng|to enjoy|享受=xiǎngshòu=to enjoy
+辈|bèi|generation|一辈子=yíbèizi=all your life
+珍|zhēn|precious|珍惜=zhēnxī=to treasure
+追|zhuī|to chase|追求=zhuīqiú=to pursue
+刺|cì|to stab; thorn|刺激=cìjī=exciting
+讽|fěng|to mock|讽刺=fěngcì=sarcasm
+喊|hǎn|to shout, to yell|喊=hǎn=to shout`],
+    ['HSK 5', 'Praise, blame and talking', `
+触|chù|to touch|接触=jiēchù=contact
+夸|kuā|to praise; to boast|夸=kuā=to praise
+描|miáo|to describe; to trace|描写=miáoxiě=to describe
+碰|pèng|to bump; to meet|碰见=pèngjiàn=to run into
+嚷|rǎng|to shout, to roar|嚷=rǎng=to shout
+叙|xù|to narrate|叙述=xùshù=to narrate
+述|shù|to tell|叙述=xùshù=to narrate
+恶|è|bad, evil|恶劣=èliè=very bad`],
+    ['HSK 5', 'Strong, close, careful: describing more', `
+劣|liè|poor quality|恶劣=èliè=very bad
+泛|fàn|broad; to float|广泛=guǎngfàn=wide-ranging
+跃|yuè|to jump|活跃=huóyuè=lively
+烈|liè|fierce|激烈=jīliè=intense
+艰|jiān|hard|艰苦=jiānkǔ=hard, tough
+靠|kào|to lean on; near|可靠=kěkào=reliable
+陌|mò|strange|陌生=mòshēng=unfamiliar
+衡|héng|balance|平衡=pínghéng=balance`],
+    ['HSK 5', 'Strong, close, careful: describing more 2', `
+妙|miào|wonderful|巧妙=qiǎomiào=clever
+唯|wéi|only|唯一=wéiyī=only
+俊|jùn|handsome|英俊=yīngjùn=handsome
+悠|yōu|long, leisurely|悠久=yōujiǔ=long (history)
+补|bǔ|to fix, to mend|补充=bǔchōng=to add
+耽|dān|to delay|耽误=dānwu=to delay
+妨|fáng|to hinder|妨碍=fáng'ài=to get in the way
+碍|ài|to hinder|妨碍=fáng'ài=to get in the way`],
+    ['HSK 5', 'Everyday verbs, more', `
+闭|bì|to shut, to close|关闭=guānbì=to close
+阻|zǔ|to hinder, to impede|阻止=zǔzhǐ=to stop
+抄|chāo|to copy|抄=chāo=to copy
+趁|chèn|while; to take the chance|趁=chèn=while (you have the chance)
+盖|gài|to cover, to hide|盖=gài=to cover; to build; lid
+搞|gǎo|to do, to fix|搞=gǎo=to do, to get
+缓|huǎn|slow, gradual|缓解=huǎnjiě=to ease, to relieve
+砍|kǎn|to hack, to chop|砍=kǎn=to chop`],
+    ['HSK 5', 'Relax, search, wrap up: more verbs', `
+漏|lòu|to leak|漏=lòu=to leak
+露|lòu|to show · also lù, dew|露=lòu=to show, to reveal
+队|duì|team; line|排队=páiduì=to queue
+飘|piāo|to float|飘=piāo=to float, to drift
+凭|píng|based on; to lean on|凭=píng=based on
+瞧|qiáo|to glance at, to look at|瞧=qiáo=to look
+绕|rào|to entwine, to wind around|绕=rào=to go around
+杀|shā|to kill, to murder|杀=shā=to kill`],
+    ['HSK 5', 'Relax, search, wrap up: more verbs 2', `
+劲|jìn|strength|使劲儿=shǐjìnr=to make an effort
+烫|tàng|to scald|烫=tàng=very hot
+歇|xiē|to stop, to rest|歇=xiē=to rest
+寻|xún|to look for|寻找=xúnzhǎo=to look for
+醉|zuì|intoxicated, drunk|醉=zuì=drunk
+玻|bō|glass|玻璃=bōli=glass
+璃|li|(in "glass")|玻璃=bōli=glass
+德|dé|virtue|道德=dàodé=morality`],
+    ['HSK 5', 'The wider world', `
+顶|dǐng|top|顶=dǐng=top; (for hats)
+妇|fù|woman|妇女=fùnǚ=woman
+尘|chén|dust|灰尘=huīchén=dust
+铃|líng|small bell|铃=líng=bell
+棉|mián|cotton|棉花=miánhua=cotton
+绸|chóu|silk|丝绸=sīchóu=silk
+铜|tóng|copper, bronze|铜=tóng=copper
+夜|yè|night, dark|夜=yè=night`],
+    ['HSK 5', 'The wider world 2', `
+幼|yòu|young|幼儿园=yòu'éryuán=kindergarten
+彻|chè|thorough|彻底=chèdǐ=thorough
+沉|chén|to sink; heavy|沉默=chénmò=silent
+逗|dòu|to tease; funny|逗=dòu=to tease; funny
+抖|dǒu|to shake|发抖=fādǒu=to shiver
+纷|fēn|many, mixed|纷纷=fēnfēn=one after another
+脆|cuì|crisp|干脆=gāncuì=simply, just
+乏|fá|to lack; tired|缺乏=quēfá=to lack`],
+    ['HSK 5', 'More useful words for B2', `
+启|qǐ|to open; to start|启发=qǐfā=to inspire
+弱|ruò|weak, fragile|弱=ruò=weak
+缘|yuán|reason; fate|缘故=yuángù=reason
+智|zhì|wise|智慧=zhìhuì=wisdom
+慧|huì|wise|智慧=zhìhuì=wisdom
+姿|zī|posture|姿势=zīshì=posture`],
   ];
 
   const groups = [], seen = new Set(), count = {};
