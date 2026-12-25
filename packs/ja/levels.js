@@ -2603,7 +2603,8 @@ pressed on both sides|頰0|A big person with someone pressing in on each side.`;
       p.level = Math.min(p.level, level);
       return p.id;
     });
-    chars.push({ id: 'k:' + th, kind: 'char', level, th, en: meanings(en), read: [hira(read)], readLabel: read === hira(read) ? 'kun reading' : 'on reading', story, readStory, needs, other: list(also),
+    // Spoken from its kana: a voice given the bare kanji picks any of its readings.
+    chars.push({ id: 'k:' + th, kind: 'char', level, th, say: hira(read), en: meanings(en), read: [hira(read)], readLabel: read === hira(read) ? 'kun reading' : 'on reading', story, readStory, needs, other: list(also),
       ...(all.has(th) && { note: `All its usual readings: ${all.get(th)}` }) });
     for (const w of list(ws, ';')) {
       const [wth, kana, wen, other] = w.split('='), inside = [...new Set([...wth].filter(isKanji))];
