@@ -1607,7 +1607,7 @@
 籍|jí|register, record|国籍=guójí=nationality`],
     ['HSK 5', 'Society and government', `
 枪|qiāng|gun|枪=qiāng=gun
-侵|qīn|to invade, to encroach upon|侵略=qīnlu:è=invasion
+侵|qīn|to invade, to encroach upon|侵略=qīnlüè=invasion
 略|lüè|outline; to leave out|省略=shěnglüè=to leave out
 权|quán|authority, power|权力=quánlì=power
 战|zhàn|war, fighting|战争=zhànzhēng=war
