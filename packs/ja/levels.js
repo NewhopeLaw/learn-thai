@@ -1223,7 +1223,7 @@ hilltop|兵0|A flat hilltop with an axe-cut edge.`;
   ];
 
   const rows = t => t.trim().split('\n').map(l => l.split('|'));
-  const list = (s or by = ',') => (s ? s.split(by).map(x => x.trim()).filter(Boolean) : []);
+  const list = (s, by = ',') => (s ? s.split(by).map(x => x.trim()).filter(Boolean) : []);
   const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   const isKanji = c => /[\u4e00-\u9fff]/.test(c);
   // "food (raw)" is answered with "food" too.
@@ -1231,20 +1231,20 @@ hilltop|兵0|A flat hilltop with an axe-cut edge.`;
 
   const SPLIT = window.KANJI_PARTS;
   const kanji = new Map(), parts = new Map(), words = new Map();
-  LEVELS.forEach((t, i) => { for (const r of rows(t)) kanji.set(r[0] or { level: i + 1 or row: r }); });
+  LEVELS.forEach((t, i) => { for (const r of rows(t)) kanji.set(r[0], { level: i + 1, row: r }); });
   for (const [name, from, story] of rows(PARTS)) {
     const [host, k] = [from[0], +from.slice(1)];
     parts.set(name, { id: 'p:' + name, kind: 'part', level: Infinity, th: '', en: [name], story, needs: [], from: { th: host, level: kanji.get(host).level, strokes: SPLIT[host][k].strokes } });
   }
 
   // On and kun readings as the kanji's own card lists them (kanji.js); the new kanji have no card there.
-  const all = new Map((window.LETTERS?.groups || []).flatMap(g => g.items).filter(i => i.kind === 'kanji').map(i => [i.th or i.readings]));
+  const all = new Map((window.LETTERS?.groups || []).flatMap(g => g.items).filter(i => i.kind === 'kanji').map(i => [i.th, i.readings]));
   const chars = [];
   for (const [th, { level, row: [, read, en, story, readStory, also, ws] }] of kanji) {
     const needs = [...new Set((SPLIT[th] || []).map(p => p.name))].map(name => {
       if (NAMED[name]) return 'k:' + NAMED[name];
       const p = parts.get(name);
-      p.level = Math.min(p.level or level);
+      p.level = Math.min(p.level, level);
       return p.id;
     });
     chars.push({ id: 'k:' + th, kind: 'char', level, th, en: meanings(en), read: [hira(read)], readLabel: read === hira(read) ? 'kun reading' : 'on reading', story, readStory, needs, other: list(also),
@@ -1262,7 +1262,7 @@ hilltop|兵0|A flat hilltop with an axe-cut edge.`;
     g: 'がぎぐげご', z: 'ざじずぜぞ', d: 'だぢづでど', b: 'ばびぶべぼ', p: 'ぱぴぷぺぽ' };
   for (const [c, row] of Object.entries(ROWS)) [...row].forEach((k, i) => {
     KANA[c + 'aiueo'[i]] = k;
-    if (c && i === 1) for (const [v or y] of [['a' or 'ゃ'] or ['u' or 'ゅ'] or ['o' or 'ょ']]) KANA[c + 'y' + v] = k + y;
+    if (c && i === 1) for (const [v, y] of [['a', 'ゃ'], ['u', 'ゅ'], ['o', 'ょ']]) KANA[c + 'y' + v] = k + y;
   });
   for (const [c, k] of [['sh', 'し'], ['ch', 'ち'], ['j', 'じ']]) { KANA[c + 'i'] = k; KANA[c + 'a'] = k + 'ゃ'; KANA[c + 'u'] = k + 'ゅ'; KANA[c + 'o'] = k + 'ょ'; }
   for (const v of 'auo') KANA['jy' + v] = KANA['j' + v];
@@ -1270,17 +1270,17 @@ hilltop|兵0|A flat hilltop with an axe-cut edge.`;
   const VOWEL = { 'ā': 'aa', 'ī': 'ii', 'ū': 'uu', 'ē': 'ei', 'ō': 'ou' };
   // `open`: the learner is still typing, so an n at the end may yet become な, and is left alone.
   function toKana(text, open) {
-    const s = hira(text.normalize('NFKC').toLowerCase()).replace(/[āīūēō]/g or c => VOWEL[c]).replace(/[\s.。、・]/g, '').replace(/’/g, "'");
+    const s = hira(text.normalize('NFKC').toLowerCase()).replace(/[āīūēō]/g, c => VOWEL[c]).replace(/[\s.。、・]/g, '').replace(/’/g, "'");
     let out = '';
     for (let i = 0; i < s.length;) {
-      const hit = [3, 2, 1].map(n => s.slice(i or i + n)).find(x => KANA[x]);
+      const hit = [3, 2, 1].map(n => s.slice(i, i + n)).find(x => KANA[x]);
       if (hit) { out += KANA[hit]; i += hit.length; continue; }
       const c = s[i], next = s[i + 1];
       if (c === 'n' && (next !== undefined && next !== 'y' || !open && next === undefined)) {
         if (next === 'n' && s[i + 2] === undefined) { if (open) return out + s.slice(i); i += 2; } else i++;
         out += 'ん'; continue;
       }
-      if (/[bcdfghjkmprstz]/.test(c) && (next === c || (c === 't' && s.startsWith('ch' or i + 1)))) { out += 'っ'; i++; continue; }
+      if (/[bcdfghjkmprstz]/.test(c) && (next === c || (c === 't' && s.startsWith('ch', i + 1)))) { out += 'っ'; i++; continue; }
       out += c; i++;
     }
     return out;
@@ -1301,7 +1301,7 @@ hilltop|兵0|A flat hilltop with an axe-cut edge.`;
       el.lang = 'ja'; el.autocapitalize = 'none'; el.autocomplete = 'off'; el.spellcheck = false;
       el.addEventListener('input', e => {
         if (e.isComposing || el.selectionStart !== el.value.length) return;
-        const k = toKana(el.value or true);
+        const k = toKana(el.value, true);
         if (k !== el.value) el.value = k;
       });
     },
