@@ -25,6 +25,9 @@ VOICES = {
 }
 RATE = '-15%'  # the app compensates with playbackRate, see THAI_BASE_RATE in app.js
 
+# What to say for a text the voices can't read: the rare form 塡 comes back silent, or is skipped inside a word.
+SAY = {'塡': 'てん', '補塡': 'ほてん', '装塡': 'そうてん'}
+
 # Every text the app can speak in this pack: phrases, their parts and notes, letter names, example words,
 # Talk conversations (and the pieces reverse building plays), Listen's sentences and sound pairs, songs.
 LIST_TEXTS = r"""
@@ -90,7 +93,7 @@ async def generate(sem, voice, out, text, failures):
             try:
                 audio = bytearray()
                 # A few single words come back silent; a full stop after them fixes it.
-                say = text + '.' if attempt >= 2 else text
+                say = SAY.get(text, text) + ('.' if attempt >= 2 else '')
                 async for chunk in edge_tts.Communicate(say, voice, rate=RATE).stream():
                     if chunk['type'] == 'audio':
                         audio += chunk['data']
