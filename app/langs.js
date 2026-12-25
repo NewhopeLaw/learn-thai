@@ -53,7 +53,7 @@ window.LANGS = {
     files: ['packs/zh/course.js', 'packs/zh/dialogues.js', 'packs/zh/drills.js', 'packs/zh/tones.js',
       'packs/zh/characters.js', 'packs/zh/audio-manifest.js',
       'app/trace.js', 'packs/zh/write.js',
-      'packs/zh/parts.js', 'packs/zh/stories.js', 'packs/zh/levels.js', 'app/levels.js',
+      'packs/zh/parts.js', 'packs/zh/stories.js', 'packs/zh/levels.js', 'packs/zh/readings.js', 'packs/zh/heard.js', 'app/levels.js',
       'packs/zh/texts.js'],
     audio: 'packs/zh/audio/',
     voices: { male: 'Yunxi', female: 'Xiaoxiao' },
