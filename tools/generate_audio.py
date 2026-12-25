@@ -132,7 +132,7 @@ async def generate(sem, voice, folder, text, failures, timing):
 
 async def main():
     texts = json.loads(subprocess.check_output(['node', str(ROOT / 'tools' / 'list-texts.js')], encoding='utf-8'))
-    sem = asyncio.Semaphore(4)  # with more at once the service starts to stall
+    sem = asyncio.Semaphore(10)
     failures = []
     timing = load_timing()
     try:
@@ -146,7 +146,7 @@ async def main():
         if lex.exists():
             words = sorted(set(words) | (set(re.findall(r'"en": "\(part of ([\u0E00-\u0E7F]+)', lex.read_text(encoding='utf-8'))) - have))
         texts = texts + words
-            await asyncio.gather(*(generate(sem, v, f, t, failures, timing) for f, v in VOICES.items() for t in words))
+        await asyncio.gather(*(generate(sem, v, f, t, failures, timing) for f, v in VOICES.items() for t in words))
     finally:  # keep what was fetched even if the run is interrupted
         save_timing(timing)
     save_timing(timing, texts)
