@@ -31,6 +31,8 @@ The app has two modes, side by side:
 
 - **Letters › Read** is reading practice on phrases already learned by ear: the phrase appears in Thai script only, you read it aloud and pick its meaning, then the recording plays with the text lit word by word. Shortest phrases first; reviews on the same spaced schedule as Words.
 
+  Below it, **Short texts** ([app/texts.js](app/texts.js)): signs, menus, messages and stories to read on your own, each with questions the app checks, then every line with its romanization and meaning. Any language can have them by setting `window.TEXTS`.
+
 ### Inside a phrase drill
 
 Optional extras:
@@ -39,7 +41,7 @@ Optional extras:
 - **Follow along:** while Thai plays, the Thai text and its romanization are shown with the word being spoken lit up (on by default, in Settings). It stays hidden whenever seeing it would give away the answer. Tap any word in it to hear just that word, from its own recording (tap it again for slow) (in a lesson this pauses it; press ▶ to carry on). A card pops up with the word's meaning; words with a dotted underline also show where they come from, e.g. แม่น้ำ (river) = แม่ "mother, the main one" + น้ำ "water" (`app/etymology.js`; the pieces are only the origin, the meaning to learn is the whole word). Tap the big letter on a letter card, or in a Letters lesson once its name has been said, to hear the name again.
 - **Gendered politeness:** the course teaches ครับ/ค่ะ and ผม/ฉัน to match you.
 
-**Screens:** *Words* (Learn: start button, reviews due, new today, every phrase · Progress: practice chart, totals, each unit), *Talk* (lessons in two tabs, A1 · A2; it opens on the level of your next lesson), *Listen* (the three checked drills, each with its score so far), *Song*, *Letters* (Learn · Tones · Read · Progress) and *More* (Settings · Offline & sync · Help). The tab row stays at the top while you scroll; tapping the bottom tab you're already on goes back to its first tab.
+**Screens:** *Words* (Learn: start button, reviews due, new today, every phrase · Progress: practice chart, totals, each unit), *Talk* (lessons in a tab per level, A1 to B2, shown once a language has lessons at that level; it opens on the level of your next lesson), *Listen* (the three checked drills, each with its score so far), *Song*, *Letters* (Learn · Tones · Read · Progress) and *More* (Settings · Offline & sync · Help). The tab row stays at the top while you scroll; tapping the bottom tab you're already on goes back to its first tab.
 
 **Tracking progress:** *Words › Progress* shows the last 14 days of practice, totals, and each unit's phrases as learning / known / mastered; *Letters › Progress* does the same for each group of letters. Progress is saved in your browser and syncs through your personal link; *More › Offline & sync* also has a backup file.
 

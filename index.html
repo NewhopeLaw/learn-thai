@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=78">
+  <link rel="stylesheet" href="app/style.css?v=79">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -111,8 +111,10 @@
     <!-- Talk: Pimsleur-style lessons -->
     <section id="talk" class="view" hidden>
       <nav class="seg" role="tablist" aria-label="Talk lessons by level">
-        <button role="tab" data-pane="A1">A1 · Beginner</button>
-        <button role="tab" data-pane="A2">A2 · Elementary</button>
+        <button role="tab" data-pane="A1">A1 <span class="seg-more">· Beginner</span></button>
+        <button role="tab" data-pane="A2">A2 <span class="seg-more">· Elementary</span></button>
+        <button role="tab" data-pane="B1">B1 <span class="seg-more">· Intermediate</span></button>
+        <button role="tab" data-pane="B2">B2 <span class="seg-more">· Upper</span></button>
       </nav>
       <p class="eyebrow">Talk · <span id="statTalk">0</span> lessons done</p>
       <h1 class="next-title" id="talkNext"></h1>
@@ -122,6 +124,8 @@
 
       <div class="pane" data-pane="A1" role="tabpanel"><div id="lessonListA1"></div></div>
       <div class="pane" data-pane="A2" role="tabpanel" hidden><div id="lessonListA2"></div></div>
+      <div class="pane" data-pane="B1" role="tabpanel" hidden><div id="lessonListB1"></div></div>
+      <div class="pane" data-pane="B2" role="tabpanel" hidden><div id="lessonListB2"></div></div>
     </section>
 
     <!-- Song: learn lyrics -->
@@ -264,6 +268,12 @@
         <button id="startRead" class="primary start">▶&nbsp; Start</button>
         <p id="readEstimate" class="muted small center"></p>
         <p class="muted small">You see a phrase you have already learned by ear, in its own script only. Read it aloud, then pick what it means: the app checks your answer, plays the phrase and lights it up word by word. The shortest phrases come first. What you read correctly comes back after a few days, then weeks; a miss comes back tomorrow.</p>
+        <!-- Short texts to read, for a language that has them (window.TEXTS) -->
+        <div id="textsBox" hidden>
+          <h2 class="card-title section-title">Short texts</h2>
+          <p class="muted small">Signs, menus, messages and stories to read on your own. Read one, answer the questions, then see every line with its romanization and meaning. Tap a line to hear it.</p>
+          <div id="textList"></div>
+        </div>
       </div>
       <div class="pane" data-pane="progress" role="tabpanel" hidden>
         <div class="card">
@@ -509,7 +519,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=78"></script>
-  <script src="app/boot.js?v=78"></script>
+  <script src="app/langs.js?v=79"></script>
+  <script src="app/boot.js?v=79"></script>
 </body>
 </html>
