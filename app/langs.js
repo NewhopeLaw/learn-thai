@@ -46,7 +46,7 @@ window.LANGS = {
     code: 'zh', name: 'Chinese', native: '中文', glyph: '中', speech: 'zh-CN',
     title: 'Learn Chinese by Ear',
     tagline: 'Mandarin. Listen. Recall out loud. Repeat. No reading needed.',
-    about: 'A full audio course in Mandarin: 51 units of words, conversations, tone and listening drills, and 230 characters.',
+    about: 'A full audio course in Mandarin, A1 and A2 (HSK 1–3): 68 units of words, conversations, tone and listening drills, and 624 characters.',
     store: 'learn-zh',
     files: ['packs/zh/course.js', 'packs/zh/dialogues.js', 'packs/zh/drills.js', 'packs/zh/tones.js',
       'packs/zh/characters.js', 'packs/zh/audio-manifest.js',

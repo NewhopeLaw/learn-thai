@@ -1035,6 +1035,7 @@
       w('level', 'your level has improved', '你的水平提高了', 'nǐ de shuǐpíng tígāo le', { p: [['提高了', 'tígāo le'], ['水平', 'shuǐpíng']] }),
       w('serious', 'he studies hard', '他学习很认真', 'tā xuéxí hěn rènzhēn', { p: [['认真', 'rènzhēn']] }),
       w('class-group', 'class (group of students)', '班', 'bān', { n: ['We are in the same class:', '我们是一个班的'] }),
+      w('zidian', 'dictionary (of characters)', '字典', 'zìdiǎn'),
     ]),
     U('sport-hobbies', 'A2', 'Sport, music and hobbies', [
       w('exercise', 'to work out, to exercise', '锻炼', 'duànliàn', { n: ['To keep fit:', '锻炼身体'] }),
@@ -1070,6 +1071,7 @@
       w('season', 'which season do you like?', '你喜欢哪个季节？', 'nǐ xǐhuan nǎge jìjié?', { p: [['季节', 'jìjié']] }),
       w('windy-blows', 'the wind is blowing', '刮风了', 'guā fēng le'),
       w('zoo', 'zoo', '动物园', 'dòngwùyuán'),
+      w('yellow-river', 'the Yellow River', '黄河', 'Huáng Hé'),
     ]),
     U('shopping-2', 'A2', 'More shopping', [
       w('shirt', 'shirt', '衬衫', 'chènshān'),
@@ -1122,6 +1124,7 @@
       w('give-hand', 'can you give me a hand?', '你能帮个忙吗？', 'nǐ néng bāng ge máng ma?', { p: [['帮个忙吗', 'bāng ge máng ma']], n: ['Bāngmáng: to help out. Thanks for helping:', '谢谢你帮忙'] }),
       w('to-towards', 'smile at me', '向我笑', 'xiàng wǒ xiào', { n: ['Xiàng: towards. To learn from someone:', '向他学习'] }),
       w('famous', 'famous', '有名', 'yǒumíng'),
+      w('help-out', 'to help, to do a favour', '帮忙', 'bāngmáng'),
     ]),
     U('should', 'A2', 'Should, must, in order to', [
       w('should', 'you should rest', '你应该休息', 'nǐ yīnggāi xiūxi', { p: [['休息', 'xiūxi']] }),

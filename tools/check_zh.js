@@ -33,6 +33,23 @@ if (window.TONES?.check) {
     if (!window.TONES.check(th, rom)) fail('no tone for', th, rom);
 }
 for (const g of window.LETTERS?.groups || []) for (const c of g.items) if (!c.example || !c.example.th.includes(c.th)) fail('example without its character', c.th);
+// The HSK word lists (tools/zh_hsk.txt, A1 = HSK 1-2, A2 = HSK 3; B1 = HSK 4, B2 = HSK 5 once added): every
+// word is taught in a Words phrase, and every character of those words has a Characters card.
+const hsk = path.join(__dirname, 'zh_hsk.txt');
+if (fs.existsSync(hsk)) {
+  const words = units.flatMap(u => u.items.flatMap(it => [it.th, ...(it.parts || []).map(p => p.th)])).join('|');
+  const cards = new Set((window.LETTERS?.groups || []).flatMap(g => g.items.map(c => c.th)));
+  let level = '';
+  for (const line of fs.readFileSync(hsk, 'utf8').split('\n')) {
+    if (line.startsWith('#') || !line.trim()) continue;
+    const m = line.match(/^\[(\d)\]/); if (m) { level = m[1]; continue; }
+    for (const w of line.trim().split(/\s+/)) {
+      const vs = w.split('/');
+      if (!vs.some(v => words.includes(v))) fail(`HSK ${level} word not in Words:`, w);
+      for (const c of new Set(vs[0])) if (HAN.test(c) && !cards.has(c)) fail(`HSK ${level} character without a card:`, c, 'in', w);
+    }
+  }
+}
 const n = units.reduce((a, u) => a + u.items.length, 0);
 console.log(`${units.length} units, ${n} phrases, ${Object.keys(window.DIALOGUES || {}).length} Talk lessons, ` +
   `${(window.SENTENCES || []).length} sentence sets, ${(window.LETTERS?.groups || []).reduce((a, g) => a + g.items.length, 0)} characters` +
