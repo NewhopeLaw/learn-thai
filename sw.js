@@ -38,6 +38,7 @@ const SHELL = [
   'packs/ja/levels.js',
   'packs/ja/write.js',
   'packs/ja/strokes.js',
+  'packs/ja/strokes-11-20.js',
   'packs/ja/audio-manifest.js',
   'packs/ko/course.js',
   'packs/ko/dialogues.js',
