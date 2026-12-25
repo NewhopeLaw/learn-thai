@@ -38,11 +38,8 @@ const SHELL = [
   'packs/ja/levels.js',
   'packs/ja/write.js',
   'packs/ja/strokes.js',
-<<<<<<< HEAD
   'packs/ja/strokes-11-20.js',
-=======
   'packs/ja/texts.js',
->>>>>>> origin/main
   'packs/ja/audio-manifest.js',
   'packs/ko/course.js',
   'packs/ko/dialogues.js',
