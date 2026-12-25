@@ -44,10 +44,10 @@
     if (c === 'ー') return VOWEL.test(want[0] || '') && fits(rest, want.slice(1), at + 1);
     return plain(c) === want[0] && fits(rest, want.slice(1), at + 1);
   }
-  function reads(text, want) {
+  function reads(text, want, item) {
     const s = written(text).replace(/(.)々/g, '$1$1'), w = plain(want), word = WORDS.get(s);
-    // A word we teach is read the way we teach it: 山 was やま, not さん.
-    if (word) return word.read.some(r => plain(r) === w) || (s.length > 1 && word.other.some(r => plain(r) === w));
+    // A word we teach is read the way we teach it: 山 was やま, not さん. But 額 is also how がく comes back for 学.
+    if (word && (s.length > 1 || s === item.th)) return word.read.some(r => plain(r) === w) || (s.length > 1 && word.other.some(r => plain(r) === w));
     if (fits(s, w)) return true;
     return w.length === 1 && s.length === 2 && /[ーあいうえお]/.test(s[1]) && plain(s[0]) === w; // し drawn out: しー
   }
@@ -56,8 +56,8 @@
   reading.heard = (list, item) => {
     if (list.some(t => GIVE_UP.test(tidy(t)))) return 'show';
     if (item.kind === 'word' && list.some(t => written(t) === item.th)) return 'right';
-    if (list.some(t => item.read.some(r => reads(t, r)))) return 'right';
-    if (!list.some(t => item.other.some(r => reads(t, r)))) return 'wrong';
+    if (list.some(t => item.read.some(r => reads(t, r, item)))) return 'right';
+    if (!list.some(t => item.other.some(r => reads(t, r, item)))) return 'wrong';
     return item.kind === 'word' ? 'That is right too, but this course teaches another reading. Try that one.' : `That sounded like another of its readings. Here we want the ${item.readLabel}.`;
   };
 })();
