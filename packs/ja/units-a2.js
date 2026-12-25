@@ -83,6 +83,30 @@ A: たぶん一週間です。 | Tabun isshūkan desu. | Probably a week.
 たぶん後で行きます。 | Tabun ato de ikimasu. | I'll probably go later.
 `);
 
+  U('thinking-of', 'A2', 'I\'m thinking of', `
+I'm thinking of going | 行こうと思っています | ikō to omotte imasu | 思っています=omotte imasu | Change masu to ō, or yō, for let's: ikimasu, ikō. With to omotte imasu, it means I'm thinking of.
+I'm thinking of buying a car | 車を買おうと思っています | kuruma o kaō to omotte imasu | 買おうと思っています=kaō to omotte imasu
+let's eat (casual) | 食べよう | tabeyō
+I've decided to go | 行くことにしました | iku koto ni shimashita | しました=shimashita ; ことにしました=koto ni shimashita
+it has been decided that I'll move | 引っ越すことになりました | hikkosu koto ni narimashita | なりました=narimashita ; ことになりました=koto ni narimashita
+I try to walk every day | 毎日歩くようにしています | mainichi aruku yō ni shite imasu | しています=shite imasu ; 歩くようにしています=aruku yō ni shite imasu
+I've become able to read kanji | 漢字が読めるようになりました | kanji ga yomeru yō ni narimashita | なりました=narimashita ; 読めるようになりました=yomeru yō ni narimashita
+I'm going to quit | やめることにしました | yameru koto ni shimashita
+`, { scene: 'Telling a friend about a big decision.', you: 'the friend', lines: `
+A: 実は、来年、日本に住むことにしました。 | Jitsu wa, rainen, Nihon ni sumu koto ni shimashita. | Actually, I've decided to live in Japan next year.
+B: 本当ですか。どこに住もうと思っていますか。 | Hontō desu ka? Doko ni sumō to omotte imasu ka? | Really? Where are you thinking of living?
+A: 大阪に住もうと思っています。 | Ōsaka ni sumō to omotte imasu. | I'm thinking of Osaka.
+B: 仕事は？ | Shigoto wa? | What about work?
+A: 大阪の会社で働くことになりました。 | Ōsaka no kaisha de hataraku koto ni narimashita. | It's been settled that I'll work at a company in Osaka.
+B: すごいですね。日本語も上手になりましたね。 | Sugoi desu ne. Nihongo mo jōzu ni narimashita ne. | That's amazing. Your Japanese has got good too.
+A: 毎日勉強するようにしています。 | Mainichi benkyō suru yō ni shite imasu. | I try to study every day.
+` }, `
+来年、結婚しようと思っています。 | Rainen, kekkon shiyō to omotte imasu. | I'm thinking of getting married next year.
+日曜日は教会に行くことにしました。 | Nichiyōbi wa kyōkai ni iku koto ni shimashita. | I've decided to go to church on Sunday.
+東京に引っ越すことになりました。 | Tōkyō ni hikkosu koto ni narimashita. | It's been decided that I'm moving to Tokyo.
+日本語が話せるようになりました。 | Nihongo ga hanaseru yō ni narimashita. | I've become able to speak Japanese.
+`);
+
   U('in-progress', 'A2', 'Doing it now', `
 what are you doing? | 何をしていますか | nani o shite imasu ka | していますか=shite imasu ka
 I'm eating | 食べています | tabete imasu | | Te imasu is ing: tabete imasu, I'm eating.
@@ -106,6 +130,31 @@ A: わかりました。ありがとうございます。 | Wakarimashita. Ariga
 姉は銀行で働いています。 | Ane wa ginkō de hataraite imasu. | My older sister works at a bank.
 雪が降っています。 | Yuki ga futte imasu. | It's snowing.
 田中さんを知っていますか。 | Tanaka-san o shitte imasu ka? | Do you know Tanaka-san?
+`);
+
+  U('done-prepared', 'A2', 'Done, by accident, ready', `
+I forgot it (and that's a pity) | 忘れてしまいました | wasurete shimaimashita | しまいました=shimaimashita | Te shimaimashita says it's done, often with regret: I went and forgot it.
+I ate it all | 全部食べてしまいました | zenbu tabete shimaimashita | 食べてしまいました=tabete shimaimashita
+I lost it (casual) | なくしちゃった | nakushichatta | | Friends shorten te shimatta to chatta.
+I'll book it in advance | 予約しておきます | yoyaku shite okimasu | しておきます=shite okimasu | Te okimasu means doing it now, ready for later.
+I'll buy it beforehand | 買っておきます | katte okimasu
+it's written here | ここに書いてあります | koko ni kaite arimasu | 書いてあります=kaite arimasu | Te arimasu says something was done and stays that way.
+the window is open | 窓が開いています | mado ga aite imasu | 開いています=aite imasu
+the door is locked | ドアに鍵がかかっています | doa ni kagi ga kakatte imasu | かかっています=kakatte imasu
+the light is on | 電気がついています | denki ga tsuite imasu
+I missed the train | 電車に乗り遅れてしまいました | densha ni noriokurete shimaimashita | しまいました=shimaimashita ; 乗り遅れてしまいました=noriokurete shimaimashita
+`, { scene: 'Getting ready for guests at home.', you: 'the host', lines: `
+B: 飲み物は買ってありますか。 | Nomimono wa katte arimasu ka? | Have the drinks been bought?
+A: はい、昨日買っておきました。 | Hai, kinō katte okimashita. | Yes, I bought them yesterday.
+B: ケーキは？ | Kēki wa? | And the cake?
+A: あっ、子どもが全部食べてしまいました。 | A', kodomo ga zenbu tabete shimaimashita. | Oh, the kids ate it all.
+B: えっ。じゃあ、私が買っておきます。 | E'. Jā, watashi ga katte okimasu. | What? Then I'll go and buy one.
+A: すみません。お金はテーブルの上に置いてあります。 | Sumimasen. Okane wa tēburu no ue ni oite arimasu. | Sorry. The money is on the table.
+` }, `
+傘を忘れてしまいました。 | Kasa o wasurete shimaimashita. | I left my umbrella behind.
+ホテルを予約しておきました。 | Hoteru o yoyaku shite okimashita. | I booked the hotel in advance.
+名前が書いてあります。 | Namae ga kaite arimasu. | The name is written on it.
+エアコンがついています。 | Eakon ga tsuite imasu. | The air conditioner is on.
 `);
 
   U('experience', 'A2', 'Have you ever', `
@@ -266,6 +315,58 @@ A: でも、着きました。 | Demo, tsukimashita. | But I made it.
 起きて、コーヒーを飲みました。 | Okite, kōhī o nomimashita. | I got up and drank coffee.
 `);
 
+  U('before-after', 'A2', 'Before, after, while', `
+before I eat | 食べる前に | taberu mae ni
+please wash your hands before eating | 食べる前に手を洗ってください | taberu mae ni te o aratte kudasai | 洗ってください=aratte kudasai ; 手を洗ってください=te o aratte kudasai
+after I eat | 食べた後で | tabeta ato de
+after work | 仕事の後で | shigoto no ato de
+after I arrive | 着いてから | tsuite kara | | Te kara means after doing that, then.
+I'll call after I get home | 家に帰ってから電話します | ie ni kaette kara denwa shimasu | 電話します=denwa shimasu ; 帰ってから電話します=kaette kara denwa shimasu
+while listening to music | 音楽を聞きながら | ongaku o kikinagara | | Nagara joins two things at once: kikinagara, while listening.
+I study while drinking coffee | コーヒーを飲みながら勉強します | kōhī o nominagara benkyō shimasu | 勉強します=benkyō shimasu ; 飲みながら勉強します=nominagara benkyō shimasu
+I did things like shopping and watching films | 買い物をしたり、映画を見たりしました | kaimono o shitari, eiga o mitari shimashita | 映画を見たりしました=eiga o mitari shimashita | Tari … tari … shimasu lists some of the things you did.
+while I was in Japan | 日本にいる間に | nihon ni iru aida ni
+`, { scene: 'Talking about how you spend a Sunday.', you: 'the friend', lines: `
+B: 日曜日はいつも何をしていますか。 | Nichiyōbi wa itsumo nani o shite imasu ka? | What do you usually do on Sundays?
+A: 朝ごはんを食べる前に、聖書を読みます。 | Asagohan o taberu mae ni, seisho o yomimasu. | Before breakfast, I read the Bible.
+A: 教会に行ってから、友だちと昼ごはんを食べます。 | Kyōkai ni itte kara, tomodachi to hirugohan o tabemasu. | After church, I have lunch with friends.
+B: 午後は？ | Gogo wa? | And the afternoon?
+A: 散歩したり、本を読んだりします。 | Sanpo shitari, hon o yondari shimasu. | I go for walks, read books, that kind of thing.
+B: いいですね。私は音楽を聞きながら掃除します。 | Ii desu ne. Watashi wa ongaku o kikinagara sōji shimasu. | Nice. I clean while listening to music.
+` }, `
+寝る前に歯を磨きます。 | Neru mae ni ha o migakimasu. | I brush my teeth before bed.
+仕事の後で飲みに行きませんか。 | Shigoto no ato de nomi ni ikimasen ka? | Shall we go for a drink after work?
+シャワーを浴びてから寝ます。 | Shawā o abite kara nemasu. | I take a shower and then go to bed.
+テレビを見ながら食べます。 | Terebi o minagara tabemasu. | I eat while watching TV.
+週末は掃除したり、洗濯したりします。 | Shūmatsu wa sōji shitari, sentaku shitari shimasu. | At the weekend I do things like cleaning and laundry.
+`);
+
+  U('so-that', 'A2', 'Because, so that, even if', `
+because it's raining (polite reason) | 雨なので | ame na node | | Node gives a reason more softly than kara. It's good for explaining yourself.
+because I was sick, I was absent | 病気だったので、休みました | byōki datta node, yasumimashita
+I'm saving money to go to Japan | 日本に行くために、お金をためています | nihon ni iku tame ni, okane o tamete imasu | | Tame ni means for, in order to.
+for my health | 健康のために | kenkō no tame ni
+so that I don't forget | 忘れないように | wasurenai yō ni | | Yō ni means so that, for things you can't do on purpose.
+I'll write it down so I don't forget | 忘れないように書きます | wasurenai yō ni kakimasu | 書きます=kakimasu
+even if it rains, I'll go | 雨が降っても行きます | ame ga futte mo ikimasu | 行きます=ikimasu | Te mo means even if.
+even if it's expensive | 高くても | takakute mo
+although I studied, I failed | 勉強したのに、落ちました | benkyō shita noni, ochimashita | | Noni means although, with surprise or regret.
+even so | それでも | sore demo
+`, { scene: 'A friend asks why you missed Bible study.', you: 'the friend', lines: `
+B: 昨日の聖書の勉強会、来ませんでしたね。 | Kinō no seisho no benkyōkai, kimasen deshita ne. | You didn't come to Bible study yesterday.
+A: すみません。熱があったので、休みました。 | Sumimasen. Netsu ga atta node, yasumimashita. | Sorry. I had a fever, so I stayed home.
+B: 大丈夫ですか。 | Daijōbu desu ka? | Are you all right?
+A: はい。早く治るように、たくさん寝ました。 | Hai. Hayaku naoru yō ni, takusan nemashita. | Yes. I slept a lot so I'd get better fast.
+B: 来週は来られますか。 | Raishū wa koraremasu ka? | Can you come next week?
+A: はい、雨が降っても行きます。 | Hai, ame ga futte mo ikimasu. | Yes, I'll come even if it rains.
+` }, `
+電車が遅れたので、遅刻しました。 | Densha ga okureta node, chikoku shimashita. | The train was late, so I was late.
+家族のために働いています。 | Kazoku no tame ni hataraite imasu. | I work for my family.
+寝坊しないように、早く寝ます。 | Nebō shinai yō ni, hayaku nemasu. | I go to bed early so I don't oversleep.
+疲れていても、行きます。 | Tsukarete ite mo, ikimasu. | Even if I'm tired, I'll go.
+約束したのに、来ませんでした。 | Yakusoku shita noni, kimasen deshita. | Although they promised, they didn't come.
+`);
+
   U('opinions', 'A2', 'Opinions', `
 I think so | そう思います | sō omoimasu
 I don't think so | そう思いません | sō omoimasen
@@ -293,6 +394,33 @@ A: でも、話すのは楽しいです。 | Demo, hanasu no wa tanoshii desu. |
 日本の料理をどう思いますか。 | Nihon no ryōri o dō omoimasu ka? | What do you think of Japanese food?
 `);
 
+  U('maybe', 'A2', 'Maybe, probably, it seems', `
+it might rain | 雨が降るかもしれません | ame ga furu kamo shiremasen | しれません=shiremasen ; かもしれません=kamo shiremasen
+maybe; it might be so | そうかもしれません | sō kamo shiremasen
+it will probably be fine tomorrow | 明日は晴れるでしょう | ashita wa hareru deshō | でしょう=deshō ; 晴れるでしょう=hareru deshō
+it looks delicious | おいしそうです | oishisō desu | | Sō desu on the stem of an adjective means it looks: oishisō, looks delicious.
+it looks like it's going to rain | 雨が降りそうです | ame ga furisō desu | 降りそうです=furisō desu
+I hear it's going to snow | 雪が降るそうです | yuki ga furu sō desu | 降るそうです=furu sō desu | After a full verb, sō desu means I hear that.
+it seems he isn't coming | 来ないみたいです | konai mitai desu
+he should be there by now | もう着いているはずです | mō tsuite iru hazu desu | はずです=hazu desu ; 着いているはずです=tsuite iru hazu desu
+I'm not sure | よくわかりません | yoku wakarimasen
+surely; definitely | きっと | kitto
+`, { scene: 'Waiting for a friend who is late.', you: 'the friend', lines: `
+B: 田中さん、遅いですね。 | Tanaka-san, osoi desu ne. | Tanaka-san is late.
+A: 電車が遅れているかもしれません。 | Densha ga okurete iru kamo shiremasen. | Maybe the train is delayed.
+B: そうですね。でも、もう着いているはずです。 | Sō desu ne. Demo, mō tsuite iru hazu desu. | Maybe. But they should be here by now.
+A: あっ、メッセージが来ました。道に迷ったみたいです。 | A', messēji ga kimashita. Michi ni mayotta mitai desu. | Oh, a message came. It seems they got lost.
+B: 雨も降りそうですね。 | Ame mo furisō desu ne. | It looks like rain, too.
+A: 天気予報によると、夜は雪が降るそうです。 | Tenki yohō ni yoru to, yoru wa yuki ga furu sō desu. | The forecast says it'll snow tonight.
+B: きっと寒くなるでしょう。 | Kitto samuku naru deshō. | It'll surely get cold.
+` }, `
+このケーキはおいしそうですね。 | Kono kēki wa oishisō desu ne. | This cake looks delicious.
+明日は休みかもしれません。 | Ashita wa yasumi kamo shiremasen. | Tomorrow might be a day off.
+田中さんは結婚するそうです。 | Tanaka-san wa kekkon suru sō desu. | I hear Tanaka-san is getting married.
+この店は閉まっているみたいです。 | Kono mise wa shimatte iru mitai desu. | It seems this shop is closed.
+会議は三時に終わるはずです。 | Kaigi wa sanji ni owaru hazu desu. | The meeting should end at three.
+`);
+
   U('requests', 'A2', 'Asking for help', `
 could you …? | …てくれませんか | … te kuremasen ka
 could you take a photo for us? | 写真を撮ってくれませんか | shashin o totte kuremasen ka | くれませんか=kuremasen ka ; 撮ってくれませんか=totte kuremasen ka
@@ -318,6 +446,60 @@ A: どうもありがとうございました。 | Dōmo arigatō gozaimashita. 
 メニューを見せてください。 | Menyū o misete kudasai. | Please show me the menu.
 傘を貸してくれませんか。 | Kasa o kashite kuremasen ka? | Could you lend me an umbrella?
 ここに名前を書いてください。 | Koko ni namae o kaite kudasai. | Please write your name here.
+`);
+
+  U('casual', 'A2', 'Talking with friends', `
+are you going? (casual) | 行く？ | iku | | With friends, the dictionary form is the casual present: iku, taberu, suru.
+yeah, I'm going | うん、行く | un, iku | | Un is a casual yes, uun a casual no.
+no, I'm not going | ううん、行かない | uun, ikanai | | Nai is the casual not: ikanai, tabenai, shinai.
+did you eat? (casual) | 食べた？ | tabeta | | Ta is the casual past: tabeta, itta, shita.
+what are you doing? (casual) | 何してる？ | nani shiteru
+it's fine, it's okay (casual) | 大丈夫だよ | daijōbu da yo
+that's right (casual) | そうだね | sō da ne
+sorry (casual) | ごめん | gomen
+thanks (casual) | ありがとう | arigatō
+really? (casual) | 本当？ | hontō
+no way; that can't be! | うそ | uso
+let's go! (casual) | 行こう | ikō
+`, { scene: 'Texting a close friend about the evening.', you: 'the friend', lines: `
+B: 今、何してる？ | Ima, nani shiteru? | What are you up to?
+A: 家でテレビ見てる。 | Ie de terebi miteru. | Watching TV at home.
+B: 晩ごはん、もう食べた？ | Bangohan, mō tabeta? | Have you had dinner yet?
+A: ううん、まだ。 | Uun, mada. | No, not yet.
+B: じゃあ、一緒にラーメン食べに行こう。 | Jā, issho ni rāmen tabe ni ikō. | Then let's go get ramen together.
+A: いいね。どこで会う？ | Ii ne. Doko de au? | Sounds good. Where shall we meet?
+B: 駅の前で、七時はどう？ | Eki no mae de, shichiji wa dō? | In front of the station, at seven?
+A: うん、大丈夫。ありがとう。 | Un, daijōbu. Arigatō. | Yeah, that works. Thanks.
+` }, `
+明日、学校に行く？ | Ashita, gakkō ni iku? | Are you going to school tomorrow?
+ううん、行かない。 | Uun, ikanai. | No, I'm not going.
+昨日、何した？ | Kinō, nani shita? | What did you do yesterday?
+それ、本当においしいね。 | Sore, hontō ni oishii ne. | That's really good.
+ごめん、ちょっと遅れる。 | Gomen, chotto okureru. | Sorry, I'll be a bit late.
+`);
+
+  U('reported', 'A2', 'What people said', `
+he said he's coming | 来ると言っていました | kuru to itte imashita | 言っていました=itte imashita
+the teacher said so | 先生がそう言いました | sensei ga sō iimashita
+I heard that … | …と聞きました | … to kikimashita
+she said she's busy (casual) | 忙しいって | isogashii tte | | Friends say tte for to iimashita: he said.
+do you know where it is? | どこにあるか知っていますか | doko ni aru ka shitte imasu ka | 知っていますか=shitte imasu ka ; あるか知っていますか=aru ka shitte imasu ka | A question inside a sentence ends in ka: doko ni aru ka, where it is.
+I don't know whether it's open | 開いているかどうかわかりません | aite iru ka dō ka wakarimasen | わかりません=wakarimasen ; かどうかわかりません=ka dō ka wakarimasen
+please ask what time it starts | 何時に始まるか聞いてください | nanji ni hajimaru ka kiite kudasai | 聞いてください=kiite kudasai
+what did he say? | 何と言いましたか | nan to iimashita ka
+he told me to wait | 待ってくださいと言われました | matte kudasai to iwaremashita | 言われました=iwaremashita
+please tell her I said hello | よろしく伝えてください | yoroshiku tsutaete kudasai | 伝えてください=tsutaete kudasai
+`, { scene: 'Passing on a message from your pastor.', you: 'the friend', lines: `
+B: 牧師は何と言っていましたか。 | Bokushi wa nan to itte imashita ka? | What did the pastor say?
+A: 来週の礼拝は十時からだと言っていました。 | Raishū no reihai wa jūji kara da to itte imashita. | He said next week's service starts at ten.
+B: そうですか。昼ごはんがあるかどうか知っていますか。 | Sō desu ka. Hirugohan ga aru ka dō ka shitte imasu ka? | I see. Do you know whether there's lunch?
+A: わかりません。後で聞いてみます。 | Wakarimasen. Ato de kiite mimasu. | I don't know. I'll ask later.
+B: お願いします。牧師によろしく伝えてください。 | Onegai shimasu. Bokushi ni yoroshiku tsutaete kudasai. | Please do. And give the pastor my regards.
+` }, `
+田中さんは来ないと言っていました。 | Tanaka-san wa konai to itte imashita. | Tanaka-san said they aren't coming.
+駅がどこにあるか知っていますか。 | Eki ga doko ni aru ka shitte imasu ka? | Do you know where the station is?
+明日休みかどうかわかりません。 | Ashita yasumi ka dō ka wakarimasen. | I don't know whether tomorrow is a day off.
+母は元気だと聞きました。 | Haha wa genki da to kikimashita. | I heard my mother is well.
 `);
 
   U('people', 'A2', 'Describing people', `
@@ -372,6 +554,32 @@ A: はい、駅が近いから便利です。 | Hai, eki ga chikai kara benri de
 電車はとても混んでいます。 | Densha wa totemo konde imasu. | The train is very crowded.
 私の田舎は不便です。 | Watashi no inaka wa fuben desu. | My hometown in the country is inconvenient.
 新しいホテルはきれいです。 | Atarashii hoteru wa kirei desu. | The new hotel is clean.
+`);
+
+  U('noun-clauses', 'A2', 'The book I bought', `
+the book I bought yesterday | 昨日買った本 | kinō katta hon | | In Japanese, the description comes before the noun: yesterday bought book.
+the town where I live | 私が住んでいる町 | watashi ga sunde iru machi
+a person who speaks Japanese | 日本語を話す人 | nihongo o hanasu hito
+the place we met | 会ったところ | atta tokoro
+is there anyone who can speak English? | 英語ができる人はいますか | eigo ga dekiru hito wa imasu ka | いますか=imasu ka ; 人はいますか=hito wa imasu ka
+the film I saw was interesting | 見た映画は面白かったです | mita eiga wa omoshirokatta desu | 面白かったです=omoshirokatta desu
+the thing I want to eat is sushi | 食べたいのはすしです | tabetai no wa sushi desu | すしです=sushi desu
+time to go | 行く時間 | iku jikan
+a friend I haven't seen in a long time | 久しぶりに会った友だち | hisashiburi ni atta tomodachi
+the person wearing glasses | 眼鏡をかけている人 | megane o kakete iru hito
+`, { scene: 'Showing a friend photos from your trip.', you: 'the traveller', lines: `
+A: これは京都で泊まった旅館です。 | Kore wa Kyōto de tomatta ryokan desu. | This is the inn I stayed at in Kyoto.
+B: きれいですね。この人はだれですか。 | Kirei desu ne. Kono hito wa dare desu ka? | It's beautiful. Who is this?
+A: 旅館で働いている人です。英語ができる人でした。 | Ryokan de hataraite iru hito desu. Eigo ga dekiru hito deshita. | Someone who works at the inn. They could speak English.
+B: これは？ | Kore wa? | And this?
+A: 毎朝食べた朝ごはんです。 | Maiasa tabeta asagohan desu. | The breakfast I ate every morning.
+B: 一番よかったのは何ですか。 | Ichiban yokatta no wa nan desu ka? | What was the best part?
+A: 一番よかったのは温泉です。 | Ichiban yokatta no wa onsen desu. | The best part was the hot spring.
+` }, `
+これは母がくれたかばんです。 | Kore wa haha ga kureta kaban desu. | This is the bag my mother gave me.
+昨日会った人は医者です。 | Kinō atta hito wa isha desu. | The person I met yesterday is a doctor.
+私が好きな食べ物はカレーです。 | Watashi ga suki na tabemono wa karē desu. | The food I like is curry.
+日本語を教えている先生はだれですか。 | Nihongo o oshiete iru sensei wa dare desu ka? | Who is the teacher teaching Japanese?
 `);
 
   U('routine', 'A2', 'Daily routine', `
@@ -454,6 +662,32 @@ B: 大丈夫ですよ。 | Daijōbu desu yo. | That's okay.
 明日はテストがあります。 | Ashita wa tesuto ga arimasu. | I have a test tomorrow.
 宿題を忘れました。 | Shukudai o wasuremashita. | I forgot my homework.
 辞書を持っていますか。 | Jisho o motte imasu ka? | Do you have a dictionary?
+`);
+
+  U('too-easy-hard', 'A2', 'Too much, easy to, hard to', `
+I ate too much | 食べすぎました | tabesugimashita | | Sugimasu on a verb stem or adjective means too much: tabesugimashita, takasugimasu.
+it's too expensive | 高すぎます | takasugimasu
+I drank too much | 飲みすぎました | nomisugimashita
+it's too difficult | 難しすぎます | muzukashisugimasu
+easy to read | 読みやすいです | yomiyasui desu | | Yasui on a verb stem means easy to do; nikui means hard to do.
+hard to understand | わかりにくいです | wakarinikui desu
+easy to use | 使いやすいです | tsukaiyasui desu
+how to use it | 使い方 | tsukaikata | | Kata on a verb stem means the way of doing: tsukaikata, how to use it.
+please tell me how to read this | 読み方を教えてください | yomikata o oshiete kudasai | 教えてください=oshiete kudasai
+how to get there | 行き方 | ikikata
+`, { scene: 'Buying a new phone.', you: 'the customer', lines: `
+A: この携帯は使いやすいですか。 | Kono keitai wa tsukaiyasui desu ka? | Is this phone easy to use?
+B: はい、とても使いやすいです。 | Hai, totemo tsukaiyasui desu. | Yes, very easy.
+A: でも、ちょっと高すぎます。 | Demo, chotto takasugimasu. | But it's a bit too expensive.
+B: こちらは安いですよ。 | Kochira wa yasui desu yo. | This one is cheaper.
+A: 字が小さすぎて、読みにくいです。 | Ji ga chiisasugite, yominikui desu. | The writing is too small, it's hard to read.
+B: 大きくできますよ。使い方を教えましょうか。 | Ōkiku dekimasu yo. Tsukaikata o oshiemashō ka? | You can make it bigger. Shall I show you how?
+A: お願いします。 | Onegai shimasu. | Please.
+` }, `
+昨日は飲みすぎました。 | Kinō wa nomisugimashita. | I drank too much yesterday.
+この本は読みやすいです。 | Kono hon wa yomiyasui desu. | This book is easy to read.
+この漢字の読み方がわかりません。 | Kono kanji no yomikata ga wakarimasen. | I don't know how to read this kanji.
+この靴は歩きにくいです。 | Kono kutsu wa arukinikui desu. | These shoes are hard to walk in.
 `);
 
   U('weekend', 'A2', 'Free time', `
@@ -615,6 +849,31 @@ A: はい、妻がくれました。 | Hai, tsuma ga kuremashita. | Yes, my wife
 先生にお土産をあげます。 | Sensei ni omiyage o agemasu. | I'll give the teacher a souvenir.
 `);
 
+  U('doing-for', 'A2', 'Doing things for people', `
+I'll carry it for you | 持ってあげます | motte agemasu | | Te agemasu: I do it for you. Use it with care; it can sound like a favour.
+shall I carry it? (more polite) | お持ちしましょうか | omochi shimashō ka
+my friend taught me | 友だちが教えてくれました | tomodachi ga oshiete kuremashita | 教えてくれました=oshiete kuremashita | Te kuremasu: someone does it for me.
+I had a friend help me | 友だちに手伝ってもらいました | tomodachi ni tetsudatte moraimashita | 手伝ってもらいました=tetsudatte moraimashita | Te moraimasu: I get someone to do it.
+thank you for coming | 来てくれてありがとう | kite kurete arigatō
+thank you for teaching me | 教えてくれてありがとうございます | oshiete kurete arigatō gozaimasu | ありがとうございます=arigatō gozaimasu
+I'll take a photo for you | 写真を撮ってあげます | shashin o totte agemasu
+my mother made it for me | 母が作ってくれました | haha ga tsukutte kuremashita
+could you check it for me? | 見てもらえますか | mite moraemasu ka
+`, { scene: 'Moving house with friends from church.', you: 'the one moving', lines: `
+A: 今日は来てくれてありがとう。 | Kyō wa kite kurete arigatō. | Thanks for coming today.
+B: いいえ。この箱、持ってあげますよ。 | Iie. Kono hako, motte agemasu yo. | Not at all. I'll carry this box for you.
+A: ありがとう。重いから、気をつけて。 | Arigatō. Omoi kara, ki o tsukete. | Thanks. It's heavy, so be careful.
+B: この机はどうしますか。 | Kono tsukue wa dō shimasu ka? | What about this desk?
+A: 後で、田中さんに運んでもらいます。 | Ato de, Tanaka-san ni hakonde moraimasu. | Tanaka-san will move it for me later.
+B: お昼は？ | Ohiru wa? | And lunch?
+A: 妻がお弁当を作ってくれました。 | Tsuma ga obentō o tsukutte kuremashita. | My wife made us packed lunches.
+` }, `
+先生が漢字を教えてくれました。 | Sensei ga kanji o oshiete kuremashita. | The teacher taught me kanji.
+兄に車を貸してもらいました。 | Ani ni kuruma o kashite moraimashita. | My older brother lent me his car.
+妹にケーキを作ってあげました。 | Imōto ni kēki o tsukutte agemashita. | I made a cake for my younger sister.
+手伝ってくれてありがとう。 | Tetsudatte kurete arigatō. | Thanks for helping me.
+`);
+
   U('if-when', 'A2', 'If and when', `
 if it rains | 雨が降ったら | ame ga futtara | | Tara after a verb means if, or when it has happened.
 if it rains, I won't go | 雨が降ったら、行きません | ame ga futtara, ikimasen
@@ -636,6 +895,31 @@ B: ありがとう。着いたら、電話します。 | Arigatō. Tsuitara, den
 高かったら、買いません。 | Takakattara, kaimasen. | If it's expensive, I won't buy it.
 家に帰ったら、寝ます。 | Ie ni kaettara, nemasu. | When I get home, I'll go to bed.
 よかったら、一緒に来ませんか。 | Yokattara, issho ni kimasen ka? | If you like, would you come along?
+`);
+
+  U('if-2', 'A2', 'If: ba, to, nara', `
+if you go, you'll understand | 行けばわかります | ikeba wakarimasu | わかります=wakarimasu | Ba is if, often for a condition that makes the rest happen.
+if it's cheap | 安ければ | yasukereba
+what should I do? | どうすればいいですか | dō sureba ii desu ka | いいですか=ii desu ka ; すればいいですか=sureba ii desu ka
+if you turn right, there is a station | 右に曲がると、駅があります | migi ni magaru to, eki ga arimasu | | To after a verb is if or when, for what always follows.
+when spring comes, it gets warm | 春になると、暖かくなります | haru ni naru to, atatakaku narimasu
+if it's sushi, that shop is good | すしなら、あの店がいいです | sushi nara, ano mise ga ii desu | | Nara means if it's that, picking up a topic someone raised.
+if you're going to Kyoto | 京都に行くなら | kyōto ni iku nara
+if it's all right with you | よければ | yokereba
+it would be good if … ; I hope | …といいですね | … to ii desu ne
+I hope it's sunny | 晴れるといいですね | hareru to ii desu ne | いいですね=ii desu ne
+`, { scene: 'Asking a local for advice on Kyoto.', you: 'the traveller', lines: `
+A: 来週、京都に行きます。どこに行けばいいですか。 | Raishū, Kyōto ni ikimasu. Doko ni ikeba ii desu ka? | I'm going to Kyoto next week. Where should I go?
+B: お寺なら、清水寺がいいですよ。 | Otera nara, Kiyomizudera ga ii desu yo. | For temples, Kiyomizu-dera is good.
+A: 駅から遠いですか。 | Eki kara tōi desu ka? | Is it far from the station?
+B: バスに乗れば、二十分ぐらいです。 | Basu ni noreba, nijuppun gurai desu. | If you take the bus, about twenty minutes.
+B: 朝早く行くと、すいていますよ。 | Asa hayaku iku to, suite imasu yo. | If you go early in the morning, it's not crowded.
+A: ありがとうございます。晴れるといいですね。 | Arigatō gozaimasu. Hareru to ii desu ne. | Thank you. I hope it's sunny.
+` }, `
+このボタンを押すと、ドアが開きます。 | Kono botan o osu to, doa ga akimasu. | If you press this button, the door opens.
+時間があれば、手伝います。 | Jikan ga areba, tetsudaimasu. | If I have time, I'll help.
+ラーメンなら、この店が一番です。 | Rāmen nara, kono mise ga ichiban desu. | For ramen, this shop is the best.
+明日、雨が降らなければ、行きます。 | Ashita, ame ga furanakereba, ikimasu. | If it doesn't rain tomorrow, I'll go.
 `);
 
   U('shop-talk', 'A2', 'Understanding shop staff', `
@@ -666,6 +950,58 @@ B: 少々お待ちください。…お待たせしました。 | Shōshō omach
 ポイントカードはありません。 | Pointo kādo wa arimasen. | I don't have a point card.
 `);
 
+  U('keigo', 'A2', 'Polite and humble speech', `
+my name is … (humble) | …と申します | … to mōshimasu | | Polite Japanese has words that raise the other person and words that lower yourself. Mōshimasu is a humble I am called.
+is the manager here? (respectful) | 店長はいらっしゃいますか | tenchō wa irasshaimasu ka | いらっしゃいますか=irasshaimasu ka | Irasshaimasu is the respectful word for is here, comes and goes.
+please eat (respectful) | どうぞ召し上がってください | dōzo meshiagatte kudasai | 召し上がってください=meshiagatte kudasai
+what did you say? (respectful) | 何とおっしゃいましたか | nan to osshaimashita ka | おっしゃいましたか=osshaimashita ka
+do you know? (respectful) | ご存じですか | gozonji desu ka
+I'll go (humble) | 参ります | mairimasu
+I'll do it (humble) | いたします | itashimasu
+I'm at … (humble) | …におります | … ni orimasu
+please wait (respectful) | お待ちください | omachi kudasai
+may I see it? (humble) | 拝見してもいいですか | haiken shite mo ii desu ka | いいですか=ii desu ka ; してもいいですか=shite mo ii desu ka
+I'll call you (humble) | お電話します | odenwa shimasu
+`, { scene: 'Phoning a company to speak to someone.', you: 'the caller', lines: `
+B: はい、山田商事でございます。 | Hai, Yamada Shōji de gozaimasu. | Hello, Yamada Trading.
+A: お世話になっております。マットと申します。 | Osewa ni natte orimasu. Matto to mōshimasu. | Thank you for your continued support. My name is Matt.
+A: 佐藤さんはいらっしゃいますか。 | Satō-san wa irasshaimasu ka? | Is Mr. Satō in?
+B: 申し訳ございません。佐藤は今、席を外しております。 | Mōshiwake gozaimasen. Satō wa ima, seki o hazushite orimasu. | I'm very sorry. Satō is away from their desk right now.
+A: そうですか。では、また後でお電話いたします。 | Sō desu ka. Dewa, mata ato de odenwa itashimasu. | I see. Then I'll call again later.
+B: かしこまりました。お伝えいたします。 | Kashikomarimashita. Otsutae itashimasu. | Certainly. I'll let them know.
+` }, `
+田中と申します。 | Tanaka to mōshimasu. | My name is Tanaka.
+先生はいらっしゃいますか。 | Sensei wa irasshaimasu ka? | Is the teacher in?
+明日、会社に参ります。 | Ashita, kaisha ni mairimasu. | I'll come to your company tomorrow.
+この店をご存じですか。 | Kono mise o gozonji desu ka? | Do you know this shop?
+少々お待ちください。 | Shōshō omachi kudasai. | Please wait a moment.
+`);
+
+  U('passive-causative', 'A2', 'Done to me, let me, make me', `
+my wallet was stolen | 財布を盗まれました | saifu o nusumaremashita | 盗まれました=nusumaremashita | The passive, reru or rareru, says something was done to you, often something unwelcome.
+I got caught in the rain | 雨に降られました | ame ni furaremashita | 降られました=furaremashita
+I was praised by my teacher | 先生に褒められました | sensei ni homeraremashita | 褒められました=homeraremashita
+I was told off | 怒られました | okoraremashita
+I was asked for directions | 道を聞かれました | michi o kikaremashita
+please let me do it | 私にさせてください | watashi ni sasete kudasai | させてください=sasete kudasai | The causative, seru or saseru, means make or let someone do it. Sasete kudasai: please let me.
+let me think a little | 少し考えさせてください | sukoshi kangaesasete kudasai | 考えさせてください=kangaesasete kudasai
+please let me take today off | 今日は休ませてください | kyō wa yasumasete kudasai | 休ませてください=yasumasete kudasai
+I make my child eat vegetables | 子どもに野菜を食べさせます | kodomo ni yasai o tabesasemasu | 食べさせます=tabesasemasu ; 野菜を食べさせます=yasai o tabesasemasu
+sorry to keep you waiting | お待たせしました | omatase shimashita
+`, { scene: 'Asking your boss for time off.', you: 'the employee', lines: `
+A: 部長、すみません。明日、休ませてください。 | Buchō, sumimasen. Ashita, yasumasete kudasai. | Excuse me, sir. Please let me take tomorrow off.
+B: どうしましたか。 | Dō shimashita ka? | What's wrong?
+A: 昨日、雨に降られて、風邪をひいてしまいました。 | Kinō, ame ni furarete, kaze o hiite shimaimashita. | I got caught in the rain yesterday and caught a cold.
+B: それは大変ですね。ゆっくり休んでください。 | Sore wa taihen desu ne. Yukkuri yasunde kudasai. | That's too bad. Get some good rest.
+A: ありがとうございます。会議の資料は、私に作らせてください。 | Arigatō gozaimasu. Kaigi no shiryō wa, watashi ni tsukurasete kudasai. | Thank you. Please let me make the meeting papers, though.
+B: 無理しないでくださいね。 | Muri shinaide kudasai ne. | Don't overdo it.
+` }, `
+電車で足を踏まれました。 | Densha de ashi o fumaremashita. | Someone stepped on my foot on the train.
+母に怒られました。 | Haha ni okoraremashita. | I was told off by my mother.
+ちょっと考えさせてください。 | Chotto kangaesasete kudasai. | Let me think about it a little.
+先生は学生に本を読ませました。 | Sensei wa gakusei ni hon o yomasemashita. | The teacher had the students read a book.
+`);
+
   U('story', 'A2', 'Telling a story', `
 first | まず | mazu
 next | 次に | tsugi ni
@@ -693,4 +1029,33 @@ A: 本当にびっくりしました。 | Hontō ni bikkuri shimashita. | I was 
 実は、昨日、病院に行きました。 | Jitsu wa, kinō, byōin ni ikimashita. | Actually, I went to the hospital yesterday.
 突然、雨が降りました。 | Totsuzen, ame ga furimashita. | Suddenly it rained.
 `);
+  U('trouble', 'A2', 'Trouble and lost things', `
+I lost my wallet | 財布をなくしました | saifu o nakushimashita | なくしました=nakushimashita
+I dropped my phone | 携帯を落としました | keitai o otoshimashita | 落としました=otoshimashita
+a police box | 交番 | kōban | | Kōban are small police posts on street corners. Lost things are often handed in there.
+the police | 警察 | keisatsu
+an accident | 事故 | jiko
+help! | 助けて | tasukete
+watch out! | 危ない | abunai
+I left it on the train | 電車に忘れました | densha ni wasuremashita | 忘れました=wasuremashita
+the lost and found office | 忘れ物センター | wasuremono sentā
+it's broken | 壊れています | kowarete imasu
+the train has stopped | 電車が止まっています | densha ga tomatte imasu | 止まっています=tomatte imasu
+please call the police | 警察を呼んでください | keisatsu o yonde kudasai | 呼んでください=yonde kudasai
+`, { scene: 'At a police box after losing a bag.', you: 'the visitor', lines: `
+B: どうしましたか。 | Dō shimashita ka? | What happened?
+A: かばんをなくしました。 | Kaban o nakushimashita. | I've lost my bag.
+B: どこでなくしましたか。 | Doko de nakushimashita ka? | Where did you lose it?
+A: たぶん電車の中です。山手線に乗りました。 | Tabun densha no naka desu. Yamanotesen ni norimashita. | Probably on the train. I rode the Yamanote line.
+B: どんなかばんですか。 | Donna kaban desu ka? | What kind of bag?
+A: 黒くて小さいかばんです。パスポートが入っています。 | Kurokute chiisai kaban desu. Pasupōto ga haitte imasu. | A small black bag. My passport is in it.
+B: 駅の忘れ物センターに電話してみましょう。 | Eki no wasuremono sentā ni denwa shite mimashō. | Let's try calling the station's lost and found.
+` }, `
+鍵をなくしてしまいました。 | Kagi o nakushite shimaimashita. | I've gone and lost my keys.
+駅で財布を落としました。 | Eki de saifu o otoshimashita. | I dropped my wallet at the station.
+事故で電車が止まっています。 | Jiko de densha ga tomatte imasu. | The trains have stopped because of an accident.
+エアコンが壊れています。 | Eakon ga kowarete imasu. | The air conditioner is broken.
+交番はどこですか。 | Kōban wa doko desu ka? | Where is the police box?
+`);
+
 })();
