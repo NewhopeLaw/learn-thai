@@ -135,7 +135,7 @@
     reading: { label: 'pinyin', hint: 'Type a number for the tone (hao3 becomes hǎo) and v for ü.', normalize, check, input, keys },
     names: { part: 'part', char: 'character', word: 'word' },
     loadStrokes: () => window.loadHanziStrokes(),
-    about: 'Learn the parts first, then the characters made of them, then the words written with those. Each has a story to remember it by. In the sound stories, a person stands for the tone: the Singer is the first (high), the Kid the second (rising), the Frog the third (low), the Boss the fourth (falling), and the Mouse the light tone.',
+    about: 'Learn the parts first, then the characters made of them, each with a story to remember it by, then the words written with those. In the sound stories, a person stands for the tone: the Singer is the first (high), the Kid the second (rising), the Frog the third (low), the Boss the fourth (falling), and the Mouse the light tone.',
   };
   // Levels has its own reviews, apart from the writing cards under Learn.
   window.PRACTICE = api => window.LEVELS_PANE(api);

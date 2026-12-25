@@ -221,7 +221,7 @@
       }
       const typed = box.value;
       if (!mean) { setCurrent(i.say || i.th, v); sayHidden(i.say || i.th, v).catch(() => {}); }
-      const answer = mean ? i.en.join(', ') : readLine(i);
+      const answer = mean ? i.en.join(', ') : readLine(i); // after a miss the other meanings are in facts()
       if (got === 'right') {
         box.disabled = go.disabled = true; form.classList.add('right');
         verdict(true, answer);
@@ -229,7 +229,7 @@
         return true;
       }
       ui.reveal.replaceChildren(h('p', 'lv-typed', typed), facts(i, what));
-      verdict(false, answer);
+      verdict(false, mean ? i.en[0] : answer);
       const p = pickChoice(['Next ▸', 'I was right'], 'pair'); // a true answer that isn't on the list, or a typing slip
       ui.choices.querySelector('button')?.focus({ preventScroll: true });
       return (await p) === 1;
@@ -305,7 +305,7 @@
           if (!of.length) continue;
           const grid = h('div', 'lv-grid');
           for (const i of of) {
-            const b = h('button', `lv-tile ${look(stageOf(i))}`);
+            const b = h('button', `lv-tile lv-${look(stageOf(i))}`);
             b.append(glyph(i, 'lv-th'), h('span', 'lv-en', i.en[0]));
             b.title = STAGE_NAMES[stageOf(i)]; b.onclick = () => card(i);
             grid.append(b);
