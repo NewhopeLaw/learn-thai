@@ -177,9 +177,23 @@
   let endPlayback = null; // finishes the recording in progress, so something else can use the player
   const voiceFolder = () => (S.voice === 'both' ? (alt++ % 2 ? 'female' : 'male') : S.voice === 'female' ? 'female' : 'male');
   const playRate = rate => Math.min(2, Math.max(0.5, (rate || S.thaiRate) / THAI_BASE_RATE));
+  // Recordings that one voice doesn't have yet (tools/generate_audio.py): { female: [id, …] }.
+  const MISSING = Object.fromEntries(Object.entries(window.AUDIO_MISSING || {}).map(([v, ids]) => [v, new Set(ids)]));
+  // The voice whose recording says `text`: the one asked for, or the other one if only that one has it.
+  // A line in one speaker's own words (ค่ะ, ฉัน) goes to the device's voice instead, if it has one for
+  // this language, so that a man isn't heard saying ค่ะ. null: no recording to play.
+  function recordedBy(text, folder) {
+    const id = AUDIO[text];
+    if (!id) return null;
+    if (!MISSING[folder]?.has(id)) return folder;
+    const other = otherVoice(folder);
+    if (MISSING[other]?.has(id)) return null;
+    return voices.th && L.ownWords?.[folder]?.test(text) ? null : other;
+  }
   function playRecorded(text, folder, rate, follow = true) {
     const id = AUDIO[text];
-    if (!id) return Promise.resolve(false);
+    folder = recordedBy(text, folder || voiceFolder());
+    if (!folder) return Promise.resolve(false);
     const h = hush;
     return new Promise(res => {
       let done = false;
@@ -196,7 +210,7 @@
       player.onerror = () => fin(false);
       player.onplaying = follow ? followLyric : null;
       endPlayback = () => fin(true);
-      player.src = `${L.audio}${folder || voiceFolder()}/${id}.mp3`;
+      player.src = `${L.audio}${folder}/${id}.mp3`;
       player.preservesPitch = true;
       player.defaultPlaybackRate = player.playbackRate = playRate(rate);
       player.play().catch(() => fin(false));
@@ -205,6 +219,7 @@
   // `target` (optional): where to show the follow-along text outside a lesson, e.g. a word-list row.
   async function speakThai(text, folder, rate, target) {
     folder = folder || voiceFolder();
+    folder = recordedBy(text, folder) || folder; // the words light up in the timing of the voice that is heard
     showLyric(text, folder, target);
     if (!(await playRecorded(text, folder, rate))) { endLyric(); await rawSpeak(text, 'th', rate || S.thaiRate); }
   }
@@ -3810,7 +3825,7 @@
   if (!standalone()) setTimeout(() => { if (!installEvt) $('installHint').hidden = false; }, 3000);
 
   const audioUrls = () => [...new Set(Object.values(AUDIO))]
-    .flatMap(id => ['male', 'female'].map(v => new URL(`${L.audio}${v}/${id}.mp3`, location.href).href));
+    .flatMap(id => ['male', 'female'].filter(v => !MISSING[v]?.has(id)).map(v => new URL(`${L.audio}${v}/${id}.mp3`, location.href).href));
   async function offlineState() {
     if (!('caches' in window)) return null;
     const c = await caches.open(AUDIO_CACHE);
