@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=86">
+  <link rel="stylesheet" href="app/style.css?v=87">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -314,6 +314,24 @@
         <p id="sentenceStats" class="muted small"></p>
         <button id="startSentences" class="primary wide-btn">▶&nbsp; Start · 10 sentences</button>
       </div>
+      <div class="card">
+        <h2 class="card-title">Build the sentence</h2>
+        <p class="small">You see the meaning. Say it aloud, then put the word tiles in order; two of the tiles don't belong. Tap a tile to hear it.</p>
+        <p id="sentenceBuildStats" class="muted small"></p>
+        <button id="startSentenceBuild" class="primary wide-btn">▶&nbsp; Start · 8 sentences</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Fill in the blank</h2>
+        <p class="small">A sentence with one word missing, and its meaning. Pick the word that fits.</p>
+        <p id="clozeStats" class="muted small"></p>
+        <button id="startCloze" class="primary wide-btn">▶&nbsp; Start · 10 sentences</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Write what you hear</h2>
+        <p class="small">Dictation. A sentence plays with nothing on screen. Put it together word by word from the tiles, as many times as you need to hear it.</p>
+        <p id="dictationStats" class="muted small"></p>
+        <button id="startDictation" class="primary wide-btn">▶&nbsp; Start · 8 sentences</button>
+      </div>
     </section>
 
     <!-- More: settings, offline & sync, help -->
@@ -417,6 +435,7 @@
           <p class="small" data-if="ko"><b>Letters</b> follows <a href="hangul/">Hangul through words</a>: a few letters at a time, each with a word you can already read. <b>Letters › Read</b> shows phrases you already know by ear in Hangul: read one aloud, then pick its meaning.</p>
           <p class="small" data-if="ko"><b>Letters › Spell</b> is for writing: snap a new word's letters into syllable blocks, then hear the word and type it on a Korean keyboard (on a computer, your own keys work too). <i>Not said the way it's spelled</i> teaches the rules behind words like 좋다, said 조타, one at a time.</p>
           <p class="small" data-if="ko"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which it was: plain, puffed or tense consonants, look-alike vowels, and the ending consonant. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
+          <p class="small"><b>Listen</b> also has three ways to use the same sentences actively: <i>Build the sentence</i> gives you the meaning and you put the words in order, <i>Fill in the blank</i> asks for one missing word, and <i>Write what you hear</i> is dictation with word tiles. Turn on <i>Show romanization</i> in Settings to see it on the tiles.</p>
           <p class="small" data-if="ko"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–25 minutes, no buttons needed: a conversation between InJoon and SunHi at natural speed, each line explained and built from its last word backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="th"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 20–30 minutes, no buttons needed:</p>
           <ol class="small" data-if="th">
@@ -522,7 +541,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=86"></script>
-  <script src="app/boot.js?v=86"></script>
+  <script src="app/langs.js?v=87"></script>
+  <script src="app/boot.js?v=87"></script>
 </body>
 </html>
