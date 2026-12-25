@@ -11,6 +11,8 @@
 //   audio          – folder of recordings (<audio>male/<id>.mp3, <audio>female/<id>.mp3), made by
 //                    tools/generate_pack_audio.py; anything without one is said by the browser's own voice
 //   voices         – the two recorded speakers' names
+//   ownWords       – optional: how to tell a line that only that speaker would say, for when a recording of
+//                    theirs is missing (app.js: recordedBy)
 //   tabs           – which tabs the pack has content for
 //   letterPanes    – which parts of the Letters tab it uses
 //   letterWords    – what the Letters tab's things are called, when they aren't letters (Japanese: characters),
@@ -35,6 +37,7 @@ window.LANGS = {
       'app/texts.js'],
     audio: 'audio/',
     voices: { male: 'Niwat', female: 'Premwadee' },
+    ownWords: { male: /ครับ|ผม/, female: /ค่ะ|คะ(?![\u0E00-\u0E7F])|ฉัน/ }, // words only that speaker says of themselves
     voiceForms: { male: 'male forms: khráp, phǒm', female: 'female forms: khâ, chǎn' },
     tabs: ['words', 'talk', 'ear', 'song', 'letters', 'more'],
     letterPanes: ['learn', 'sounds', 'syllables', 'tones', 'read', 'progress'],
