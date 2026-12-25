@@ -376,6 +376,35 @@ A: わかりました。ありがとうございます。 | Wakarimashita. Ariga
 薬局はコンビニの隣です。 | Yakkyoku wa konbini no tonari desu. | The pharmacy is next to the convenience store.
 `);
 
+  U('where-things-are', 'A1', 'Where things are', `
+on, on top of | 上 | ue
+under | 下 | shita
+inside | 中 | naka
+beside, next to | 横 | yoko
+between | 間 | aida
+it's on the desk | 机の上にあります | tsukue no ue ni arimasu | あります=arimasu ; 上にあります=ue ni arimasu
+the cat is under the chair | 猫はいすの下にいます | neko wa isu no shita ni imasu | います=imasu ; 下にいます=shita ni imasu | Things are arimasu, people and animals are imasu.
+what is in the box? | 箱の中に何がありますか | hako no naka ni nani ga arimasu ka | 何がありますか=nani ga arimasu ka ; 中に何がありますか=naka ni nani ga arimasu ka
+who is there? | だれがいますか | dare ga imasu ka
+there is nobody | だれもいません | dare mo imasen
+there is nothing | 何もありません | nani mo arimasen
+where is my phone? | 私の携帯はどこですか | watashi no keitai wa doko desu ka | どこですか=doko desu ka ; 携帯はどこですか=keitai wa doko desu ka
+`, { scene: 'Looking for your things in a friend\'s apartment.', you: 'the guest', lines: `
+A: すみません、私の携帯はどこですか。 | Sumimasen, watashi no keitai wa doko desu ka? | Excuse me, where is my phone?
+B: テーブルの上にありますよ。 | Tēburu no ue ni arimasu yo. | It's on the table.
+A: ありませんね。 | Arimasen ne. | It isn't there.
+B: じゃあ、かばんの中は？ | Jā, kaban no naka wa? | Then what about inside your bag?
+A: ああ、ありました。 | Ā, arimashita. | Ah, there it is.
+B: 猫がいすの下にいますね。 | Neko ga isu no shita ni imasu ne. | The cat is under the chair.
+A: かわいいですね。 | Kawaii desu ne. | It's cute.
+` }, `
+本は机の上にあります。 | Hon wa tsukue no ue ni arimasu. | The book is on the desk.
+犬はドアの横にいます。 | Inu wa doa no yoko ni imasu. | The dog is beside the door.
+冷蔵庫の中に何もありません。 | Reizōko no naka ni nani mo arimasen. | There's nothing in the fridge.
+部屋にだれもいません。 | Heya ni dare mo imasen. | There's nobody in the room.
+駅と銀行の間にあります。 | Eki to ginkō no aida ni arimasu. | It's between the station and the bank.
+`);
+
   U('hotel', 'A1', 'At the hotel', `
 I have a reservation | 予約しています | yoyaku shite imasu
 check-in, please | チェックインお願いします | chekkuin onegai shimasu
@@ -466,6 +495,34 @@ A: ごちそうさまでした。 | Gochisōsama deshita. | Thank you for the me
 スプーンをください。 | Supūn o kudasai. | A spoon, please.
 `);
 
+  U('groceries', 'A1', 'Food and groceries', `
+meat | 肉 | niku
+fish | 魚 | sakana
+vegetables | 野菜 | yasai
+fruit | 果物 | kudamono
+eggs | 卵 | tamago
+milk | 牛乳 | gyūnyū
+rice (uncooked) | お米 | okome
+bread | パン | pan
+chicken | 鶏肉 | toriniku
+pork | 豚肉 | butaniku
+where is the milk? | 牛乳はどこにありますか | gyūnyū wa doko ni arimasu ka | ありますか=arimasu ka ; どこにありますか=doko ni arimasu ka
+I'm vegetarian | ベジタリアンです | bejitarian desu
+does this have meat in it? | これは肉が入っていますか | kore wa niku ga haitte imasu ka | 入っていますか=haitte imasu ka
+`, { scene: 'At a supermarket.', you: 'the shopper', lines: `
+A: すみません、卵はどこにありますか。 | Sumimasen, tamago wa doko ni arimasu ka? | Excuse me, where are the eggs?
+B: 牛乳の横です。 | Gyūnyū no yoko desu. | Next to the milk.
+A: ありがとうございます。それから、このお弁当は肉が入っていますか。 | Arigatō gozaimasu. Sore kara, kono obentō wa niku ga haitte imasu ka? | Thank you. And does this lunch box have meat in it?
+B: はい、鶏肉が入っています。 | Hai, toriniku ga haitte imasu. | Yes, it has chicken.
+A: 魚のお弁当はありますか。 | Sakana no obentō wa arimasu ka? | Is there a fish lunch box?
+B: こちらです。 | Kochira desu. | Here it is.
+` }, `
+野菜を買いたいです。 | Yasai o kaitai desu. | I want to buy vegetables.
+果物はどこにありますか。 | Kudamono wa doko ni arimasu ka? | Where is the fruit?
+これは豚肉が入っていますか。 | Kore wa butaniku ga haitte imasu ka? | Does this have pork in it?
+卵と牛乳を買いました。 | Tamago to gyūnyū o kaimashita. | I bought eggs and milk.
+`);
+
   U('clothes', 'A1', 'Clothes and colours', `
 clothes | 服 | fuku
 big | 大きいです | ōkii desu
@@ -494,6 +551,33 @@ A: じゃあ、青にします。 | Jā, ao ni shimasu. | Then I'll take the blu
 この服は大きいです。 | Kono fuku wa ōkii desu. | These clothes are big.
 白はありますか。 | Shiro wa arimasu ka? | Do you have it in white?
 ほかのサイズはありますか。 | Hoka no saizu wa arimasu ka? | Do you have another size?
+`);
+
+  U('describing-things', 'A1', 'Describing things', `
+it's not expensive | 高くないです | takaku nai desu | | An i adjective changes i to ku nai for not: takai, takaku nai.
+it's not quiet | 静かじゃないです | shizuka ja nai desu | | A na adjective adds ja nai: shizuka, shizuka ja nai.
+it wasn't good | よくなかったです | yoku nakatta desu
+it's not very good | あまりよくないです | amari yoku nai desu | | Ii, good, is irregular: yoku nai, not good.
+cheap and delicious | 安くておいしいです | yasukute oishii desu | おいしいです=oishii desu
+quiet and pretty | 静かできれいです | shizuka de kirei desu | きれいです=kirei desu
+what kind of …? | どんな… | donna …
+interesting | 面白いです | omoshiroi desu
+boring | つまらないです | tsumaranai desu
+heavy | 重いです | omoi desu
+light | 軽いです | karui desu
+easy to understand | わかりやすいです | wakariyasui desu
+`, { scene: 'Asking a friend about a new café.', you: 'the friend', lines: `
+A: 新しいカフェはどんなところですか。 | Atarashii kafe wa donna tokoro desu ka? | What's the new café like?
+B: 静かできれいです。 | Shizuka de kirei desu. | Quiet and pretty.
+A: 高いですか。 | Takai desu ka? | Is it expensive?
+B: いいえ、高くないです。安くておいしいです。 | Iie, takaku nai desu. Yasukute oishii desu. | No, it isn't. It's cheap and good.
+A: コーヒーはどうですか。 | Kōhī wa dō desu ka? | How's the coffee?
+B: あまりよくないです。でも、ケーキはおいしいです。 | Amari yoku nai desu. Demo, kēki wa oishii desu. | Not very good. But the cake is delicious.
+` }, `
+この本は面白くないです。 | Kono hon wa omoshiroku nai desu. | This book isn't interesting.
+ホテルは静かじゃなかったです。 | Hoteru wa shizuka ja nakatta desu. | The hotel wasn't quiet.
+このかばんは軽くて便利です。 | Kono kaban wa karukute benri desu. | This bag is light and handy.
+昨日の映画はつまらなかったです。 | Kinō no eiga wa tsumaranakatta desu. | Yesterday's film was boring.
 `);
 
   U('about-you', 'A1', 'About you', `
@@ -727,6 +811,38 @@ A: わかりました。ありがとうございます。 | Wakarimashita. Ariga
 午後七時半です。 | Gogo shichiji han desu. | It's 7:30 p.m.
 十時からです。 | Jūji kara desu. | It starts at ten.
 午前六時に起きます。 | Gozen rokuji ni okimasu. | I get up at 6 a.m.
+`);
+
+  U('dates', 'A1', 'Dates and seasons', `
+January | 一月 | ichigatsu | | Months are numbers with gatsu: ichigatsu, nigatsu. April is shigatsu, July shichigatsu, September kugatsu.
+April | 四月 | shigatsu
+what month? | 何月 | nangatsu
+the first (of the month) | 一日 | tsuitachi | | The first ten days have their own names: tsuitachi, futsuka, mikka, yokka, itsuka, muika, nanoka, yōka, kokonoka, tōka.
+the second | 二日 | futsuka
+the third | 三日 | mikka
+the tenth | 十日 | tōka
+the twentieth | 二十日 | hatsuka
+what's the date today? | 今日は何月何日ですか | kyō wa nangatsu nannichi desu ka | 何日ですか=nannichi desu ka ; 何月何日ですか=nangatsu nannichi desu ka
+when is your birthday? | 誕生日はいつですか | tanjōbi wa itsu desu ka | いつですか=itsu desu ka
+spring | 春 | haru
+summer | 夏 | natsu
+autumn | 秋 | aki
+winter | 冬 | fuyu
+New Year | お正月 | oshōgatsu
+`, { scene: 'Talking about birthdays and holidays.', you: 'the friend', lines: `
+B: 誕生日はいつですか。 | Tanjōbi wa itsu desu ka? | When is your birthday?
+A: 五月十日です。 | Gogatsu tōka desu. | May the tenth.
+B: もうすぐですね。 | Mō sugu desu ne. | That's soon.
+A: はい。あなたの誕生日は？ | Hai. Anata no tanjōbi wa? | Yes. And your birthday?
+B: 十二月二十日です。冬です。 | Jūnigatsu hatsuka desu. Fuyu desu. | December the twentieth. In winter.
+A: クリスマスの前ですね。 | Kurisumasu no mae desu ne. | Just before Christmas.
+B: はい。お正月は家族と過ごします。 | Hai. Oshōgatsu wa kazoku to sugoshimasu. | Yes. I spend New Year with my family.
+` }, `
+今日は三月三日です。 | Kyō wa sangatsu mikka desu. | Today is March the third.
+私の誕生日は八月です。 | Watashi no tanjōbi wa hachigatsu desu. | My birthday is in August.
+春が一番好きです。 | Haru ga ichiban suki desu. | I like spring best.
+七月二十日に日本に行きます。 | Shichigatsu hatsuka ni Nihon ni ikimasu. | I'm going to Japan on July the twentieth.
+冬は寒いです。 | Fuyu wa samui desu. | Winter is cold.
 `);
 
   U('weather', 'A1', 'Weather', `
