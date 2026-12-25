@@ -1,10 +1,5 @@
 // Prints every Thai string the app can speak, as a JSON array (both polite-speech variants).
-global.window = {};
-require('../app/course.js');
-require('../app/dialogues.js');
-require('../app/songs.js'); // adds each song's key words as a unit
-require('../app/letters.js');
-require('../app/drills.js'); // new sentences for the listening drill
+require('./thai-files.js').load(); // the course, Talk, songs, letters, new sentences and texts
 const TONES = require('../app/tones.js'); // example words for the tone chart and the ear drills
 
 const MALE = { P: 'ครับ', Pq: 'ครับ', I: 'ผม' };
@@ -41,6 +36,8 @@ for (const g of window.LETTERS.groups) for (const it of g.items) { texts.add(it.
 for (const set of window.SENTENCES) for (const [th] of set.items) {
   for (const [me, other] of [[MALE, FEMALE], [FEMALE, MALE]]) texts.add(fill(th, me, other));
 }
+// Lines of the short texts (Letters > Read).
+for (const t of window.TEXTS) for (const [th] of t.lines) for (const [me, other] of [[MALE, FEMALE], [FEMALE, MALE]]) texts.add(fill(th, me, other));
 // Words of the tone chart, the tone contrasts and the sound pairs.
 for (const set of [...TONES.CONTRASTS, ...TONES.SOUNDS]) for (const [th] of set.words) texts.add(th);
 for (const row of Object.values(TONES.CHART.rows)) for (const cell of Object.values(row)) for (const [th] of cell) texts.add(th);

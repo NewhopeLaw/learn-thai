@@ -279,11 +279,15 @@ button.icon.on { background: var(--accent-soft); border-color: var(--accent); co
 
 /* A2 material sits on a slightly lighter background (90% of the page colour). */
 :root { --bg-a2: color-mix(in srgb, var(--bg) 90%, #fff); }
+.lesson-row.level-B1, .lesson-row.level-B2, #vocabList details.level-B1, #vocabList details.level-B2,
 #vocabList details.level-A2, .lesson-row.level-A2 { background: var(--bg-a2); border-radius: 12px; padding-left: 10px; padding-right: 10px; }
-#vocabList details.level-A2 { margin: 6px 0; border-top: none; }
-.lesson-row.level-A2 { margin: 6px 0; border-top: none; }
-body[data-level="A2"] { background: var(--bg-a2); }
-body[data-level="A2"] .bottombar { background: var(--bg-a2); }
+#vocabList details:is(.level-A2, .level-B1, .level-B2) { margin: 6px 0; border-top: none; }
+.lesson-row:is(.level-A2, .level-B1, .level-B2) { margin: 6px 0; border-top: none; }
+/* B1 and B2: the same tint, with a line in the accent color that says how far up you are. */
+#vocabList details.level-B1, .lesson-row.level-B1 { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--accent) 40%, transparent); }
+#vocabList details.level-B2, .lesson-row.level-B2 { box-shadow: inset 3px 0 0 var(--accent); }
+body:is([data-level="A2"], [data-level="B1"], [data-level="B2"]) { background: var(--bg-a2); }
+body:is([data-level="A2"], [data-level="B1"], [data-level="B2"]) .bottombar { background: var(--bg-a2); }
 
 
 button.link.who { color: inherit; font-size: inherit; text-decoration: none; border-bottom: 1px dashed var(--muted); padding: 0; }
@@ -421,6 +425,8 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 }
 .seg button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .seg button:active { transform: none; }
+.seg button[hidden] { display: none; }
+@media (max-width: 640px) { .seg-more { display: none; } } /* four levels side by side on a phone */
 .pane[hidden] { display: none; }
 
 /* Word card: a tapped word's meaning and where it comes from. Sits above the tab bar. */
@@ -789,3 +795,16 @@ html[data-lang="th"] #letters > .seg button { padding: 6px 2px; font-size: clamp
 .look-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; margin-top: 10px; }
 .look-pair { display: flex; flex-direction: column; align-items: center; padding: 4px; border-radius: 12px; }
 .look-pair small { color: var(--muted); }
+
+/* ---------- short texts to read (Letters > Read) ---------- */
+.stage.reading #orb, .stage.reading .label { display: none; }
+.stage.reading .reveal { width: 100%; }
+.text-box { display: grid; gap: 2px; text-align: left; padding: 10px; border: 1px solid var(--border); border-radius: 14px; margin-top: 8px; }
+.text-line { display: block; width: 100%; padding: 4px 6px; border: 0; background: none; text-align: left; border-radius: 8px; font-weight: 400; }
+.text-line.now { background: var(--accent-soft); }
+.text-line > span { display: block; }
+.text-th { font-size: 1.35rem; line-height: 1.7; overflow-wrap: anywhere; font-family: "Leelawadee UI", "Noto Sans Thai", "Sukhumvit Set", "Thonburi", system-ui, sans-serif; }
+.text-line .rom { font-size: .88rem; color: var(--muted); }
+.text-line .en { font-size: .92rem; }
+.text-box.full .text-line { padding: 8px 6px; }
+.text-question { font-weight: 600; font-size: 1.08rem; margin: 14px 0 2px !important; text-align: left; }
