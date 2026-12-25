@@ -133,13 +133,14 @@
 
   // A level is named after the groups of characters that begin in it.
   const titles = Array.from({ length: LAST }, () => []);
-  for (const g of groups) if (g.items.length) titles[levelOf.get(g.items[0].th) - 1].push(g.title.replace(/^.* · /, '').replace(/ \d+$/, '')); // "More shopping 2" goes with its first part
+  for (const g of groups) if (g.items.length) titles[levelOf.get(g.items[0].th) - 1].push(g.title.replace(/^.* · /, '').replace(/ \d+$/, '').replace(/^Part$/, g.title.split(' · ')[0])); // "More shopping 2" goes with its first part
+  titles.forEach((t, n) => { if (!t.length) t.push(...titles[n - 1].slice(-1)); }); // no group begins here: it goes on
 
   window.LEVELS = {
     items, lang: 'zh-Hans', titles: titles.map(t => [...new Set(t)].join(' · ')),
     reading: { label: 'pinyin', hint: 'Type a number for the tone (hao3 becomes hǎo) and v for ü.', normalize, check, input, keys },
     names: { part: 'part', char: 'character', word: 'word' },
-    loadStrokes: () => window.loadHanziStrokes(),
+    loadStrokes: chars => window.loadHanziStrokes(chars),
     about: 'Learn the parts first, then the characters made of them, each with a story to remember it by, then the words written with those. In the sound stories, a person stands for the tone: the Singer is the first (high), the Kid the second (rising), the Frog the third (low), the Boss the fourth (falling), and the Mouse the light tone.',
   };
   // Levels has its own reviews, apart from the writing cards under Learn.

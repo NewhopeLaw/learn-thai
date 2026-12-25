@@ -226,7 +226,7 @@
     });
 
     return {
-      load,
+      load: () => load(),
       handles: has,
       intro: it => (it.kind === 'kanji' ? introKanji : introKana)(it),
       recall: async (it, dir) => {

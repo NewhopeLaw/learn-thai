@@ -20,7 +20,7 @@
 //               Without it each guess goes through check
 //   names     { part, char, word } what to call them: 'part', 'character', 'word'
 //   plurals   { part, char, word } optional, for a name that takes no s: { char: 'kanji' }
-//   loadStrokes()   optional: fetches window.STROKES, so that new characters are traced (app/trace.js)
+//   loadStrokes(chars)   optional: fetches window.STROKES for these characters, so that new characters are traced (app/trace.js)
 //   draw(item, el)      optional: draws the item into el, for parts that no font has; may be async. Used for
 //               the big glyph, and for the small ones that have no th. Without it th is shown as text
 //   trace(item, tools)  optional: the one tracing of a new character, instead of the plain one here;
@@ -183,7 +183,7 @@
       const list = lessonsOf(items, stageOf).slice(0, BATCH);
       if (!list.length) return;
       return runDrill('Levels', async () => {
-        try { if (list.some(i => i.kind === 'char')) await LV.loadStrokes?.(); } catch {} // offline: no tracing this time
+        try { const cs = list.filter(i => i.kind === 'char').map(i => i.th); if (cs.length) await LV.loadStrokes?.(cs); } catch {} // offline: no tracing this time
         for (const [k, i] of list.entries()) await teach(i, k, list.length);
         await quiz(list, 'New ones: a first check', i => put(i, 1));
         await end(`${list.length} learned. They come back in 4 hours.`);

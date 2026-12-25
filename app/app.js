@@ -1087,8 +1087,8 @@
   }
   const finishCard = async (s, a) => grade(s, a, S.handsFree ? 'ok' : await awaitGrade());
   // A pack can have cards of its own for its script (packs/zh/write.js: tracing), set as
-  // window.LETTER_CARDS = api => ({ handles(it), load(), intro(it), recall(it, dir) }).
-  //   handles – is this one taught that way?   load – fetches what the cards need, when a session starts
+  // window.LETTER_CARDS = api => ({ handles(it), load(texts), intro(it), recall(it, dir) }).
+  //   handles – is this one taught that way?   load – fetches what the session's cards need
   //   intro   – teaches it                     recall – asks for it, dir 'r' (reading) or 'p' (writing),
   //                                              and gives back 'good' or 'again': these mark themselves
   // Scheduling stays here. Auto mode can't wait for a hand, so it keeps the cards below.
@@ -1099,7 +1099,7 @@
     setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
   }) || null);
   const marksItself = it => !!it.letter && !S.handsFree && !!letterCards()?.handles(it);
-  const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
+  const loadLetterCards = async items => { try { await letterCards()?.load?.(items.map(i => i.th)); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
 
   async function introLetter(s, it) {
     if (await practice.introLetter?.(s, it)) return; // the language has its own card for this one
@@ -1164,7 +1164,7 @@
     talkMode = false;
     try {
       ui.unit.textContent = LETTER_GROUPS[g].title;
-      await loadLetterCards();
+      await loadLetterCards(mine);
       setBar('line');
       await narrate(`${LETTER_GROUPS[g].title.replace('·', '.')}. ${fresh.length && practice.length ? `New ${LW.many}, and the ones you know for practice.` : fresh.length ? `New ${LW.many}.` : 'All of them again, for practice.'}`);
       await runCards(newRound(practice.map(id => ({ id, nextAt: 0, review: true, practice: true })), fresh, g));
@@ -1192,7 +1192,7 @@
     beginSession(true);
     talkMode = false;
     try {
-      await loadLetterCards();
+      await loadLetterCards([...(doReview ? due.map(id => BY_ID[cardOf(id).id]) : []), ...(doNew ? LETTERS_ALL.filter(i => i.group === group) : [])]);
       if (doReview) {
         ui.unit.textContent = 'Review';
         setBar('line');

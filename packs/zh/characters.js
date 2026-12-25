@@ -1936,6 +1936,264 @@
 智|zhì|wise|智慧=zhìhuì=wisdom
 慧|huì|wise|智慧=zhìhuì=wisdom
 姿|zī|posture|姿势=zīshì=posture`],
+    ['HSK 6', 'Part 1', `
+啦|la|(cheerful ending)|啦啦队=lālāduì=cheerleaders
+监|jiān|to supervise|监控=jiānkòng=to monitor|监督=jiāndū=to supervise
+曲|qū|bent · also qǔ, a song|曲线=qūxiàn=curve|弯曲=wānqū=to bend
+嘛|ma|(it's obvious)|干嘛=gànmá=what for?
+探|tàn|to explore|探索=tànsuǒ=to explore|探讨=tàntǎo=to look into
+爆|bào|to explode|爆炸=bàozhà=explosion|爆发=bàofā=to break out
+攻|gōng|to attack|攻击=gōngjī=to attack|进攻=jìngōng=to go on the attack
+亡|wáng|to die|死亡=sǐwáng=death|灭亡=mièwáng=to be wiped out`],
+    ['HSK 6', 'Part 2', `
+索|suǒ|rope; to search|线索=xiànsuǒ=clue|搜索=sōusuǒ=to search
+粉|fěn|powder|粉色=fěnsè=pink|面粉=miànfěn=flour
+异|yì|different, strange|异常=yìcháng=unusual|差异=chāyì=difference
+归|guī|to return|归来=guīlái=to come back|归还=guīhuán=to give back
+审|shěn|to examine|审查=shěnchá=to examine|审判=shěnpàn=trial
+混|hùn|to mix|混乱=hùnluàn=chaos|混合=hùnhé=to mix
+哇|wa|wow|哇=wā=wow!
+暴|bào|violent|暴力=bàolì=violence|暴雨=bàoyǔ=rainstorm`],
+    ['HSK 6', 'Part 3', `
+堂|táng|hall|食堂=shítáng=canteen|课堂=kètáng=classroom
+镇|zhèn|town; calm|城镇=chéngzhèn=towns|镇静=zhènjìng=calm
+隐|yǐn|to hide|隐藏=yǐncáng=to hide|隐私=yǐnsī=privacy
+逼|bī|to force|逼迫=bīpò=to force|逼近=bījìn=to close in on
+夺|duó|to snatch|争夺=zhēngduó=to fight over|夺取=duóqǔ=to seize
+媒|méi|go-between|媒体=méitǐ=the media|传媒=chuánméi=mass media
+患|huàn|to suffer from|患者=huànzhě=patient|患病=huànbìng=to fall ill
+抵|dǐ|to resist; to arrive|抵抗=dǐkàng=to resist|抵达=dǐdá=to arrive`],
+    ['HSK 6', 'Part 4', `
+搭|dā|to put up; to join|搭配=dāpèi=to go together|搭建=dājiàn=to put up
+额|é|forehead; amount|金额=jīn'é=sum of money|额外=éwài=extra
+搜|sōu|to search|搜索=sōusuǒ=to search|搜集=sōují=to gather
+毁|huǐ|to destroy|毁灭=huǐmiè=to destroy|毁坏=huǐhuài=to damage
+糖|táng|sugar, sweets|糖果=tángguǒ=sweets|口香糖=kǒuxiāngtáng=chewing gum
+络|luò|net|网络=wǎngluò=the internet|联络=liánluò=to get in touch
+陷|xiàn|to sink into; trap|陷入=xiànrù=to sink into|缺陷=quēxiàn=defect
+副|fù|second in rank, vice-|副作用=fùzuòyòng=side effect|副=fù=vice-`],
+    ['HSK 6', 'Part 5', `
+症|zhèng|illness|症状=zhèngzhuàng=symptom|炎症=yánzhèng=inflammation
+障|zhàng|barrier|障碍=zhàng'ài=obstacle|保障=bǎozhàng=to guarantee
+扣|kòu|to fasten; to deduct|折扣=zhékòu=discount|扣除=kòuchú=to deduct
+若|ruò|if|若干=ruògān=a certain number of
+予|yǔ|to give|给予=jǐyǔ=to give|授予=shòuyǔ=to award
+婆|pó|old woman|老婆=lǎopo=wife|外婆=wàipó=grandma (mother's side)
+端|duān|end; to carry level|极端=jíduān=extreme|端正=duānzhèng=upright
+遭|zāo|to meet with (misfortune)|遭到=zāodào=to suffer|遭遇=zāoyù=to run into`],
+    ['HSK 6', 'Part 6', `
+晨|chén|early morning|早晨=zǎochen=early morning|清晨=qīngchén=dawn
+偏|piān|slanted; biased|偏见=piānjiàn=prejudice|偏偏=piānpiān=just (contrary to what you want)
+涉|shè|to wade; to involve|涉及=shèjí=to involve|干涉=gānshè=to interfere
+盛|shèng|flourishing|盛大=shèngdà=grand|丰盛=fēngshèng=rich, plentiful
+拖|tuō|to drag|拖鞋=tuōxié=slippers|拖延=tuōyán=to put off
+磨|mó|to grind|磨损=mósǔn=wear and tear|折磨=zhémó=to torment
+怨|yuàn|to blame|抱怨=bàoyuàn=to complain|怨恨=yuànhèn=resentment
+酷|kù|cruel; cool|残酷=cánkù=cruel|冷酷=lěngkù=cold-hearted`],
+    ['HSK 6', 'Part 7', `
+泡|pào|bubble; to soak|气泡=qìpào=bubble|灯泡=dēngpào=light bulb
+潜|qián|to dive; hidden|潜力=qiánlì=potential|潜水=qiánshuǐ=to dive
+潮|cháo|tide|高潮=gāocháo=high tide, climax|潮湿=cháoshī=damp
+仪|yí|ceremony; instrument|仪式=yíshì=ceremony|仪器=yíqì=instrument
+裂|liè|to split|分裂=fēnliè=to split up|破裂=pòliè=to burst
+援|yuán|to help|支援=zhīyuán=to support|救援=jiùyuán=to rescue
+盗|dào|to steal; robber|强盗=qiángdào=robber|海盗=hǎidào=pirate
+焦|jiāo|burnt; worried|焦点=jiāodiǎn=focus|焦虑=jiāolǜ=anxious`],
+    ['HSK 6', 'Part 8', `
+扎|zhā|to prick|扎实=zhāshi=solid|挣扎=zhēngzhá=to struggle
+纳|nà|to accept|纳税=nàshuì=to pay tax|接纳=jiēnà=to accept
+埋|mái|to bury|埋藏=máicáng=to bury|埋没=máimò=to be neglected
+拨|bō|to move with a finger; to dial|拨打=bōdǎ=to dial|拨款=bōkuǎn=to grant money
+沿|yán|along|沿着=yánzhe=along|沿岸=yán'àn=along the coast
+奔|bēn|to run fast|奔跑=bēnpǎo=to run|奔波=bēnbō=to rush about
+拼|pīn|to put together|拼命=pīnmìng=with all your might|拼音=pīnyīn=pinyin
+壮|zhuàng|strong|强壮=qiángzhuàng=strong|壮观=zhuàngguān=spectacular`],
+    ['HSK 6', 'Part 9', `
+洁|jié|clean|清洁=qīngjié=clean|整洁=zhěngjié=neat
+倾|qīng|to lean; to pour out|倾向=qīngxiàng=tendency|倾听=qīngtīng=to listen closely
+凶|xiōng|fierce; bad (omen)|凶手=xiōngshǒu=murderer|凶猛=xiōngměng=ferocious
+云|yún|cloud|多云=duōyún=cloudy|乌云=wūyún=dark clouds
+胞|bāo|born of the same womb|细胞=xìbāo=cell|同胞=tóngbāo=fellow countryman
+盟|méng|alliance|联盟=liánméng=alliance|加盟=jiāméng=to join
+恰|qià|just, exactly|恰当=qiàdàng=appropriate|恰好=qiàhǎo=just right
+波|bō|wave|波动=bōdòng=to go up and down|风波=fēngbō=disturbance`],
+    ['HSK 6', 'Part 10', `
+伍|wǔ|army group of five|队伍=duìwu=troops, ranks
+撤|chè|to withdraw|撤退=chètuì=to retreat|撤销=chèxiāo=to cancel
+捕|bǔ|to catch|被捕=bèibǔ=to be arrested|捕捉=bǔzhuō=to catch
+奏|zòu|to play music|节奏=jiézòu=rhythm|演奏=yǎnzòu=to play (music)
+鉴|jiàn|to appraise; mirror|鉴定=jiàndìng=to appraise|借鉴=jièjiàn=to learn from
+挖|wā|to dig|挖=wā=to dig|挖苦=wāku=to mock
+诞|dàn|birth|诞生=dànshēng=to be born|圣诞节=ShèngdànJié=Christmas
+番|fān|time, turn|一番=yīfān=a while of, some|番茄=fānqié=tomato`],
+    ['HSK 6', 'Part 11', `
+佳|jiā|fine, excellent|最佳=zuìjiā=the best|佳节=jiājié=festival
+侧|cè|side|两侧=liǎngcè=both sides|侧面=cèmiàn=side
+扭|niǔ|to twist|扭曲=niǔqū=to distort|扭头=niǔtóu=to turn your head
+赖|lài|to rely on|依赖=yīlài=to depend on|信赖=xìnlài=to trust
+拔|bá|to pull out|选拔=xuǎnbá=to select|海拔=hǎibá=height above sea level
+诺|nuò|to promise|承诺=chéngnuò=promise|诺言=nuòyán=promise, one's word
+塞|sāi|to stuff|堵塞=dǔsè=to block up|塞=sāi=to stuff
+揭|jiē|to take the lid off|揭露=jiēlù=to expose|揭示=jiēshì=to reveal`],
+    ['HSK 6', 'Part 12', `
+嫌|xián|to dislike; suspicion|嫌疑=xiányí=suspicion|嫌弃=xiánqì=to look down on
+剑|jiàn|sword|剑=jiàn=sword
+欺|qī|to deceive; to bully|欺骗=qīpiàn=to deceive|欺负=qīfu=to bully
+钻|zuān|to drill|钻研=zuānyán=to study hard|钻石=zuànshí=diamond
+党|dǎng|party (political)|政党=zhèngdǎng=political party
+惨|cǎn|miserable|悲惨=bēicǎn=miserable|惨重=cǎnzhòng=disastrous
+爽|shuǎng|refreshing; frank|凉爽=liángshuǎng=nice and cool|爽快=shuǎngkuai=frank, refreshed
+泥|ní|mud|水泥=shuǐní=cement|泥土=nítǔ=soil`],
+    ['HSK 6', 'Part 13', `
+宫|gōng|palace|皇宫=huánggōng=imperial palace|宫=gōng=palace
+忧|yōu|to worry|担忧=dānyōu=to worry|忧虑=yōulǜ=worry
+肿|zhǒng|swollen|肿=zhǒng=swollen
+忠|zhōng|loyal|忠诚=zhōngchéng=loyal|忠实=zhōngshí=faithful
+赌|dǔ|to gamble|赌博=dǔbó=gambling|赌=dǔ=to bet
+牢|láo|firm; prison|牢固=láogù=firm|牢记=láojì=to bear firmly in mind
+杆|gān|pole|栏杆=lángān=railing|杆=gān=pole
+猛|měng|fierce, sudden|猛烈=měngliè=fierce|凶猛=xiōngměng=ferocious`],
+    ['HSK 6', 'Part 14', `
+撑|chēng|to prop up|支撑=zhīchēng=to support|撑=chēng=to prop up
+港|gǎng|harbour|港口=gǎngkǒu=port|香港=Xiānggǎng=Hong Kong
+箭|jiàn|arrow|火箭=huǒjiàn=rocket|箭=jiàn=arrow
+径|jìng|path|途径=tújìng=way, channel|直径=zhíjìng=diameter
+纵|zòng|to let go; lengthwise|操纵=cāozòng=to control|放纵=fàngzòng=to indulge
+债|zhài|debt|债务=zhàiwù=debt|债券=zhàiquàn=bond
+畅|chàng|smooth, unhindered|流畅=liúchàng=fluent|畅通=chàngtōng=clear (of traffic)
+央|yāng|centre|中央=zhōngyāng=centre`],
+    ['HSK 6', 'Part 15', `
+墓|mù|grave|墓地=mùdì=cemetery|扫墓=sǎomù=to sweep a grave
+押|yā|to pledge; to detain|押金=yājīn=deposit|抵押=dǐyā=to mortgage
+琴|qín|stringed instrument|钢琴=gāngqín=piano|小提琴=xiǎotíqín=violin
+罢|bà|to stop|罢工=bàgōng=to go on strike|罢了=bàle=that's all
+丧|sàng|to lose · also sāng, funeral|丧失=sàngshī=to lose|丧生=sàngshēng=to lose one's life
+旋|xuán|to revolve|旋转=xuánzhuǎn=to spin|旋律=xuánlǜ=melody
+截|jié|to cut off|截止=jiézhǐ=to close (of a deadline)|截至=jiézhì=up to (a time)
+纠|jiū|to correct; tangled|纠正=jiūzhèng=to correct|纠纷=jiūfēn=dispute`],
+    ['HSK 6', 'Part 16', `
+踏|tà|to step on|踏上=tàshang=to set foot on|踏实=tāshi=down to earth
+悬|xuán|to hang|悬挂=xuánguà=to hang up|悬念=xuánniàn=suspense
+湖|hú|lake|湖=hú=lake
+迁|qiān|to move (house)|迁移=qiānyí=to migrate|搬迁=bānqiān=to relocate
+厨|chú|kitchen|厨房=chúfáng=kitchen|厨师=chúshī=cook
+督|dū|to supervise|监督=jiāndū=to supervise|督促=dūcù=to urge on
+吉|jí|lucky|吉利=jílì=lucky|吉他=jítā=guitar
+峰|fēng|peak|高峰=gāofēng=peak|山峰=shānfēng=mountain peak`],
+    ['HSK 6', 'Part 17', `
+仰|yǎng|to look up|信仰=xìnyǎng=faith|仰=yǎng=to look up
+谋|móu|to plan, to scheme|阴谋=yīnmóu=plot|谋生=móushēng=to make a living
+浮|fú|to float|浮现=fúxiàn=to come to mind|漂浮=piāofú=to float
+寸|cùn|inch|尺寸=chǐcùn=size|分寸=fēncun=sense of what is proper
+庄|zhuāng|village|村庄=cūnzhuāng=village|庄严=zhuāngyán=solemn
+欲|yù|desire|欲望=yùwàng=desire|食欲=shíyù=appetite
+添|tiān|to add|增添=zēngtiān=to add|添加=tiānjiā=to add
+赠|zèng|to give as a gift|赠送=zèngsòng=to give as a gift|捐赠=juānzèng=to donate`],
+    ['HSK 6', 'Part 18', `
+耗|hào|to use up|消耗=xiāohào=to use up|耗时=hàoshí=time-consuming
+跨|kuà|to step across|跨越=kuàyuè=to step across|跨国=kuàguó=international
+恩|ēn|kindness, favour|感恩=gǎn'ēn=to be grateful|恩人=ēnrén=benefactor
+循|xún|to follow|循环=xúnhuán=cycle|遵循=zūnxún=to follow
+晓|xiǎo|dawn; to know|晓得=xiǎode=to know|揭晓=jiēxiǎo=to announce
+崇|chóng|lofty; to esteem|崇拜=chóngbài=to worship|崇高=chónggāo=lofty
+屏|píng|screen|屏幕=píngmù=screen|屏障=píngzhàng=barrier
+栏|lán|fence; column|栏目=lánmù=column|专栏=zhuānlán=special column`],
+    ['HSK 6', 'Part 19', `
+牲|shēng|livestock|牺牲=xīshēng=to sacrifice
+阔|kuò|wide|广阔=guǎngkuò=vast|宽阔=kuānkuò=wide
+渡|dù|to cross water|渡过=dùguò=to get through|过渡=guòdù=transition
+挨|āi|to be next to · also ái, to suffer|挨着=āizhe=next to|挨打=áidǎ=to take a beating
+蒙|méng|to cover|启蒙=qǐméng=to enlighten|蒙=méng=to cover
+储|chǔ|to store|储存=chǔcún=to store|储备=chǔbèi=reserves
+狠|hěn|ruthless|狠心=hěnxīn=heartless|凶狠=xiōnghěn=vicious
+朗|lǎng|bright, clear|开朗=kāilǎng=cheerful|朗读=lǎngdú=to read aloud`],
+    ['HSK 6', 'Part 20', `
+蹈|dǎo|to dance|舞蹈=wǔdǎo=dance
+氧|yǎng|oxygen|氧气=yǎngqì=oxygen
+械|xiè|tool, weapon|机械=jīxiè=machine|器械=qìxiè=apparatus
+肝|gān|liver|肝脏=gānzàng=liver
+昏|hūn|dusk; faint|昏迷=hūnmí=unconscious|黄昏=huánghūn=dusk
+贯|guàn|to pass through|贯彻=guànchè=to carry through|一贯=yīguàn=always, consistently
+岗|gǎng|post, job|岗位=gǎngwèi=job, post|上岗=shànggǎng=to start work
+贫|pín|poor|贫困=pínkùn=poor|贫穷=pínqióng=poor`],
+    ['HSK 6', 'Part 21', `
+徒|tú|apprentice|徒弟=túdì=apprentice|徒步=túbù=on foot
+轨|guǐ|track|轨道=guǐdào=track, orbit|轨迹=guǐjì=path, trajectory
+券|quàn|ticket, voucher|入场券=rùchǎngquàn=admission ticket|债券=zhàiquàn=bond
+珠|zhū|pearl|珍珠=zhēnzhū=pearl|珠宝=zhūbǎo=jewellery
+耀|yào|to shine|照耀=zhàoyào=to shine on|耀眼=yàoyǎn=dazzling
+扑|pū|to pounce|扑克=pūkè=playing cards|扑=pū=to pounce
+袖|xiù|sleeve|领袖=lǐngxiù=leader|袖珍=xiùzhēn=pocket-sized
+跌|diē|to fall|下跌=xiàdiē=to fall (of prices)|跌=diē=to fall`],
+    ['HSK 6', 'Part 22', `
+吊|diào|to hang|吊=diào=to hang|吊销=diàoxiāo=to revoke
+旺|wàng|thriving|旺盛=wàngshèng=vigorous|旺季=wàngjì=busy season
+串|chuàn|string of things|一连串=yīliánchuàn=a string of|串门=chuànmén=to drop in on someone
+牺|xī|to sacrifice|牺牲=xīshēng=to sacrifice
+铺|pū|to spread · also pù, a shop|铺路=pūlù=to pave a road|铺=pū=to spread
+肠|cháng|intestines|香肠=xiāngcháng=sausage|心肠=xīncháng=heart, feelings
+盲|máng|blind|盲人=mángrén=blind person|盲目=mángmù=blindly
+谷|gǔ|valley|山谷=shāngǔ=valley|低谷=dīgǔ=low point`],
+    ['HSK 6', 'Part 23', `
+叹|tàn|to sigh|叹气=tànqì=to sigh|感叹=gǎntàn=to sigh with feeling
+捉|zhuō|to catch|捕捉=bǔzhuō=to catch|捉迷藏=zhuōmícáng=hide-and-seek
+旗|qí|flag|国旗=guóqí=national flag|旗=qí=flag
+锋|fēng|sharp edge|锋利=fēnglì=sharp|先锋=xiānfēng=vanguard
+掏|tāo|to take out|掏钱=tāoqián=to pull out money|掏=tāo=to take out
+仓|cāng|warehouse|仓库=cāngkù=warehouse|仓促=cāngcù=in a rush
+井|jǐng|well|井=jǐng=well
+辉|huī|brightness|光辉=guānghuī=radiance`],
+    ['HSK 6', 'Part 24', `
+榜|bǎng|list of names; notice|榜样=bǎngyàng=role model|排行榜=páihángbǎng=ranking
+悟|wù|to realize|领悟=lǐngwù=to grasp|醒悟=xǐngwù=to wake up to the truth
+诸|zhū|all, various|诸位=zhūwèi=everyone|诸多=zhūduō=a good many
+驻|zhù|to be stationed|驻扎=zhùzhā=to be stationed
+谐|xié|harmonious|和谐=héxié=harmonious
+刊|kān|to publish; periodical|刊登=kāndēng=to publish|报刊=bàokān=newspapers and magazines
+奉|fèng|to offer respectfully|奉献=fèngxiàn=to devote|供奉=gòngfèng=to make offerings to
+虫|chóng|insect|虫子=chóngzi=insect|害虫=hàichóng=pest`],
+    ['HSK 6', 'Part 25', `
+娃|wá|baby|娃娃=wáwa=baby, doll
+顽|wán|stubborn; naughty|顽皮=wánpí=naughty|顽强=wánqiáng=tenacious
+祥|xiáng|lucky|吉祥=jíxiáng=lucky|祥和=xiánghé=peaceful
+殖|zhí|to breed|繁殖=fánzhí=to breed|养殖=yǎngzhí=to farm (animals)
+薯|shǔ|potato, yam|薯条=shǔtiáo=chips, fries|红薯=hóngshǔ=sweet potato
+膜|mó|membrane, film|膜=mó=film, membrane
+绘|huì|to draw|绘画=huìhuà=painting|描绘=miáohuì=to depict
+吞|tūn|to swallow|吞=tūn=to swallow`],
+    ['HSK 6', 'Part 26', `
+枝|zhī|branch|树枝=shùzhī=branch
+茄|qié|aubergine, eggplant|茄子=qiézi=aubergine, eggplant
+墨|mò|ink|墨水=mòshuǐ=ink
+坡|pō|slope|山坡=shānpō=hillside|坡=pō=slope
+薪|xīn|salary; firewood|薪水=xīnshui=salary|年薪=niánxīn=annual salary
+炎|yán|inflammation; very hot|发炎=fāyán=to become inflamed|炎热=yánrè=scorching hot
+苏|sū|to revive|苏醒=sūxǐng=to come to|复苏=fùsū=to recover
+扁|biǎn|flat|扁=biǎn=flat`],
+    ['HSK 6', 'Part 27', `
+宅|zhái|residence|住宅=zhùzhái=residence|宅=zhái=residence
+跪|guì|to kneel|跪=guì=to kneel
+菌|jūn|germ|细菌=xìjūn=bacteria
+稿|gǎo|draft|稿子=gǎozi=draft|投稿=tóugǎo=to submit an article
+渠|qú|channel, ditch|渠道=qúdào=channel
+炉|lú|stove|炉子=lúzi=stove|微波炉=wēibōlú=microwave oven
+柱|zhù|pillar|柱子=zhùzi=pillar|支柱=zhīzhù=mainstay
+宏|hóng|grand|宏伟=hóngwěi=magnificent|宏大=hóngdà=grand`],
+    ['HSK 6', 'Part 28', `
+粥|zhōu|rice porridge|粥=zhōu=rice porridge
+湾|wān|bay|海湾=hǎiwān=bay, gulf|台湾=Táiwān=Taiwan
+梁|liáng|beam, bridge|桥梁=qiáoliáng=bridge
+洪|hóng|flood|洪水=hóngshuǐ=flood
+杰|jié|outstanding|杰出=jiéchū=outstanding
+郎|láng|young man|新郎=xīnláng=bridegroom
+舰|jiàn|warship|军舰=jūnjiàn=warship
+巩|gǒng|to make firm|巩固=gǒnggù=to consolidate`],
+    ['HSK 6', 'Part 29', `
+乌|wū|black|乌云=wūyún=dark clouds|乌黑=wūhēi=jet-black
+乳|rǔ|milk, breast|乳制品=rǔzhìpǐn=dairy products
+梅|méi|plum|梅花=méihuā=plum blossom
+绒|róng|down, velvet|羽绒服=yǔróngfú=down jacket
+昌|chāng|prosperous|昌盛=chāngshèng=prosperous`],
   ];
 
   const groups = [], seen = new Set(), count = {};
