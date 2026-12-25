@@ -635,6 +635,1092 @@ window.STORIES = `
 闻|An ear at the door: you HEAR the news.|The Kid asks "WHEN did you hear?" (say "wun").|to hear, hear, to smell, smell, news
 极|You reach the very top of the tree: EXTREME.|The Kid asks "GEE, how extreme?"|extremely, extreme, pole, very
 哭|Two mouths over a dog: everyone CRIES.|The Singer cries in the COOL rain (say "koo").|to cry, cry, weep, to weep
+遍|You walk past every flat door in the street: you've been ALL OVER, one full time.|The Boss walks all over: "BEE-EN!" (say "byen").|a time through, a time, time, once through, all over, everywhere
+金|A cover over the earth with two shiny lumps in it: GOLD.|The Singer's golden JEANs (say "jeen").|gold, money, metal
+毛|One long HAIR with three small ones across it.|The Kid asks "Is there hair on my MOUTH?" (say "maow").|hair, fur, ten cents, feather, wool
+微|Small steps between mountain and foot, almost too TINY to see.|The Singer has a tiny WAY of singing.|tiny, micro, slight, small
+优|A person who is especially good: EXCELLENT.|The Singer sings "YO, excellent!"|excellent, superior, good
+袋|Clothes that you replace as they fill up: a BAG.|The Boss will DIE without his bag.|bag, sack, pocket
+码|A stone horse with a NUMBER on it: a code.|The Frog tells his MA the code.|code, number, yard
+密|A quiet place behind the mountain: it's a SECRET.|The Boss says "It's a secret between you and ME."|secret, dense, close
+消|Water that comes to resemble air: it DISAPPEARS.|The Singer disappears after the SHOW (say "shyow").|to disappear, disappear, news, vanish
+证|Speech that is straight, on paper: a CERTIFICATE.|The Boss, a JUDGE, stamps the certificate: "JUNG!"|certificate, to prove, prove, proof, card
+航|A boat, high on the waves: it SAILS. A plane does it higher still.|The Kid asks "Does it HAHNG in the air?"|to sail, sail, to fly, fly, navigate
+续|The silk sells well, so you CONTINUE.|The Boss continues with one SHOE (lips rounded, say "shü").|to continue, continue, go on
+签|On bamboo slips all the names stand: they SIGN.|The Singer signs on her CHIN (say "chyen").|to sign, sign, label, visa
+取|A hand on an ear: you TAKE it and fetch it here.|The Frog takes the CHOO-choo (lips rounded, say "chü").|to take, take, to fetch, fetch, get, withdraw
+误|Speech from the man of Wu: nobody understands him, a MISTAKE.|The Boss says "WOO, a mistake!"|mistake, error, to miss
+乘|A person up in a tree with legs on both sides: they RIDE it.|The Kid asks "Can I ride? CHUNG, chung!"|to ride, ride, to multiply, take
+交|A person with crossed legs HANDS something OVER.|The Singer hands it over: "JOW!" (say "jyow").|to hand over, hand over, to make friends, hand in, pay, deliver
+停|A person at a pavilion: time to STOP.|The Kid asks "Did the bell go TING? Stop?"|to stop, stop, park, to park
+寄|Something strange under your roof: SEND it back BY POST.|The Boss says "GEE, post it!"|to send by post, to send, send, mail, to mail, post, to post
+巾|A CLOTH hanging from a peg.|The Singer wipes her JEANs with a cloth (say "jeen").|cloth, towel, scarf
+入|A person bending forward to go in: ENTER.|The Boss enters in a RUde way (say "roo").|to enter, enter, go in, into
+预|You give your head a start: you know it IN ADVANCE.|The Boss knows about YOU in advance (lips rounded, say "yü").|in advance, beforehand, pre-, ahead
+辣|A bundle of bitter peppers: SPICY!|The Boss sings "LAH-lah-lah", it's so spicy.|spicy, hot, peppery
+推|A hand on the bird: you PUSH it off the fence.|The Singer pushes with her toe: "T-WAY!"|to push, push
+保|A person holds a dull little child close: PROTECT it.|The Frog protects you and takes a BOW (say "baow").|to protect, protect, to keep, keep, guard, insure
+饺|Food that you hand over in a folded skin: a DUMPLING.|The Frog eats a dumpling: "JOW!" (say "jyow").|dumpling, dumplings
+汤|Water as warm as a sunny day: SOUP.|The Singer's soup has a TANG (say "tahng").|soup, broth
+猪|The animal, the one who eats it all: a PIG.|The Singer gives the pig JEWels (say "joo").|pig, hog
+海|Every drop of water ends up there: the SEA.|The Frog says "HIGH waves at sea!"|sea, ocean
+持|A hand on the temple bell: HOLD it.|The Kid asks "CHUR, can you hold it?"|to hold, hold, to grasp, persist, support
+联|Your ear is close to the door: you're CONNECTED to what's inside.|The Kid asks "Is LEE-EN connected?" (say "lyen").|to connect, connect, to unite, unite, join, link
+油|Liquid that comes from the ground: OIL.|The Kid asks "YO, is that oil?"|oil, grease, fat, petrol
+厉|Ten thousand rocks under a cliff: a SEVERE place.|The Boss LEE is severe.|severe, strict, fierce, stern
+紧|Silk pulled by two hands: TIGHT.|The Frog's JEANs are tight (say "jeen").|tight, urgent, tense
+困|A tree in a box can't grow: HARD-PRESSED, tired and stuck.|The Boss is sleepy: "KWUN!"|sleepy, hard-pressed, tired, stuck, to be trapped
+聊|An ear, and a morning with time: let's CHAT.|The Kid asks "LEE-YOW, a chat?" (say "lyow").|to chat, chat
+无|One lame leg and nothing else: WITHOUT.|The Kid asks "WOO, nothing?"|without, no, nothing, not have, none
+度|A hand counts twenty steps under a roof: DEGREES on a scale.|The Boss says "DO it by one degree."|degree, degrees, to spend time
+丢|You throw it away and it's gone: LOST.|The Singer lost her "DEE-YO" (say "dyoh").|to lose, lose, lost, to throw, throw
+肚|The part of the body round as a heap of earth: the BELLY.|The Boss says "DO pat my belly."|belly, stomach, tummy
+警|Words that make you respect them: the POLICE, on the ALERT.|The Frog hears a JINGle: police!|alert, police, to warn, warn, alarm
+命|A mouth under a roof gives an order to someone kneeling: it is FATE.|The Boss decides over life and fate: "MING!"|life, fate, order, destiny
+饼|Food pressed together: a flat CAKE.|The Frog wins a cake at BINGo.|cake, biscuit, pancake, cookie, pastry
+烟|There is a fire, and because of it, SMOKE.|The Singer has a YEN for smoke.|smoke, cigarette, tobacco
+假|A person who borrows a day: a HOLIDAY. Or a fake.|The Boss on holiday says "JAH!" (say "jyah").|holiday, fake, false, vacation, leave
+活|Water on the tongue: you LIVE.|The Kid asks "HWOH, is it alive?"|to live, live, lively, alive, living, work
+基|Its earth underneath: the BASE.|The Singer sings "GEE, what a base!"|base, foundation, basis
+将|A general holds out his plan: what WILL be.|The Singer JEE-AHNG will sing (say "jyahng").|will, going to, about to, shall, general
+况|Ice has caught your older brother: what a SITUATION.|The Boss handles the situation: "KWAHNG!"|situation, condition, moreover
+确|A stone with a hard corner: SURE as a rock.|The Boss is sure: "CHWEH!"|sure, true, certain, indeed, firm
+抽|A hand pulls something from inside: DRAW it OUT.|The Singer draws it out: "CHOH".|to draw out, draw out, to smoke, smoke, to pull out, pull out, take out
+禁|An altar in the woods: it's FORBIDDEN to enter.|The Boss forbids JEANs (say "jeen").|to forbid, forbid, prohibit, to prohibit, ban, forbidden
+止|A foot standing still: STOP.|The Frog tells the JUDGE to stop (say "jur").|to stop, stop, until
+吸|A mouth that reaches for air: BREATHE IN.|The Singer sings: "SHE breathes in."|to breathe in, breathe in, inhale, to suck, suck, absorb
+随|You walk behind through the town: you FOLLOW.|The Kid asks "SWAY, shall I follow?"|to follow, follow, along with, with
+瓶|Tiles and clay pressed together into a BOTTLE.|The Kid asks "Did the bottle go PING?"|bottle, vase, jar
+使|A person who is an official MAKES others do things.|The Frog is SURE he can make you.|to make, make, to use, use, to cause, envoy, cause
+即|Someone kneels down next to the food: AT ONCE!|The Kid asks "GEE, at once?"|even if, at once, namely, immediately, promptly
+戴|Something strange held up over a field by a spear: you WEAR it on your head.|The Boss would DIE to wear that hat.|to wear, wear, put on
+羞|A sheep that hides its face behind a crooked leg: SHY.|The Singer is shy before the SHOW (say "shyoh").|shy, ashamed, bashful, embarrassed
+镜|Metal that finally shows you your face: a MIRROR.|The Boss hears the mirror JINGle.|mirror, lens, glasses
+帅|A knife on his belt and a cloth on his shoulder: HANDSOME.|The Boss says "SHWHY so handsome?"|handsome, cool, good-looking, commander
+幽|Two threads lost in a mountain: a QUIET, deep place.|The Singer whispers "YO" in a quiet valley.|quiet, deep, secluded, remote
+默|A black dog in the night: SILENT.|The Boss is silent, then says "MWOH".|silent, quiet
+律|One step at a time, written with a brush: the LAW.|The Boss makes a law about FLUTES (say "lü", lips rounded).|law, rule
+资|Shells for the next time: that's CAPITAL.|The Singer buzzes "DZZ" over her money.|money, capital, resources, funds
+程|Grain shown at every stop: a JOURNEY step by step.|The Kid asks "CHUNG, is the journey long?"|journey, process, course, procedure
+逛|You walk about as if you were mad: you STROLL.|The Boss strolls around: "GWAHNG!"|to stroll, stroll, to wander, wander, browse, walk around
+咳|A mouth and a pig's grunt: a COUGH.|The Kid asks "Did I COUGH?" (say "kuh").|to cough, cough
+嗽|A mouth that sucks in air: another COUGH.|The Boss coughs: "SO!" (say "soh").|to cough, cough
+嘴|A mouth with a beak: your MOUTH and lips.|The Frog opens his mouth: "DZWAY!"|mouth, lips
+修|Far along the road, streaks of paint: they REPAIR it.|The Singer repairs the SHOW (say "shyoh").|to repair, repair, to fix, fix, mend, to study
+改|You give yourself a tap: "I must CHANGE."|The Frog is a new GUY: he changed (say "guy").|to change, change, to correct, correct, alter
+惜|A heart that thinks of long ago: you CHERISH it.|The Singer sings of what SHE cherishes.|to cherish, cherish, pity, treasure
+首|A HEAD with hair on top and an eye in it: the first part of you.|The Frog is the head of the SHOW (say "shoh").|head, first, chief, counting word for songs
+幸|Earth on top, and a sheep safe below: LUCKY.|The Boss SINGS because he is lucky (say "shing").|lucky, fortunate, luck
+麻|Two bundles under a roof, dried and stripped: HEMP.|The Kid asks MA "Is this hemp?"|hemp, numb, linen
+躺|The body, still and quiet: you LIE DOWN.|The Frog lies down with a TAHNG.|to lie down, lie down, to lie, lie, recline
+破|A stone goes through the skin: BROKEN.|The Boss says "PWOH, it's broken!"|broken, damaged, torn, to break, break
+输|They agree to drive the prize away in the other's car: you LOSE.|The Singer loses a SHOE.|to lose, lose, to transport, transport, lost
+赢|A mouth, a shell and more besides, all under one winner: you WIN.|The Kid asks "YING, did I win?"|to win, win, beat
+沙|A little water in it, but only a few drops: SAND.|The Singer sings "SHAH" on the sand.|sand
+钥|Metal that opens the door by moonlight: a KEY.|The Boss dropped the key on his toe: "YOW!"|key
+匙|It is a spoon with teeth: the second half of KEY.|The Mouse whispers "SURE, I have the key."|key (in 钥匙), key, spoon
+软|A car that lacks springs, so its seats must be SOFT.|The Frog finds a soft place: "RWAHN".|soft, gentle, weak
+惊|A heart that sees the capital for the first time: STARTLED.|The Singer is startled by a JINGle.|to startle, startle, surprised, alarmed, frightened, shock, to surprise
+烦|A fire in your head: ANNOYED.|The Kid asks "Is the FAN annoying you?" (say "fahn").|annoyed, to bother, bother, troubled, irritated
+恼|A heart next to a boiling skull: ANNOYED again.|The Frog is annoyed: "NOW!"|annoyed, angry, vexed, upset
+孤|A child and one melon, nobody else: ALONE.|The Singer sings alone to a GOOse (say "goo").|alone, lonely, solitary
+悔|Every heart has something to REGRET.|The Frog regrets going that WAY (say "hway").|to regret, regret
+激|Water that shines and splashes: it STIRS UP everything.|The Singer stirs up the crowd: "GEE!"|to stir up, stir up, to excite, excite, arouse, stimulate
+流|Water and hair streaming down: it FLOWS.|The Kid asks LEO "Does it flow?" (say "lyoh").|to flow, flow, stream
+骄|A tall horse: how PROUD it looks.|The Singer is proud: "JOW!" (say "jyow").|proud, arrogant
+傲|A person who only wanders with his nose up: PROUD.|The Boss is too proud to say "OW!"|proud, arrogant, haughty
+受|A claw above, a hand below, and something in between: you RECEIVE it.|The Boss receives a prize for his SHOW (say "shoh").|to receive, receive, to bear, bear, to suffer, accept, stand
+苦|An old plant: BITTER.|The Frog's bitter tea is COOl now (say "koo").|bitter, hardship, suffering
+泪|Water from the eye: a TEAR.|The Boss LAY in tears.|tear, tears
+松|A tree in a public park, its needles LOOSE: a pine.|The Singer sings a SONG under the pine (say "soong").|loose, pine, to loosen, relax, pine tree
+伤|A person with an arrow in their strong arm: a WOUND.|The Singer got a wound in SHANGhai.|wound, to hurt, hurt, injury, to injure, injure
+失|Someone big drops what was in their hand: LOST.|The Singer is SURE she lost it.|to lose, lose, lost, to miss
+讨|Speech measured out inch by inch: you ask for it and DISCUSS it.|The Frog bows DOWN to ask: "TOW!" (say "taow").|to discuss, discuss, to ask for, ask for, beg
+厌|A dog shut in under a cliff: it DISLIKES that.|The Boss dislikes YEN.|to dislike, dislike, to be fed up, loathe, hate
+羡|Next time you want such a sheep too: you ENVY them.|The Boss envies you: "SHE-EN!" (say "shyen").|to envy, envy, admire
+慕|A big plant shades your heart: you look up and ADMIRE it.|The Boss admires a cow: "MOO!"|to admire, admire, yearn for
+辛|Standing up for ten hours: HARD.|The Singer has hard skin on her SHIN (say "sheen").|hard, spicy, laborious, bitter
+奋|Something big over the field: a bird STRIVING to take off.|The Boss strives for FUN.|to strive, strive, exert, work hard
+压|Earth under a cliff: the weight PRESSES down.|The Singer presses down: "YAH!"|to press, press, pressure, push down
+愉|The heart agrees: how PLEASANT.|The Kid asks "Is it pleasant for YOU?" (lips rounded, say "yü").|pleasant, happy, joyful, cheerful
+笨|A bamboo root: thick and STUPID.|The Boss calls the BENch stupid (say "bun").|stupid, clumsy, foolish, silly
+格|Each tree has its own PATTERN.|The Kid asks "GUH, what pattern is that?"|pattern, standard, grid, square, style
+熟|Who left it on the fire? Now it's RIPE, cooked through.|The Kid asks "Is this SHOE cooked?"|ripe, familiar, cooked, well-done
+诚|Speech that becomes deed: HONEST.|The Kid asks "CHUNG, are you honest?"|honest, sincere
+粗|Rice, and moreover with its husk: ROUGH.|The Singer has a rough voice: "TSOO".|thick, rough, coarse, wide
+泼|Water that you send flying: SPLASH.|The Singer goes "PWOH" and splashes you.|to splash, splash, spill, sprinkle
+积|Grain by grain, with only that, you BUILD UP a heap.|The Singer builds up a heap of GEE-gaws (say "jee").|to build up, build up, accumulate, to accumulate, pile up, product
+懒|A heart that relies on others: LAZY.|The Frog stays on LAND, too lazy to swim (say "lahn").|lazy
+虎|Stripes, claws and a tail: a TIGER.|The Frog asks "WHO let the tiger out?"|tiger
+貌|An animal with a long back, judged by its LOOKS.|The Boss looks at his MOUTH (say "maow").|looks, appearance
+耐|A beard growing inch by inch: you must ENDURE it.|The Boss endures the NIGHt (say "nye").|to endure, endure, patient, bear, to bear
+脾|A part of the body low on the left: the SPLEEN. Also your temper.|The Kid asks "Is my spleen a PEA?"|spleen, temper
+缺|A jar with a piece divided off: something is LACKING.|The Singer lacks a "CHWEH".|to lack, lack, missing, short of, to be short of
+性|The heart you were born with: your NATURE.|The Boss SINGS by nature (say "shing").|nature, sex, gender, character, quality
+严|Someone in charge stands on the cliff: STRICT.|The Kid asks "Is the YEN strict?"|strict, stern, severe, tight
+勇|Strength in a narrow path: BRAVE.|The Frog is YOUNG and brave (say "yoong").|brave, courageous
+敢|An ear, and a hand that taps it: you DARE!|The Frog dares to hold a GUN (say "gahn").|to dare, dare
+秀|Grain bending in the wind, so then: ELEGANT.|The Boss puts on an elegant SHOW (say "shyoh").|elegant, excellent, beautiful, show
+管|An official looks through a bamboo TUBE: he manages it all.|The Frog manages GUAM (say "gwahn").|tube, to manage, manage, pipe, control, be in charge of
+功|Work with strength: that's MERIT.|The Singer hits the GONG for your merits (say "goong").|merit, achievement, success, effort
+负|A person bent over a heavy shell: they BEAR it.|The Boss bears the cost of FOOd.|to bear, bear, negative, to carry, lose
+责|Money that you owe: it's your DUTY to pay.|The Kid asks "DZUH, whose duty?"|duty, responsibility, to blame
+具|A box on two legs with every TOOL in it.|The Boss keeps his JEWels with the tools (lips rounded, say "jü").|tool, utensil, equipment
+技|A hand that supports itself: it has a SKILL.|The Boss says "GEE, what skill!"|skill, technique, ability
+术|A tree with one dot of paint: ART.|The Boss paints a SHOE: art!|art, skill, technique, method
+奖|Something big in the evening is handed to you: a PRIZE.|The Frog wins a prize: "JEE-AHNG!" (say "jyahng").|prize, award, reward
+验|All the horses are lined up to be TESTED.|The Boss tests a YEN coin.|to test, test, examine, to check, inspect
+竞|Your older brother stands tall: he wants to COMPETE.|The Boss competes for the best JINGle.|to compete, compete
+争|Two hands pulling at one stick: they COMPETE.|The Singer competes in the JUNGle (say "jung").|to compete, compete, to argue, argue, fight, contend
+任|A person given a load to carry: they are APPOINTED.|The Boss appoints whoever can RUN.|to appoint, appoint, any, duty, office, no matter
+申|A lightning bolt through a field: heaven STATES its will.|The Singer never SHUNs to state her case.|to state, state, to apply, apply, explain, express
+败|A shell broken with one tap: DEFEATED.|The Boss says "BYE!" when he is defeated.|to be defeated, defeated, to fail, fail, lose, to defeat, defeat
+傅|A person who spreads what they know: a MASTER.|The Boss is a master of FOOd.|teacher, master, tutor
+收|A cord and a tap: tie it up, you've RECEIVED it.|The Singer receives a SHOW ticket (say "shoh").|to receive, receive, to collect, collect, accept, gather
+售|A bird that calls with its mouth all day: "Buy!" It SELLS.|The Boss sells tickets for the SHOW (say "shoh").|to sell, sell, sale
+货|Things you change into money: GOODS.|The Boss guards the goods: "HWOH!"|goods, cargo, product, merchandise
+招|A hand summons you: it BECKONS.|The Singer beckons with her JOWL (say "jaow").|to beckon, beckon, to recruit, recruit, wave, attract
+聘|You lend an ear and send a letter: you HIRE them.|The Boss drops a PIN and hires whoever hears it (say "peen").|to hire, hire, employ, engage
+职|An ear only for the boss: that's the JOB.|The Kid asks the JUDGE for a job (say "jur").|job, post, position, profession, duty
+专|A spindle with a single thread: one SPECIAL thing.|The Singer JWAHN is special.|special, specialised, expert, focused
+赚|Both hands full of shells: you EARN well.|The Boss earns a lot: "JWAHN!"|to earn, earn, make money, gain, profit
+毕|You compare all ten, and you're FINISHED.|The Boss will BE finished soon.|to finish, finish, finished, complete, end
+标|A tree that shows the way: it has a MARK.|The Singer marks it: "BEE-YOW!" (say "byow").|mark, sign, label, to mark, target
+博|Ten things spread wide: BROAD learning.|The Kid asks "BWOH, how broad?"|broad, learned, wide, rich, abundant, extensive
+士|Ten lines on a short base: a SCHOLAR.|The Boss is SURE he's a scholar.|scholar, soldier, gentleman, person
+案|A peaceful piece of wood: a TABLE with a case file on it.|The Boss works "AHN" the case.|case, table, file, plan, desk, legal case
+翻|A feather takes its turn in the wind: it TURNS OVER.|The Singer turns over the FAN (say "fahn").|to turn over, turn over, to translate, flip, turn
+译|Speech in one hand, and another tongue in the other: TRANSLATE.|The Boss translates it: "EEE!"|to translate, translate, interpret
+合|A lid that fits on a mouth: they JOIN.|The Kid asks "HUH, does it fit?"|to join, join, to fit, fit, combine, to combine, close, suit
+杂|Nine kinds of wood on one pile: MIXED.|The Kid asks "DZAH, all mixed?"|mixed, miscellaneous, various
+础|The stone that sticks out at the bottom of a wall: the FOUNDATION STONE.|The Frog lays the foundation of the CHOO-choo line.|foundation stone, foundation, base, plinth
+授|A hand gives, another receives: to TEACH is to give.|The Boss teaches the SHOW (say "shoh").|to teach, teach, to give, give, award, confer
+究|Nine times into the cave: you LOOK INTO it.|The Singer JOE looks into it (say "jyoh").|to look into, look into, investigate, study, to investigate, research
+科|Grain, measured and sorted: each heap is a SUBJECT.|The Singer COUGHS through every subject (say "kuh").|subject, department, branch, science, section
+利|A knife at the grain: SHARP, and what it brings you is the benefit.|The Boss LEE has a sharp knife.|benefit, sharp, profit, advantage
+留|In the morning you're still in the field: you STAYED.|The Kid asks LEO "Will you stay?" (say "lyoh").|to stay, stay, to keep, keep, remain, leave behind, leave
+篇|Flat bamboo slips tied together: one ARTICLE.|The Singer reads one article: "PEE-EN" (say "pyen").|counting word for articles, article, articles, piece of writing, chapter
+硕|A stone as big as your head: LARGE.|The Boss puts on a large SHOW (say "shwoh").|large, big, great, master's degree
+填|Real earth goes in the hole: FILL IN the form too.|The Kid asks "T-YEN, shall I fill it in?"|to fill in, fill in, to fill, fill, fill out
+章|Ten sounds make one CHAPTER of music.|The Singer JOHNG sings a whole chapter.|chapter, stamp, seal, article
+研|You open the stone to see what's inside: RESEARCH.|The Kid asks "Is there YEN in research?"|to research, research, study, to study, grind
+页|A head and two feet: so has every PAGE.|The Boss turns the page: "YEAH!" (say "yeh").|page
+言|A mouth with lines of words coming out: SPEECH.|The Kid asks "Is a speech worth a YEN?"|speech, words, word, to say, language
+阅|Someone at the door with an open mouth READS the notice.|The Boss reads it: "YOU-EH!" (say "yweh").|to read, read, inspect, to inspect, review
+志|A scholar's heart: he has WILL.|The Boss is a JUDGE with a strong will (say "jur").|will, record, ambition, aspiration, sign
+达|Someone big walks all the way: they REACH it.|The Kid asks "DAH, have we reached it?"|to reach, reach, arrive, to arrive, attain, express
+概|The trees are already one blur: a GENERAL view.|The Boss is a general GUY (say "guy").|general, roughly, approximate, outline
+约|A silk thread tied to a spoon: "Dinner?" It's ARRANGED.|The Singer arranges to meet: "YOU-EH" (say "yweh").|to arrange, arrange, about, appointment, date, make an appointment, approximately
+断|Threads on one side, an axe on the other: BREAK.|The Boss breaks it: "DWAHN!"|to break, break, snap, cut off, broken, judge
+反|A hand pushes against a cliff: the OPPOSITE way.|The Frog sits on the opposite side of the FAN (say "fahn").|opposite, against, reverse, anti-, in reverse
+映|The sun in the centre of the lake: it's REFLECTED.|The Boss sees YING reflected in yang.|to reflect, reflect, to shine, project, show
+估|A person looks at an old thing and ESTIMATES the price.|The Singer estimates the GOOse (say "goo").|to estimate, estimate, guess, to guess, appraise
+计|Speech that goes up to ten: you COUNT.|The Boss says "GEE, count again!"|to count, count, to plan, plan, calculate, meter, idea
+怀|The heart does not let go: you KEEP it IN your bosom.|The Kid asks "HWHY keep it in mind?"|bosom, to keep in mind, keep in mind, to cherish, chest, to miss, arms
+疑|An arrow and a spoon: which way? You DOUBT.|The Kid asks "EEE, any doubt?"|to doubt, doubt, suspect, to suspect
+释|You pick it apart until it's clear: EXPLAIN it.|The Boss is SURE he can explain.|to explain, explain, release, to release, let go
+虑|A tiger over your heart: you THINK IT OVER, worried.|The Boss thinks it over with a FLUTE (say "lü", lips rounded).|to think over, think over, consider, to consider, worry, anxious
+肯|Your body stops running and nods: WILLING.|The Frog is willing to KEN-nel the dog (say "kun").|willing, to be willing, to agree, agree
+恐|Something firm grips your heart: FEAR.|The Frog fears King KONG (say "koong").|fear, to fear, afraid, terror
+判|A knife through the middle: half for you, half for you. That's how to JUDGE.|The Boss judges the PAN (say "pahn").|to judge, judge, sentence, decide
+量|From dawn on they measure the village's grain: the AMOUNT.|The Boss measures the amount: "LEE-AHNG!" (say "lyahng").|amount, to measure, measure, quantity, capacity
+谈|Speech around the flames of a fire: you TALK.|The Kid asks "Can we talk about your TAN?" (say "tahn").|to talk, talk, chat, discuss, speak
+论|Speech in good order: you DISCUSS it.|The Boss discusses it: "LWUN!"|to discuss, discuss, theory, to talk about, essay, view
+许|Speech at noon: "Go and eat." It's ALLOWED, maybe.|The Frog is allowed one SHOE (lips rounded, say "shü").|to allow, allow, maybe, permit, to permit, perhaps
+支|A hand holds up a ten: it SUPPORTS it. Also how you count pens.|The Singer supports the JUDGE (say "jur").|to support, support, branch, counting word for pens, pay
+按|A hand makes peace: it PRESSES the button.|The Boss presses "AHN" the button.|to press, press, according to, push, to push
+括|A hand holds your tongue: it's all INCLUDED, inside.|The Boss includes everything: "KWOH!"|to include, include, enclose, bracket
+并|Two people stand SIDE BY SIDE.|The Boss plays BINGo side by side with you.|and, side by side, together, also, to combine
+仅|A person with ONLY one hand free.|The Frog has only JEANs (say "jeen").|only, merely, just, barely
+底|A wide roof and its lowest line: the BOTTOM.|The Frog dives DEEp, to the bottom.|bottom, base, end, background
+否|A mouth that says not: NO.|The Frog has no FOE (say "foh").|no, not, to deny, deny, or not
+则|A knife carves into a shell: that's the RULE, then.|The Kid asks "DZUH, is that the rule?"|rule, then, standard, in that case, however
+划|A spear and a knife scratch lines: a PLAN.|The Boss has a plan: "HWAH!"|to plan, plan, to row, row, to draw, delimit, scratch
+既|Someone turns away from the food: SINCE they've eaten.|The Boss says "GEE, since you ask..."|since, already, both, as
+尽|You go to the end, two drops left: AS MUCH AS POSSIBLE.|The Frog wears JEANs as much as possible (say "jeen").|as much as possible, to the end, exhaust, to exhaust, all, try one's best, utmost
+竟|A sound on two legs: it walks in UNEXPECTEDLY.|The Boss hears a JINGle, unexpectedly.|unexpectedly, finally, actually, to finish, surprisingly
+例|A person points at a row: "Take this one, for EXAMPLE."|The Boss LEE gives an example.|example, case, instance, precedent
+连|Cars that walk in a line: CONNECTED.|The Kid asks "LEE-EN, are they connected?" (say "lyen").|to connect, connect, even, to link, link, join, including
+另|A mouth and strength: "I want the OTHER one!"|The Boss is LINGering with the other one.|other, another, separate, in addition
+却|You went, but now you kneel: BUT you came back.|The Boss says "CHWEH, but..."|but, yet, however, to step back, while
+甚|A match so sweet: VERY good.|The Boss SHUNs very sweet things.|very, extremely, more than, what
+至|An arrow that lands in the earth: it went TO here.|The Boss is the JUDGE up to here (say "jur").|to, until, reach, to arrive, most, up to
+此|A foot stops at the spoon: THIS one.|The Frog says "TSS, this!"|this, these, here
+尤|A lame leg and one dot more: ESPECIALLY slow.|The Kid asks "YO, especially?"|especially, particularly, outstanding
+由|A field with a shoot coming out of the top: that's where it comes FROM.|The Kid asks "YO, from where?"|from, by, reason, due to, cause
+全|The jade has entered its box: now it's WHOLE.|The Kid asks "CHWEN, the whole thing?"|whole, all, complete, entire, entirely
+忽|Do not look away from your heart, or SUDDENLY it's gone.|The Singer sings "WHO, suddenly?"|suddenly, to neglect, neglect, ignore
+互|Two hooks that hold EACH OTHER.|The Boss asks "WHO loves each other?"|mutual, each other, mutually, one another
+及|A hand catches someone by the heel: it REACHED them in time.|The Kid asks "GEE, in time?"|to reach, reach, in time, and, as well as
+偶|A person and an old puppet meet BY CHANCE.|The Frog says "OH, what a chance!"|by chance, accidental, occasionally, even number, idol, spouse, even
+尔|An old word for YOU. It looks like a little figure under a hat.|The Frog says "ARE you there?" (say "ar").|you (old word), you, thou
+仍|A person, so then: they are STILL here.|The Kid asks "RUNG, still there?"|still, yet, remaining
+稍|Grain that resembles dust: SLIGHTLY too fine.|The Singer takes a slightly cold SHOWer (say "shaow").|slightly, a little, a bit, somewhat
+顺|Turn your head with the river: it goes SMOOTHLY.|The Boss SHWUNs, smooth and easy.|smooth, along, smoothly, to obey, obey, in the direction of
+挺|A hand on your back at court: stand STRAIGHT! It's quite hard.|The Frog stands quite straight: "TING!"|quite, straight, very, erect, rather, pretty
+永|A river with all its branches, flowing FOREVER.|The Frog is YOUNG forever (say "yoong").|forever, always, eternal, eternally, permanently
+原|A white spring under a cliff: the ORIGINAL source.|The Kid asks "You WENT to the original place?" (say "ywen").|original, former, source, plain, originally, primary
+暂|The day is cut short: only FOR NOW.|The Boss stays for now: "DZAHN!"|for now, temporary, temporarily, for the time being
+逐|A pig that walks off, and you CHASE it.|The Kid asks "Did you chase the JEWel thief?" (say "joo").|to chase, chase, one by one, pursue, to pursue, expel
+渐|Water cuts the rock GRADUALLY.|The Boss goes gradually: "JEE-EN" (say "jyen").|gradually, gradual, by degrees
+观|See it again and again: you LOOK AT it.|The Singer looks at GUAM (say "gwahn").|to look at, look at, watch, to watch, view, observe, to observe
+导|A snake moves on inch by inch and GUIDES you.|The Frog guides you DOWN (say "daow").|to guide, guide, to lead, lead, direct
+处|Someone walks slowly to a post: this is the PLACE.|The Boss parks the CHOO-choo in its place.|place, to deal with, deal with, office, department, get along
+址|Earth where you stop to build: the SITE.|The Frog is a JUDGE of sites (say "jur").|site, location, address
+堵|The one who piled up earth has BLOCKED the road.|The Frog says "DO block it!"|to block, block, blocked, stop up, jam, wall
+围|A tough strap goes all round the box: it SURROUNDS it.|The Kid asks "Which WAY? We're surrounded."|to surround, surround, enclose, around, encircle
+访|Speech in every direction: you VISIT people and ask.|The Frog VISITs you: "FAHNG!"|to visit, visit, call on, interview, to interview
+景|The sun over the capital: what a VIEW!|The Frog loves the view with a JINGle.|view, scenery, scene, scenery (in 风景)
+际|An altar at the edge of town: the BORDER.|The Boss says "GEE, the border!"|border, between, boundary, edge, inter-, occasion
+洋|Waves like a flock of sheep on the water: the OCEAN.|The Kid asks "Is the ocean YOUNG?" (say "yahng").|ocean, foreign, sea
+距|A foot that takes huge steps: a long DISTANCE.|The Boss hides his JEWels at a distance (lips rounded, say "jü").|distance, to be apart, away from
+桥|Tall wood over the water: a BRIDGE.|The Kid asks "CHOW, a bridge?" (say "chyow").|bridge
+森|Three trees: a FOREST.|The Singer walks in the forest without the SUN (say "sun").|forest, dark
+林|Two trees: WOODS.|The Kid asks LIN "Are we in the woods?" (say "leen").|woods, forest, grove
+趟|You go once more: one TRIP.|The Boss makes a trip to buy a TAHNG.|counting word for trips, trip, trips, time
+亚|All the work of the east: ASIA. It came second in the race.|The Boss says "YAH, Asia!"|Asia, second, inferior
+洲|A state with water all round: a CONTINENT.|The Singer tells a JOKE on every continent (say "joh").|continent, island
+江|Water that works hard: a big RIVER.|The Singer JEE-AHNG sails the river (say "jyahng").|river, Yangtze
+著|The one who has laurel on his head is FAMOUS: he writes.|The Boss is famous for his JEWels (say "joo").|famous, to write, write, outstanding, author, notable
+座|Two people on the ground under a roof: each has a SEAT.|The Boss has a seat at the ZOO (say "dzwoh").|seat, counting word for buildings, counting word for mountains, base, stand, place
+倍|A person who counts out loud: twice, three TIMES as many.|The Boss has three times the BAY.|times, double, fold, -fold, times (×)
+折|A hand with an axe breaks it: FOLD it, and get a discount.|The Kid asks "JUH, can I fold it?"|to fold, fold, discount, break, to break, snap
+之|A foot going its way: OF, in old and formal words.|The Singer is the JUDGE of songs (say "jur").|of (formal), of, 's, it, possessive
+份|A person divides the cake: one PORTION each.|The Boss has a portion of FUN.|portion, copy, share, part
+富|A full house: RICH.|The Boss is rich in FOOd.|rich, wealthy, abundant
+购|A shell on a hook: you BUY.|The Boss says "GO and buy it!"|to buy, buy, purchase, to purchase
+够|Many sentences, and that's ENOUGH.|The Boss says "Enough! GO!"|enough, sufficient
+盒|A dish and a lid that join: a BOX.|The Kid asks "HUH, what's in the box?"|box, case
+价|A person between buyer and seller: they agree on a PRICE.|The Boss names a price: "JAH!" (say "jyah").|price, value, cost
+浪|Good water for surfers: a WAVE.|The Boss rides a LAHNG wave.|wave, waves, wasteful, unrestrained
+费|Shells you do not get back: the FEE.|The Boss pays a FAY fee.|fee, to spend, spend, cost, expense, to cost
+免|A rabbit that got away without its tail: SPARED, and free.|The Frog is spared: "MEE-EN" (say "myen").|to spare, spare, free, to avoid, avoid, exempt, excuse
+民|A house with its hook on the door: ordinary PEOPLE.|The Kid asks "Are the people MEAN?" (say "meen").|people, the people, citizen, folk, civilian
+穷|A cave and your bare strength: you're POOR.|The Kid asks "CHOONG, are we poor?" (say "chyoong").|poor, exhausted
+币|A cloth with a mark on it: CURRENCY.|The Boss puts a BEE on his coins.|currency, coin, money
+省|A few coins, and you keep an eye on them: you SAVE.|The Frog saves on the SHUNGle roof.|to save, save, province, to economise, economize, leave out
+剩|You ride off with a knife and take most: this is LEFT OVER.|The Boss SHUNs what's left over (say "shung").|to be left over, left over, leftover, to remain, remain, surplus, be left
+塑|At new moon you shape the earth: MOULD it.|The Boss will SUE you for that plastic.|to mould, mould, plastic, to model, mold, model, to mold
+袜|Clothes for the very end of you: SOCKS.|The Boss says "WAH, my socks!"|sock, socks, stockings
+膏|Piled high on the body: a thick PASTE.|The Singer spills paste on her GOWN (say "gaow").|paste, ointment, cream
+亿|A person hooked on money: he wants A HUNDRED MILLION.|The Boss says "EEE, a hundred million!"|hundred million, a hundred million, 100000000
+质|Two axes over a shell: they test its QUALITY.|The Boss is a JUDGE of quality (say "jur").|quality, matter, substance, nature
+尝|You still see a cloud of steam over the pot: TASTE it.|The Kid asks "CHAHNG, how does it taste?"|to taste, taste, to try, try, once
+刀|A KNIFE with a curved blade.|The Singer puts the knife DOWN (say "daow").|knife, blade
+顿|Heads gather round the table: one MEAL. Then a pause.|The Boss is DONE with his meal (say "dwun").|counting word for meals, meal, to pause, pause, meals
+巧|Work done with your own breath: CLEVER, like glass-blowing.|The Frog is clever: "CHOW!" (say "chyow").|clever, by chance, skilful, skillful, coincidentally, cunning
+克|Your older brother carries ten stones: he OVERCOMES every gram.|The Boss COUGHS up every gram (say "kuh").|gram, to overcome, overcome, grams
+深|Water down in a hidden hole: DEEP.|The Singer SHUNs deep water.|deep, depth, profound, dark
+食|What is good for a person: FOOD.|The Kid asks "SURE it's food?"|food, to eat, eat, meal
+品|Three mouths taste the PRODUCT.|The Frog tastes a PIN (say "peen").|product, goods, quality, character, article
+酸|The wine in the jar has walked slowly too far: it's SOUR.|The Singer eats a sour SWAN (say "swahn").|sour, acid, sore
+味|A mouth that has not yet eaten imagines the TASTE.|The Boss tastes it on the WAY.|taste, flavour, flavor, smell
+柿|A tree from the city market: the PERSIMMON.|The Boss is SURE it's a persimmon.|persimmon, persimmon or tomato, tomato (in 西红柿)
+咸|A whole troop, one mouth, and all of them cry: "SALTY!"|The Kid asks "SHE-EN, is it salty?" (say "shyen").|salty, salted
+盐|Earth in a dish, but white: SALT.|The Kid asks "Do you have a YEN for salt?"|salt
+针|Metal shaped like a ten: a NEEDLE.|The Singer drops a needle in JUNE (say "jun").|needle, injection, pin, stitch
+汗|The water that comes when you want to be dry: SWEAT.|The Boss wipes the sweat with his HAND (say "hahn").|sweat, perspiration
+减|All the ice melts: it is REDUCED.|The Frog is reduced to "JEE-EN" (say "jyen").|to reduce, reduce, subtract, to subtract, decrease, minus
+肥|What clings to the body: FAT.|The Kid asks "Is that FAY-ry fat?"|fat, fertile, loose
+精|Rice so pure that it shines blue-green: the ESSENCE.|The Singer's spirit goes JINGle.|essence, spirit, refined, energy, skilled
+察|Under the roof, at the altar, a priest EXAMINES the signs.|The Kid asks "Shall we examine the CHA-cha?"|to examine, examine, observe, inspect, to inspect, look into
+梦|Woods in the evening: you see things as in a DREAM.|The Boss dreams of MUNGo beans (say "mung").|dream, to dream
+皮|A hand pulling off a SKIN.|The Kid asks "Is it the PEA's skin?"|skin, leather, peel, fur
+肤|What a man has all over his body: SKIN.|The Singer has FOOd on her skin.|skin
+散|A tap on the meat, and it falls apart: it SCATTERS.|The Boss scatters SAHNd.|to scatter, scatter, to break up, disperse, spread, to disperse
+死|One bad evening, and a person lies bent like a spoon: they DIE.|The Frog hisses "SSS" and dies.|to die, die, dead, death
+醒|A wine jar, and stars before your eyes: you WAKE UP.|The Frog wakes up and SINGS (say "shing").|to wake up, wake up, wake, awake, sober
+危|Someone high on a cliff looks down at someone kneeling: DANGER.|The Singer says "WAY too dangerous!"|danger, dangerous
+险|All the town is in DANGER.|The Frog says "SHE-EN (say "shyen") is in danger!"|danger, dangerous, risky, risk
+血|A slash, and it drips into the dish: BLOOD.|The Boss has blood on his SHOE (say "shweh").|blood
+暗|The sun is gone, and there's only a sound: it's DARK.|The Boss sings "AHN" in the dark.|dark, dim, hidden, secret
+擦|A hand examines every spot: it WIPES them off.|The Singer wipes the table: "TSAH".|to wipe, wipe, rub, to rub, clean
+窗|A cave with a chimney hole that lets in light: a WINDOW.|The Singer sings at the window: "CHWAHNG".|window
+户|Half of a double DOOR, and the household behind it.|The Boss asks "WHO is at the door?"|door, household, family
+掉|A tall stack in your hand: it's going to FALL.|The Boss falls: "DEE-OW!" (say "dyow").|to fall, fall, away, drop, to drop, lose, come off
+挂|A hand puts up the jade tablet: it HANGS.|The Boss hangs up a GUAva (say "gwah").|to hang, hang, hang up, to hang up
+光|Three sparks on something high: LIGHT.|The Singer stands in the light: "GWAHNG".|light, ray, only, bright, bare
+厚|A child under a cliff with a THICK blanket.|The Boss laughs "HO!" in his thick coat.|thick, deep
+宽|A roof WIDE enough for a field of amaranth.|The Singer's voice is wide: "KWAHN".|wide, broad
+垃|What stands on the ground and stinks: RUBBISH.|The Singer sings "LAH-lah" over the rubbish.|rubbish (in 垃圾), rubbish, trash, garbage
+圾|Heaps of earth that reach the sky: RUBBISH.|The Singer says "GEE, what rubbish!"|rubbish (in 垃圾), rubbish, trash, garbage
+桶|A wooden thing with a path in for the water: a BUCKET.|The Frog sticks his TONGue in the bucket (say "toong").|bucket, bin, barrel, pail
+乱|Your tongue is hidden in knots: how MESSY.|The Boss hates a mess: "LWAHN!"|messy, disorder, in a mess, chaotic, chaos, mess
+弄|Two hands play with the jade: they DO something to it.|The Boss says "NO-NG! (say "noong") Don't do that!"|to do, do, to handle, handle, play with, make
+墙|Earth kept by a stingy man, so nobody sees his garden: a WALL.|The Kid asks "CHEE-AHNG, is that a wall?" (say "chyahng").|wall
+敲|A tap from high up: KNOCK!|The Singer knocks: "CHOW!" (say "chyow").|to knock, knock, beat, strike
+扔|A hand, so then: THROW it!|The Singer throws a RUNG.|to throw, throw, throw away, toss
+拾|Your hand and the thing are joined: you PICK it UP.|The Kid asks "SURE I can pick it up?"|to pick up, pick up, collect, ten
+台|A private little mouth on a PLATFORM, giving a speech.|The Kid asks "Can I TIE it to the platform?"|platform, counting word for machines, stage, desk, station, Taiwan
+硬|A stone does not change: it's HARD.|The Boss is hard: "YING!"|hard, stiff, firm
+圆|A member of staff walks around the box: ROUND and round.|The Kid asks "You WENT round?" (say "ywen").|round, circle, circular
+脏|A body from the village fields: DIRTY.|The Singer is dirty: "DZAHNG!"|dirty, organ, filthy
+窄|A cave that suddenly gets NARROW.|The Frog says "JIbe! (say "jye") Too narrow."|narrow
+整|Orders to make everything straight: now it's NEAT and whole.|The Frog cleans up the JUNGle (say "jung").|whole, neat, entire, tidy, exactly, to tidy
+齐|Lines under a lid, all the same length: EVEN.|The Kid asks "Is the CHEESE cut even?"|even, neat, together, complete, tidy
+燥|A fire, and birds chirping for water: DRY.|The Boss says "ZOW! (say "dzow") So dry."|dry
+猴|The animal that is lord of the trees: the MONKEY.|The Kid asks "HO! Is that a monkey?"|monkey
+棵|Every fruit hangs on one TREE.|The Singer COUGHS under the tree (say "kuh").|counting word for trees, tree, trees, for trees
+凉|Ice in the capital: COOL.|The Kid asks "LEE-AHNG, is it cool?" (say "lyahng").|cool, cold
+暖|The sun comes out, and then it's WARM.|The Frog is warm at NWAHN (say "nwahn").|warm
+群|A ruler over sheep: he has a whole GROUP.|The Kid asks "CHÜN, is that your group?"|group, crowd, flock, herd
+狮|The animal that teaches the others to be afraid: the LION.|The Singer is SURE it's a lion.|lion
+湿|Water, and it's clear to see: you're WET.|The Singer is SURE she's wet.|wet, humid, damp
+润|A little extra water: MOIST.|The Boss RUNs through the moist grass (say "rwun").|moist, smooth, to moisten
+温|Water at just the right heat: WARM.|The Singer sings "WUN warm day".|warm, temperature, lukewarm
+污|Water that has lost its clearness: DIRTY.|The Singer says "WOO, dirty!"|dirty, filth, filthy, to pollute
+染|Water, nine dips, and a tree's bark: you DYE the cloth.|The Frog RAN into the dye (say "rahn").|to dye, dye, to catch, catch, infect, pollute
+叶|A mouth-sized thing, ten on each twig: a LEAF.|The Boss says "YEAH, a leaf!" (say "yeh").|leaf, leaves
+植|A tree set straight in the ground: you PLANT it.|The Kid asks the JUDGE "Can I plant it?" (say "jur").|to plant, plant
+传|A person with something special PASSES it ON.|The Kid asks "CHWAHN, shall I pass it on?"|to pass on, pass on, to spread, spread, pass, transmit, biography
+印|A hand presses down on someone kneeling: it leaves a MARK.|The Boss prints YIN and yang.|to print, print, mark, seal, stamp
+代|A person whose turn is shot: another REPLACES him. So eras change.|The Boss will DIE when his era ends.|era, to replace, replace, generation, substitute, dynasty
+展|A body in a long robe that UNFOLDS.|The Frog JAHN unfolds the map (say "jahn").|to unfold, unfold, exhibition, spread out, to exhibit, open up
+广|A dot above a cliff, and then nothing but view: WIDE.|The Frog looks at the wide sea: "GWAHNG".|wide, broad, vast, extensive
+播|A hand turns and scatters the seeds: that's how you BROADCAST.|The Singer broadcasts "BWOH".|to broadcast, broadcast, to sow, sow, spread
+降|Down from the hill to the town: it FALLS.|The Boss falls: "JEE-AHNG!" (say "jyahng").|to fall, fall, drop, to lower, lower, descend
+低|A person at the base of the stairs: LOW.|The Singer sings a DEEp, low note.|low, to lower
+剧|A knife hangs where they live: what a DRAMA!|The Boss wears JEWels in the play (lips rounded, say "jü").|play, drama, severe, theatre, theater
+济|Water shared out evenly: it HELPS everyone.|The Boss says "GEE, let's help!"|to help, help, aid, to aid
+扩|A hand opens it wide: EXPAND!|The Boss expands: "KWOH!"|to expand, expand, enlarge
+族|One flag, and arrows all in the same direction: a CLAN.|The Kid asks "Is the clan at the ZOO?" (say "dzoo").|clan, ethnic group, race, nationality, tribe
+农|A figure bent under a hat in the field: FARMING.|The Kid asks "NOONG, do you farm?"|farming, agriculture, farmer, peasant
+村|Trees, and only an inch of houses: a VILLAGE.|The Singer sings of a village: "TSWUN".|village
+社|An altar on common earth: the whole SOCIETY meets there.|The Boss SHUHs society (say "shuh").|society, agency, club, organisation
+纪|A thread you tie for yourself: one knot for each PERIOD.|The Boss says "GEE, what a period!"|period, record, discipline, age, era
+制|An ox, a cloth and a knife: you MAKE shoes out of it.|The Boss is a JUDGE of how it's made (say "jur").|to make, make, system, manufacture, to control
+艺|Making a hook out of grass: that is ART.|The Boss says "EEE, art!"|art, skill, craft
+增|Earth where once there was none: it has INCREASED.|The Singer goes up: "DZUNG!"|to increase, increase, add, to add
+造|You tell them and they walk off to MAKE it.|The Boss makes a loud noise: "ZOW!" (say "dzow").|to make, make, build, to build, create
+组|Threads, and moreover more threads: a GROUP.|The Frog's group is at the ZOO (say "dzoo").|group, team, to organise, organize, form
+织|With only thread, you WEAVE.|The Singer JUDGES what you weave (say "jur").|to weave, weave, knit, to knit
+抱|Your hands wrapped around someone: a HUG.|The Boss takes a BOW after the hug (say "baow").|to hug, hug, to hold, hold, embrace, carry
+歉|Both of you yawn at the APOLOGY.|The Boss apologises: "CHEE-EN" (say "chyen").|apology, sorry, regret
+扰|A hand that's especially annoying: it DISTURBS you.|The Frog says "ROW! (say "raow") Don't disturb me."|to disturb, disturb, bother
+童|Someone standing in the village square: a CHILD.|The Kid asks "Can a child show its TONGue?" (say "toong").|child, children
+父|Two crossed sticks and two eyebrows: a strict FATHER.|The Boss is my father. He cooks FOOd.|father, dad
+亲|Someone who stands by you like a tree: a RELATIVE, dear to you.|The Singer kisses you on the CHIN (say "cheen").|relative, dear, parent, kiss, to kiss, close, intimate
+鼓|A drum that supports the beat: a DRUM.|The Frog plays the drum for a GOOse (say "goo").|drum, to encourage, encourage, rouse
+掌|Still your hand, but the inside of it: the PALM.|The Frog reads JOHNG's palm.|palm, to be in charge of, sole
+漫|Water in a long, graceful curve over the edge: OVERFLOWING.|The Boss is a MAN in overflowing water (say "mahn").|overflowing, to overflow, overflow, flood, free, unrestrained
+俩|A person and another make TWO.|The Frog says "LEE-AH (say "lyah"), you two!"|two (people), two, two people, both
+母|A woman with two dots for her breasts: a MOTHER.|The Frog's mother cow says "MOO".|mother, female
+龄|Teeth in order: count them and you know the AGE.|The Kid asks "Is LING my age?"|age, years
+陪|Someone from town talks to you all the way: they KEEP you COMPANY.|The Kid asks "Will you keep me company at PAY day?"|to keep company, keep company, to accompany, accompany, company
+戚|An uncle with a spear at the family feast: a RELATIVE.|The Singer's relative brings CHEESE.|relative, relatives
+孙|The child of a child, still small: a GRANDCHILD.|The Singer's grandchild plays in the SUN (say "swun").|grandchild, grandson
+握|A hand round a whole house: what a GRIP!|The Boss grips it: "WOH!"|to grip, grip, hold, to hold, grasp, shake hands
+邀|You shine a light and walk to their door: you INVITE them.|The Singer invites "YOU" (say "yaow").|to invite, invite
+谊|Speech that suits you: FRIENDSHIP.|The Boss says "EEE, friendship!"|friendship
+谅|Speech from the capital: the king FORGIVES you.|The Boss forgives you: "LEE-AHNG!" (say "lyahng").|to forgive, forgive, excuse, understand
+咱|A mouth, and a finger at your own nose: WE, you and I.|The Kid asks "DZAHN, shall we?"|we, we (you and I), us
+贺|Add some shells to the card: you CONGRATULATE them.|The Boss congratulates you: "HUH!"|to congratulate, congratulate, congratulations
+尊|The chief, to the last inch: you RESPECT him.|The Singer respects the "DZWUN".|to respect, respect, honour, honor
+暑|The one who works right under the sun knows SUMMER HEAT.|The Frog burns his SHOE in the summer heat.|summer heat, heat, hot weather, summer
+众|Three people: that's already a CROWD.|The Boss leads the crowd into the JOONGle.|crowd, many, masses, the masses, numerous
+寒|Grass stuffed in under the roof, and ice outside: COLD.|The Kid asks "Is your HAND cold?" (say "hahn").|cold
+集|Birds on one tree: they GATHER.|The Kid asks "GEE, shall we gather?"|to gather, gather, collect, collection, episode, to collect
+彩|You pick streaks of every COLOUR.|The Frog says "TS-EYE! What colour!" (say "tsye").|colour, color, colourful, variety, applause
+乒|One foot forward on the left: PING goes the ball.|The Singer hits the ball: "PING!"|ping (in 乒乓球), ping, ping-pong, table tennis
+乓|One foot forward on the right: PONG, it comes back.|The Singer hits it back: "PAHNG!"|pong (in 乒乓球), pong, ping-pong, table tennis
+闹|A market right at your door: NOISY.|The Boss says "NOW it's too noisy!"|noisy, to make a noise, stir up trouble, noise
+引|A bow, and a line to PULL: it leads the arrow.|The Frog leads with YIN.|to lead, lead, to pull, pull, attract, to attract, guide, cause
+效|Hand it over with a tap, and look at the EFFECT.|The Boss checks the effect of his SHOW (say "shyow").|effect, result, to imitate
+演|Tears of water at every show: they PERFORM well.|The Frog performs for a YEN.|to perform, perform, act, to act, play
+象|A trunk, a big head and legs: an ELEPHANT.|The Boss rides an elephant to SHANGhai (say "shyahng").|elephant, image, shape, appearance
+羽|Two wings full of FEATHERS.|The Frog tickles YOU with a feather (lips rounded, say "yü").|feather, feathers, plume
+排|A hand says "Not here, back in LINE!"|The Kid asks "Is there PIE at the end of the line?"|row, to line up, line up, line, arrange, to arrange, platoon
+扬|A hand lifted to the sunny sky: RAISE it.|The Kid asks "Can YOUNG people raise it?" (say "yahng").|to raise, raise, spread, to spread, hoist
+弃|Two hands turn the baby's cot upside down: THROW IT AWAY.|The Boss throws away the CHEESE.|to throw away, throw away, abandon, to abandon, give up, discard
+符|Bamboo that you pay with: a tally, a SYMBOL that must match.|The Kid asks the FOOl "What's this symbol?"|symbol, to match, match, mark, sign, correspond
+励|Severe, but with strength behind you: they ENCOURAGE you.|The Boss LEE encourages you.|to encourage, encourage
+键|Metal that builds your words: a KEY on the keyboard.|The Boss hits a key: "JEE-EN!" (say "jyen").|key, key (on a keyboard), button
+规|A man sees where the line is: that's the RULE.|The Singer sings the rules on the GWAY.|rule, regulation, compass, plan
+适|Your tongue walks along: it finds what is SUITABLE.|The Boss is SURE it's suitable.|suitable, fit, to fit, appropriate, comfortable
+获|Dogs in the grass: they GET the hare.|The Boss gets it: "HWOH!"|to get, get, obtain, to obtain, catch, capture, reap, win
+继|Rice, then a thread to tie on more: it CONTINUES.|The Boss says "GEE, continue!"|to continue, continue, succeed, carry on, inherit
+坚|Two hands on the earth: it stands FIRM.|The Singer stands firm: "JEE-EN" (say "jyen").|firm, hard, strong, solid, resolute
+拒|A hand held up against something huge: you REFUSE.|The Boss refuses the JEWels (lips rounded, say "jü").|to refuse, refuse, reject, resist
+绝|A silk thread loses all its colour: it's CUT OFF, absolutely.|The Kid asks "JWEH, cut off?"|to cut off, cut off, absolutely, absolute, extremely, to cut
+批|A hand compares the whole BATCH and criticises it.|The Singer checks a batch of PEAs.|to criticise, criticise, batch, criticize, group, to criticize, approve
+评|Speech that is flat and fair: you JUDGE it.|The Kid asks "PING, who judges?"|to judge, judge, comment, review, to comment, evaluate, criticise
+供|A person who works together with you SUPPLIES you.|The Singer supplies the GONG (say "goong").|to supply, supply, provide, to provide, offer
+限|A stubborn town that won't let you further: the LIMIT.|The Boss knows no limit: "SHE-EN!" (say "shyen").|limit, to limit, bound, restrict
+允|Private legs: "You may walk here." It's ALLOWED.|The Frog is allowed one YÜN.|to allow, allow, permit, to permit, fair
+值|A person who is straight has VALUE.|The Kid asks the JUDGE "What value has it?" (say "jur").|value, worth, to be worth, be worth, cost, on duty
+部|One PART of the town that talks too much: a department.|The Boss says "BOO!" to the whole department.|part, department, ministry, section, unit
+范|Plants after the flood, all lying in one pattern: a MODEL.|The Boss is a FAN of this model (say "fahn").|model, range, pattern, example, scope
+丰|Three rows of leaves on one stalk: ABUNDANT.|The Singer sings "FUNG", there's plenty.|abundant, plentiful, rich, plenty
+内|A person INSIDE a frame.|The Boss says "NAY, stay inside!"|inside, inner, within, internal, in
+列|Bad things, cut and laid out in a ROW: a list.|The Boss lists them: "LEE-EH!" (say "lyeh").|row, to list, list, column, arrange, line up, train
+区|A box with a cross in it: this AREA on the map.|The Singer's CHOO-choo crosses the area (lips rounded, say "chü").|area, district, region, zone
+何|A person who can ask: "WHAT?"|The Kid asks "HUH, what?"|what, what (formal), how, why, which
+序|You give it a place under the wide roof: that's ORDER.|The Boss puts every SHOE in order (lips rounded, say "shü").|order, sequence, preface, foreword
+详|You talk about every single sheep: how DETAILED.|The Kid asks for details about SHANGhai (say "shyahng").|detailed, in detail, details, detail
+细|A silk thread across a field: how THIN and fine.|The Boss says "SHE is thin."|thin, fine, slender, careful, detailed
+切|Seven cuts with a knife, and it's ALL in pieces.|The Boss cuts it all: "CHEE-EH!" (say "chyeh").|all, to cut, cut, slice, be close to
+式|A carpenter's square on a hook: done in STYLE.|The Boss is SURE of his style.|style, type, form, pattern, formula, model
+仔|A person with a child is always CAREFUL.|The Frog is careful with bees: "DZZ!"|careful, young, small, meticulous
+速|A bundle on your back, and off you walk: FAST.|The Boss runs fast to SUE you.|fast, speed, quick, rapid
+态|Too much heart: what an ATTITUDE!|The Boss has an attitude about his TIE.|attitude, state, condition, manner, form
+与|A hand passing something along: you AND me.|The Frog says "YOU and me" (lips rounded, say "yü").|and, with, to give, give, together with
+猜|An animal in the blue-green leaves: GUESS which one!|The Singer guesses: "TS-EYE" (say "tsye").|to guess, guess
+吵|One mouth, but it's never a few words: NOISY.|The Frog says "CHOW! (say "chaow") So noisy."|noisy, to argue, argue, quarrel, to quarrel, loud
+扮|Your hands divide your face in two colours: you DRESS UP.|The Boss dresses up for the BAND (say "bahn").|to dress up as, dress up, disguise, play the part of, dress up as
+弹|A bow plucked by a single finger: you PLAY it.|The Kid asks "Can you play with a TAN?" (say "tahn").|to play, play, bullet, pluck, to pluck, bounce, play an instrument
+忆|Your heart hangs on a hook in the past: you REMEMBER.|The Boss remembers: "EEE!"|to remember, remember, recall, memory
+拉|Your hand on someone who just stands there: PULL!|The Singer pulls: "LAH!"|to pull, pull, drag, to drag, play
+骗|They sell you a flat horse: you've been CHEATED.|The Boss cheats: "PEE-EN!" (say "pyen").|to cheat, cheat, deceive, to deceive, trick, fool
+抬|Hands under the platform: LIFT!|The Kid asks "Can we lift the TIE?"|to lift, lift, raise, to raise, carry
+脱|The body is exchanged for a bare one: you TAKE OFF your clothes.|The Singer takes off a TOE ring (say "twoh").|to take off, take off, shed, escape, remove
+呀|A mouth showing its teeth: "AH, you!"|The Mouse squeaks "YAH".|exclamation (like 啊), ah, oh, exclamation, like 啊, softens
+指|The part of the hand that shows your aim: a FINGER.|The Frog points at the JUDGE (say "jur").|finger, to point, point, point at, to refer to, indicate
+撞|A hand and a running child: BUMP!|The Boss bumps into you: "JWAHNG!"|to bump, bump, hit, to hit, collide, crash, bump into
+材|A tree only just cut: MATERIAL.|The Kid asks "TS-EYE, what material?" (say "tsye").|material, timber, talent, stuff
+替|Two men over one sun: one stands in FOR the other.|The Boss drinks TEA for you.|to replace, replace, for, substitute, take the place of, on behalf of
+各|Feet that go EACH their own way, over a mouth.|The Boss tells each one "GUH!"|each, every, all, various
+怜|The heart gives an order: PITY them.|The Kid asks "LEE-EN, do you pity me?" (say "lyen").|to pity, pity, feel sorry for
+丽|Two deer antlers, side by side: BEAUTIFUL.|The Boss LEE is beautiful.|beautiful, pretty
+悉|You pick it apart in your heart until you KNOW it all.|The Singer sings: "SHE knows".|to know, know, all, learn, familiar with
+养|Food for the sheep and their lambs: you RAISE them.|The Frog raises them YOUNG (say "yahng").|to raise, raise, to keep, keep, support, provide for, bring up, rear
+付|A person with an inch of coins in hand: they PAY.|The Boss pays for the FOOd.|to pay, pay, hand over
+惠|A spindle over a heart: kind threads, a BENEFIT.|The Boss goes out of his WAY to give you a discount (say "hway").|benefit, discount, favour, favor, kindness
+充|A lid on top, and it's allowed to be FILLED.|The Singer fills the hall: "CHOONG".|to fill, fill, to supply, supply, charge, to charge, full
+登|Two legs over a pile of beans: you CLIMB up.|The Singer climbs a DUNG heap.|to climb, climb, to record, record, ascend, publish, register, board
+延|You take long steps, but you stop on the way: a DELAY.|The Kid asks "Will the YEN be delayed?"|to defer, defer, to delay, delay, extend, prolong, to extend, postpone
+线|Silk drawn out until it's small: a THREAD.|The Boss holds a thread: "SHE-EN!" (say "shyen").|line, thread, string, wire, route
+拐|A hand points at another street: TURN there.|The Frog follows a GUY round the turn (say "gwhy").|to turn, turn, to kidnap, kidnap, turn a corner, crutch
+迷|Rice in every direction on the path: you're LOST.|The Kid asks "Is it just ME who's lost?"|to be lost, lost, fan, be lost, confused, enthusiast, to confuse
+派|Water splitting into side streams: a FACTION.|The Boss gives PIE to his clique.|clique, faction, to send, send, group, school, to assign, party
+含|Something is in the mouth right now: it CONTAINS it.|The Kid asks "What does your HAND contain?" (say "hahn").|to contain, contain, include, hold in the mouth, to include, keep in the mouth
+存|A child in a safe corner: KEEP it there.|The Kid asks "TSWUN, will you keep it?"|to keep, keep, to save, save, exist, store, to exist, deposit
+餐|Bad old bones and food: a big dinner. You DINE.|The Singer dines: "TSAHN".|to eat, eat, to dine, dine, meal, food
+退|You walk but stubbornly the wrong way: STEP BACK.|The Boss steps back: "T-WAY!"|to retreat, retreat, to step back, step back, withdraw, return, go back, move back
+订|Speech nailed down: it's BOOKED.|The Boss books it: "DING!"|to book, book, to order, order, reserve, to reserve, subscribe, agree on
+素|Raw silk, no dye: PLAIN.|The Boss SUEs you for plain food.|plain, vegetable, simple, vegetarian, element, white
+荐|Keep this plant! I RECOMMEND it.|The Boss recommends it: "JEE-EN!" (say "jyen").|to recommend, recommend
+炒|A fire and a few seconds: STIR-FRY it.|The Frog stir-fries his CHOW (say "chaow").|to stir-fry, stir-fry, fry, to fry
+丁|A nail with a flat head: just a SMALL CUBE from above.|The Singer goes DING at every small cube.|small cube, cube, Ding, a surname, surname, person, man
+豆|A pot on a stand with a lid: that's where the BEANS are.|The Boss puts beans in the DOUGH (say "doh").|beans, peas, bean, pea
+腐|Meat in the government office: it ROTS there.|The Mouse eats rotten FOOd.|to rot, rot, decay, rotten, tofu (in 豆腐), tofu
+锅|Metal with an open mouth at the top: a COOKING-POT.|The Singer watches the pot GROW (say "gwoh").|cooking-pot, pot, saucepan, pan, wok, cooking pot
+蔬|Plants with some space between them: VEGETABLES.|The Singer hides vegetables in her SHOE.|vegetables, greens, vegetable
+尺|A body measured with one long line: a RULER.|The Frog measures: "CHUR!"|ruler, tape-measure, foot, tape measure
+鞋|Leather with layers like a jade tablet: SHOES.|The Kid asks "SHE-EH (say "shyeh"), are those your shoes?"|shoes, footwear, shoe, footwear in general
+糟|Rice left over from the wine: what a MESS.|The Singer sings "ZOW (say "dzow"), what a mess!"|messy, bad, terrible, rotten, dregs, mess
+敏|With every tap you react: QUICK.|The Frog is quick and MEAN (say "meen").|quick, sharp, sensitive, agile, nimble
+救|They ask for it, and you tap the door: you RESCUE them.|The Boss JOE rescues you (say "jyoh").|aid, help, to save, save, rescue, to rescue, to help
+财|A shell you've only just found: RICHES.|The Kid asks "TS-EYE, riches?" (say "tsye").|riches, wealth, money, treasure
+拜|Two hands together: you BOW.|The Boss bows and says "BYE!"|to bow, bow, to salute, salute, worship, pay a visit, to worship, visit
+兄|A big mouth on two legs: your ELDER BROTHER.|The Singer's elder brother sings "SHOONG" (say "shyoong").|elder brother, older brother, big brother, brother
+待|One step in the temple, and you WAIT to be treated.|The Boss would DIE to wait.|to treat, treat, to wait, wait, deal with
+谓|Speech straight from the stomach: you SAY what you call it.|The Boss says it his WAY.|to call, call, to say, say, name, be called
+背|North is behind you, and so is this part of the body: your BACK.|The Boss swims on his back in the BAY.|back, to memorize, memorize, memorise, carry on the back, carry, recite
+嗓|A mouth, and food going down past three hands: the THROAT.|The Frog SANG until his throat hurt (say "sahng").|throat, voice
+晕|The sun beats down on the army: they FAINT.|The Singer feels dizzy: "YÜN".|dizzy, faint, to faint, giddy
+厅|A nail under a cliff to hang the lamp on: a HALL.|The Singer sings in the hall: "TING".|hall, central room, office, lounge, living room
+递|A younger brother who walks over to HAND it to you.|The Boss hands you the DEEd.|to deliver, deliver, to hand over, hand over, pass, to pass
+寓|Someone old-fashioned under a roof: his RESIDENCE.|The Boss says "YOU live here?" (lips rounded, say "yü").|residence, lodge, to live, apartment, imply, home
+卧|The official has seen the bad sign: he CROUCHES, then lies down.|The Boss crouches: "WOH!"|to crouch, crouch, lie, to lie, lie down, to lie down
+骂|Two mouths over a horse: both SCOLD it.|The Boss scolds MA.|to accuse, accuse, to blame, blame, scold, to scold, curse, swear
+偷|A person agrees with himself and STEALS it.|The Singer steals on tipTOE (say "toh").|to steal, steal, thief, secretly
+频|Step after step your head nods: with what FREQUENCY?|The Kid asks "How often do you drop a PIN?" (say "peen").|frequency, frequent, frequently
+载|A cart full of earth, and a spear to guard it: it CARRIES a load.|The Boss carries his Z's (say "dzye").|to carry, carry, to record, record, load, year
+钢|Metal from the ridge: STEEL.|The Singer joins the steel GANG (say "gahng").|steel
+慰|A soldier with a kind heart: he COMFORTS you.|The Boss comforts you on the WAY.|to calm, calm, to comfort, comfort, console
+悲|Not what the heart wanted: SADNESS.|The Singer is sad by the BAY.|sorrow, sadness, sad, grief
+惭|The heart is cut: ASHAMED.|The Kid asks "TSAHN, are you ashamed?"|ashamed, humiliated, shame
+愧|A ghost in your heart: you feel ASHAMED.|The Boss is ashamed: "KWAY!"|ashamed, regretful, shame
+操|A hand waves while the birds chirp: morning EXERCISE.|The Singer exercises: "TS-OW!"|to exercise, exercise, to manage, manage, operate, drill, to operate, handle
+愁|Autumn in your heart: ANXIOUS.|The Kid asks "CHOH, are you anxious?"|anxious, worried, worry, to worry, sad
+荣|Grass and wood, all in bloom: GLORY.|The Kid asks "Is glory wRONG?" (say "roong").|glory, honor, honour, flourishing
+愤|A heart that spurts out: ANGER.|The Boss is angry and has no FUN.|anger, indignation, angry, indignant
+怒|The heart of a slave: ANGER.|The Boss is angry: "NO!" (say "noo").|anger, passion, rage, angry, fury
+疯|A sickness like wind in your head: CRAZY.|The Singer goes crazy: "FUNG!"|crazy, insane, mad
+狂|An animal that thinks it's king: MAD.|The Kid asks "KWAHNG, is he mad?"|insane, mad, crazy, wild, violent
+念|What is in your heart now: you THINK OF them.|The Boss thinks of you: "NEE-EN!" (say "nyen").|to think of, think of, to recall, recall, read aloud, miss, to miss, study, think
+豪|A tall wild pig that fears nobody: HEROIC.|The Kid asks "HOW brave is he?"|brave, heroic, bold, grand, unrestrained
+恨|A stubborn heart: it HATES.|The Boss hates that HEN (say "hun").|to dislike, dislike, to hate, hate, regret
+慌|A heart gone wild: PANIC.|The Singer panics: "HWAHNG!"|frantic, nervous, to panic, panic, flustered, confused
+灰|What your hand takes from the dead fire: ASH.|The Singer blows the ash aWAY (say "hway").|ash, grey, gray, dust
+寂|Your uncle alone under his roof: SILENT.|The Boss says "GEE, it's silent."|still, silent, quiet, lonely
+寞|A roof, and don't you talk: SILENT.|The Boss is silent: "MWOH".|silent, still, lonely, quiet
+怖|A cloth over your heart: FRIGHTENED in the dark.|The Boss says "BOO!" and you're frightened.|frightened, terrified, terror, fear, scared
+盼|Your eyes divide the horizon: you LOOK FORWARD TO them.|The Boss looks forward to the PAN (say "pahn").|to look forward to, look forward to, hope, to hope, long for, expect
+绪|The one who holds the thread knows its end: your MENTAL STATE.|The Boss lost one SHOE: imagine his mood (lips rounded, say "shü").|mental state, mood, thread, emotion, beginning
+忍|A blade over the heart: you ENDURE it.|The Frog can endure the long RUN.|to endure, endure, to bear, bear, tolerate, to tolerate
+舍|A person's roof with a tongue inside: a HOUSE where they talk.|The Boss SHUHs the whole house (say "shuh").|house, to give up, give up, hut, dormitory, abandon
+痛|Sickness that goes right through you: PAIN.|The Boss bit his TONGue: pain! (say "toong").|ache, pain, painful, hurt, to hurt
+委|Grain handed to a woman: you ENTRUST it to her.|The Frog finds a WAY to entrust it.|to entrust, entrust, appoint, committee
+屈|A body that must go out bent: you BEND.|The Singer's CHOO-choo goes round the bend (lips rounded, say "chü").|to bend, bend, wronged, crooked, submit, injustice
+奈|Something big before the altar: we're HELPLESS.|The Boss is helpless at NIGHt (say "nye").|helpless (in 无奈), helpless, how, but
+吓|A mouth from below: "BOO!" It SCARES you.|The Boss scares you: "SHAH!" (say "shyah").|to scare, scare, frighten, to frighten
+遗|Something precious stays on the road: you LEFT it BEHIND.|The Kid asks "EEE, what did I leave behind?"|to leave behind, leave behind, lose, to lose, omit, bequeath
+憾|The heart still feels it: REGRET.|The Boss regrets it with his HANDs (say "hahn").|regret, remorse
+犹|An animal, especially this one: it's STILL there.|The Kid asks "YO, still here?"|still, as if, just like, like
+豫|You give the elephant a choice: it's HESITANT.|The Boss says "YOU hesitate?" (lips rounded, say "yü").|hesitant, hesitate, to hesitate, happy
+恳|Even a stubborn heart can be SINCERE.|The Frog is sincere with KEN (say "kun").|sincere, earnest
+纯|Silk gathered with nothing else in it: PURE.|The Kid asks "CHWUN, is it pure?"|pure, clean, simple
+胆|The part of the body that gets you up at dawn: COURAGE.|The Frog has the courage to get up at DAWN (say "dahn").|courage, gall bladder, guts, gallbladder
+鬼|A big head on legs, with a little tail of smoke: a GHOST.|The Frog sees a ghost at the GWAY.|ghost, spirit, devil
+善|A sheep, and a kind mouth: GOOD.|The Boss SHAHNs to be good.|good, virtuous, kind, friendly
+乖|A thousand sit back to back, quite still: WELL-BEHAVED.|The Singer calls that GUY well-behaved (say "gwhy").|obedient, well-behaved, good, well behaved
+糊|Rice stirred by a reckless cook: PASTE.|The Kid asks "WHO made this paste?"|paste, muddled, burnt, to paste, stick
+涂|Extra water in the paint: SMEAR it on.|The Kid asks "Can I smear it on TWO?"|to smear, smear, apply, to apply, scribble, spread, paint
+率|A thread pulled tight in front of ten men: you LEAD them.|The Boss leads: "SHWHY!"|frank, to lead, lead, rate, command
+强|A bow, although it's old: still STRONG.|The Kid asks "CHEE-AHNG, are you strong?" (say "chyahng").|strong, to force, force, powerful, better
+狡|An animal that trades with you: CUNNING.|The Frog is cunning: "JOW!" (say "jyow").|cunning, deceitful, crafty, sly
+猾|An animal that steals your bone: CRAFTY.|The Kid asks "HWAH, who's so crafty?"|crafty, cunning, sly
+谨|Speech with few words, as if made of clay: PRUDENT.|The Frog is careful with his JEANs (say "jeen").|prudent, cautious, careful
+慎|A real heart: it's CAUTIOUS.|The Boss SHUNs risks: he's cautious.|cautious, prudent, careful
+敬|Someone bent low, and a tap to remind you: RESPECT.|The Boss is respected: "JING!"|to respect, respect, to honor, honor, honour
+劳|Grass on your head and strength in your arms: you TOIL in the field.|The Kid asks "Is work so LOUD?" (say "laow").|to labor, labor, to toil, toil, work, labour, to work
+良|One dot better than stubborn: GOOD.|The Kid asks "LEE-AHNG, is it good?" (say "lyahng").|good, virtuous, fine
+灵|A hand over a fire that doesn't burn: a SPIRIT, and a quick one.|The Kid asks "Does the spirit LINGer?"|quick, spirit, effective, soul, clever, nimble
+魅|A ghost that has not yet gone: it ENCHANTS you.|The Boss enchants you in MAY.|magic, enchantment, charm, demon, to charm
+佩|A person with a cloth at the belt: they WEAR it, and you admire it.|The Boss wears his PAY.|to admire, admire, to wear, wear
+谦|Speech for both sides: MODEST.|The Singer is modest: "CHEE-EN" (say "chyen").|humble, modest
+虚|A tiger with nothing in its business: EMPTY.|The Singer's SHOE is empty (lips rounded, say "shü").|empty, modest, false, void, weak
+勤|Clay moved with strength, day after day: INDUSTRIOUS.|The Kid asks "Is your CHIN tired from work?" (say "cheen").|industrious, diligent, hardworking
+傻|A person with a big skull and slow feet: FOOLISH.|The Frog says "SHAH, how foolish."|foolish, silly, stupid
+私|Grain that you hide for yourself: PRIVATE.|The Singer hisses "SSS, it's private."|personal, private, secret, selfish
+坦|Earth at dawn: FLAT to the horizon.|The Frog gets a TAN on the flat sand (say "tahn").|flat, frank, open, smooth
+贴|A shell that occupies its place: it STICKS there.|The Singer sticks it: "T-YEH".|to stick, stick, close, paste, to paste, close to
+柔|A spear made of such young wood that it bends: SOFT.|The Kid asks "Is the ROW soft?" (say "roh").|soft, supple, gentle, flexible
+孝|A child carries someone old: FILIAL PIETY.|The Boss SHOWs filial piety (say "shyow").|filial piety, obedience, filial
+肃|A hand with a brush, and no smile: SERIOUS.|The Boss is serious: he'll SUE.|serious, solemn, respectful
+毒|A mother finds it in the plants: POISON!|The Kid asks "What does poison DO?"|poison, drug, poisonous, narcotics
+脖|The part of the body that turns: the NECK.|The Kid asks "BWOH, is that my neck?"|neck
+残|Bad and small: what is left is DAMAGED.|The Kid asks "TSAHN, is it damaged?"|damaged, incomplete, remaining, cruel, deficient, disabled
+疾|Sickness that hits you like an arrow: an ILLNESS.|The Kid asks "GEE, what illness?"|sickness, illness, disease, fast, hate
+厕|The rule under this roof: knock first. It's the TOILET.|The Boss is in the toilet: "TSUH!"|toilet, washroom, lavatory, restroom, bathroom
+呼|A mouth, and the puffs of a question: you EXHALE.|The Singer breathes out: "WHO".|to breathe, breathe, to exhale, exhale, call, to call, shout, breathe out
+膀|The side of the body up high: the SHOULDER.|The Frog hits his shoulder: "BAHNG!"|shoulder, upper arm, wing, arm
+喷|A mouth full of plants and shells: it all comes out in a SPRAY.|The Singer sprays ink from her PEN (say "pun").|to blow, blow, to puff, puff, spray, to spray, spurt, gush
+嚏|A mouth that shakes all over: a SNEEZE.|The Boss sneezes in his TEA.|to sneeze, sneeze
+肺|The market of the body, where air is traded: the LUNGS.|The Boss breathes with FAY-ry lungs.|lungs, lung
+胳|Each side of the body has one: an ARM.|The Singer waves her arms: "GUH".|arms, arm
+膊|The part of the body that spreads wide: the ARM.|The Mouse says "BWOH" and lifts an arm.|arm (in 胳膊), arm, upper arm
+骨|A joint on top and meat below: a BONE.|The Frog gives the GOOse a bone (say "goo").|bone, skeleton
+胡|Old flesh with hair on it: a BEARD. Also reckless.|The Kid asks "WHO has a beard?"|reckless, beard, Hu, recklessly
+肌|A body with a small table on the belly: MUSCLE.|The Singer says "GEE, what muscles!"|muscle, flesh
+肩|A door over the body: broad SHOULDERS.|The Singer lifts her shoulders: "JEE-EN" (say "jyen").|shoulders, shoulder
+营|Grass roofs and two rooms in a row: a CAMP.|The Kid asks "YING, where's the camp?"|camp, to run, run, operate, to operate, manage, battalion
+眉|Hair over an eye: the EYEBROWS.|The Kid asks "MAY I touch your eyebrows?"|eyebrows, eyebrow, brow
+苗|Grass over a field: a SPROUT.|The Kid asks "Does the cat MEOW at the sprout?"|sprout, seedling, young plant, shoot
+疲|A sickness you feel in your skin: TIRED.|The Kid asks "Are you too tired for PEAs?"|weak, tired, exhausted, weary
+舌|A thousand words come out of the mouth over the TONGUE.|The Kid asks "SHUH, is that your tongue?"|tongue
+眠|The people's eyes are shut: SLEEP.|The Kid asks "MEE-EN, are you asleep?" (say "myen").|sleep, to sleep
+寿|A hand under a long line of years: a LONG LIFE.|The Boss SHOWs you a long life (say "shoh").|long life, lifespan, age, birthday, longevity, life
+拳|A hand rolled up: a FIST.|The Kid asks "CHWEN, is that a fist?"|fist, boxing
+治|Water led along a platform: you GOVERN the river, and cure the land.|The Boss is a JUDGE who governs (say "jur").|to treat, treat, to cure, cure, to govern, govern, rule, heal
+卫|A soldier kneels on one line and won't let you pass: he GUARDS it.|The Boss guards the WAY.|to guard, guard, to protect, protect, defend, defence
+胃|A field inside the body where food is worked: the STOMACH.|The Boss says "No WAY, my stomach is full."|stomach
+胸|The part of the body that holds what could be bad: your CHEST.|The Singer fills her chest: "SHOONG" (say "shyoong").|breast, bosom, chest
+痒|Sickness from a sheep's wool: it ITCHES.|The Frog itches since he was YOUNG (say "yahng").|to itch, itch, itchy, tickle
+腰|The part of the body where you want a belt: the WAIST.|The Singer puts her hands on her waist: "YOW" (say "yaow").|waist, lower back, back
+防|A town with guards in every direction: it DEFENDS itself.|The Kid asks "FAHNG, who defends us?"|to protect, protect, to defend, defend, guard against, prevent, to prevent
+诊|Speech, and a look at the patient's streaky face: DIAGNOSE.|The Frog is diagnosed in JUNE (say "jun").|to diagnose, diagnose, examine
+疗|The sickness is finished: it was TREATED.|The Kid asks "LEE-YOW, can you treat it?" (say "lyow").|to treat, treat, cure, to cure, heal, treatment
+装|Strong clothes in a case: you PACK them.|The Singer packs: "JWAHNG".|to pack, pack, to install, install, clothes, pretend, load, dress up, to pretend
+摆|Your hand stops here, and there: you ARRANGE things.|The Frog arranges what you BUY.|to arrange, arrange, to display, display, put, to put, place, swing, sway
+叉|A hand with something between the fingers: a FORK.|The Singer dances the CHA-cha with a fork.|fork, cross
+插|A hand pushes a thousand sticks into the mortar: INSERT it.|The Singer sticks it in: "CHAH".|to insert, insert, to stick in, stick in, plug in, interrupt
+拆|A hand that scolds: it TEARS it OPEN.|The Singer tears it open: "CHAI!"|to break open, break open, to split up, split up, tear down, dismantle, take apart, open
+架|Wood added to wood: a FRAME.|The Boss builds a frame: "JAH!" (say "jyah").|frame, rack, shelf, stand, fight
+库|A cart under a wide roof: a STOREHOUSE.|The Boss keeps it COOl in the storehouse (say "koo").|storehouse, warehouse, store
+屉|A body you slide in and out: a DRAWER.|The Mouse hides TEA in the drawer.|drawer (in 抽屉), drawer
+帘|A cloth over the hole of the cave: a CURTAIN.|The Kid asks "LEE-EN, open the curtain?" (say "lyen").|curtain, blind, screen
+毯|Hair woven, warm as two fires: a RUG.|The Frog gets a TAN on the rug (say "tahn").|rug, carpet, blanket
+皂|White after seven washes: SOAP.|The Boss washes with soap: "ZOW!" (say "dzow").|soap, black
+隔|A town with a wall in the middle: SEPARATED.|The Kid asks "GUH, are we separated?"|to separate, separate, to partition, partition, at a distance from, apart
+壁|Earth that you'd have to open up: a WALL.|The Boss sees a BEE on the wall.|partition, wall
+壶|A lid, a belly and a foot: a POT for tea.|The Kid asks "WHO has the pot?"|jar, pot, kettle, teapot, jug, flask
+夹|A person squeezed between two others: PINCHED.|The Singer is pinched: "JAH!" (say "jyah").|to pinch, pinch, clip, folder, press from both sides, clamp
+捡|Your hand takes all of them: PICK them UP.|The Frog picks it up: "JEE-EN" (say "jyen").|to pick up, pick up, to gather, gather, collect
+剪|The knife in front of the tailor: SCISSORS.|The Frog cuts with scissors: "JEE-EN" (say "jyen").|scissors, to cut, cut, trim
+浇|Water from a lofty can: it SPRINKLES.|The Singer waters the flowers: "JOW" (say "jyow").|to spray, spray, to sprinkle, sprinkle, water, to water, pour
+胶|Hand it over with a bit of the body's fat: GLUE.|The Singer is stuck in the glue: "JOW" (say "jyow").|glue, gum, rubber
+盆|A dish to divide the food from: a BASIN.|The Kid asks "Is my PEN in the basin?" (say "pun").|basin, bowl, pot, tub
+扇|A door that moves like feathers: a FAN.|The Boss SHAHNs with his fan.|fan, to fan, counting word for doors
+勺|A SPOON with something in it.|The Kid asks "Shall I SHOW you the spoon?" (say "shaow").|spoon, ladle
+绳|Silk twisted as strong as a frog's leg: ROPE.|The Kid asks "SHUNG, where's the rope?"|string, rope, cord
+梳|A wooden thing for hair that flows down: a COMB.|The Singer combs her SHOE.|brush, comb, to comb
+锁|Metal over a small shell: a LOCK to keep it.|The Frog locks it: "SWOH".|lock, padlock, to lock
+屋|A body that has arrived: it's at HOME, in its house.|The Singer says "WOO, my room!"|room, house
+橡|A tree with bark like an elephant: RUBBER, or oak.|The Boss brings rubber from SHANGhai (say "shyahng").|rubber, oak
+枕|Wood under a sleeping head: a PILLOW.|The Frog sleeps on his pillow till JUNE (say "jun").|pillow
+饰|A cloth and a feast: you DECORATE the house.|The Boss is SURE it's well decorated.|to decorate, decorate, ornament, decoration, act
+醋|Wine from long ago: it's VINEGAR now.|The Boss drinks vinegar: "TSOO!"|vinegar
+淡|Water over the flames: the taste goes WEAK.|The Boss drinks weak tea at DAWN (say "dahn").|light, weak, bland, mild, thin, pale
+滴|One little drop of water after another: it DRIPS.|The Singer sings "DEE, dee, dee" as it drips.|to drip, drip, drop, a drop
+冻|Ice from the east: everything FREEZES.|The Boss freezes: "DONG!" (say "doong").|to freeze, freeze, frozen, jelly
+罐|A clay pot as round as a stork's nest: a JAR.|The Boss brings a jar from GUAM (say "gwahn").|jar, jug, can, tin
+柴|This wood is for the fire: FIREWOOD.|The Kid asks "Is the CHAI on the firewood?"|firewood
+煎|In front of you, over the fire: you FRY it.|The Singer fries it: "JEE-EN" (say "jyen").|to fry in fat or oil, to fry, fry, fry in fat or oil, pan-fry
+酱|A general over the wine jar: he makes SAUCE.|The Boss wants sauce: "JEE-AHNG!" (say "jyahng").|sauce, paste, jam
+桔|A lucky tree with golden fruit: the TANGERINE.|The Kid asks "Is a tangerine a JEWel?" (lips rounded, say "jü").|orange, tangerine
+烤|The fire's test for the bread: BAKE it.|The Frog roasts a COW (say "kaow").|to bake, bake, to cook, cook, roast, to roast, toast
+鸭|A bird with a back like a shell: water runs off it. A DUCK.|The Singer's duck sings "YAH".|duck
+颗|A fruit as round as a head: one SMALL ROUND THING.|The Singer COUGHS up one small round pill (say "kuh").|counting word for small round things, small round things, grain, for small round things
+矿|Stones from a wide hole: a MINE.|The Boss owns the mine: "KWAHNG!"|mine, mineral, ore
+泉|White water: a SPRING.|The Kid asks "CHWEN, is that a spring?"|spring, fountain
+蜡|What insects made long ago in the hive: WAX.|The Boss sings "LAH" with wax in his ears.|wax, candle
+烛|A fire that draws insects: a CANDLE.|The Kid asks "Can a candle light my JEWels?" (say "joo").|candle, taper
+椒|The tree your uncle warns you about: PEPPER.|The Singer bites a pepper: "JOW!" (say "jyow").|pepper, spice, chilli, chili
+烂|The orchids were too near the fire: ROTTEN.|The Boss LANDs in rotten fruit (say "lahn").|overcooked, overripe, rotten, mushy, rot
+梨|You need a sharp knife for this tree's fruit: a PEAR.|The Kid asks LEE "Is that a pear?"|pear
+粒|One bit of rice that stands on its own: a GRAIN.|The Boss LEE counts every grain.|grain, granule, counting word for grains
+粮|Good rice for the winter: FOOD, grain.|The Kid asks "LEE-AHNG, is there grain?" (say "lyahng").|food, grain, provisions
+麦|A plant with its roots spread wide: WHEAT.|The Boss says "MY wheat!"|wheat, barley, oats
+馒|Food in a long, graceful roll: STEAMED BUNS.|The Kid asks the MAN for a bun (say "mahn").|steamed buns, steamed bun, steamed bread, bun
+嫩|A woman's skin, by order of the king: SOFT.|The Boss is soft on NUNs.|soft, delicate, tender
+浓|Water from the farm, thick with soil: STRONG.|The Kid asks "NOONG, is it too strong?"|strong, thick, dense, concentrated
+碎|A soldier jumps on a stone: it BREAKS to bits.|The Boss SWAYs and breaks it (say "sway").|to break, break, to smash, smash, broken, shatter
+桃|A tree of good omen: the PEACH.|The Kid asks "TOW (say "taow"), is it a peach?"|peach
+土|A plant coming up out of the EARTH.|The Frog puts his TWO feet in the earth.|earth, soil, dust, land
+炸|Suddenly it's in the hot oil over the fire: DEEP-FRY!|The Kid asks "JAH, is it deep-fried?"|to deep-fry, deep-fry, to explode, explode, fry, deep fry
+玉|A king with a drop beside him: his piece of JADE.|The Boss gives YOU jade (lips rounded, say "yü").|jade
+煮|The one who stands over the fire: he BOILS it.|The Frog boils his JEWels (say "joo").|to boil, boil, to cook, cook
+领|The head that gives the orders LEADS.|The Frog leads and LINGers.|to lead, lead, collar, neck, receive, to receive
+产|Someone stands by a cliff and digs: the land PRODUCES.|The Frog has a CHANce to produce (say "chahn").|to produce, produce, give birth, product, property
+贷|Money that replaces your own for a while: you BORROW it.|The Boss would DIE before he borrows.|to borrow, borrow, lend, loan, to lend
+款|A scholar shows you his FUNDS and yawns.|The Frog has funds: "KWAHN".|funds, payment, money, fund, style, model, section
+牌|A slice of wood hung low: a SIGN.|The Kid asks "Is that the PIE shop's sign?"|sign, brand, card, plate, tablet, cards
+罚|Speech and a knife under a net: you get a PENALTY.|The Kid asks "FAH, a penalty?"|penalty, fine, to punish, punish, punishment
+档|A wooden thing that acts as a memory: a FILE.|The Boss files it: "DAHNG!"|file, grade, shelves, files, quality
+柜|A huge wooden thing: a CABINET.|The Boss opens the cabinet on the GWAY.|cabinet, cupboard, wardrobe
+汇|Water that flows into one box: it GATHERS.|The Boss sends money aWAY (say "hway").|to gather, gather, to send money, send money, remit, converge, exchange, collect
+账|A long row of shells: the ACCOUNTS.|The Boss checks JOHNG's accounts.|accounts, bills, account, bill, debt
+戒|Two hands hold a spear: "No more!" You GIVE it UP.|The Boss gives it up: "JEE-EH!" (say "jyeh").|to give up, give up, ring, quit, to quit, warn, guard against
+赔|You spat out his shells: now you must PAY for the DAMAGE.|The Kid asks "Must I PAY damages?"|to compensate, compensate, to pay damages, pay damages, lose money, pay for
+偿|A person lets you taste what you gave them: they REPAY you.|The Kid asks "CHAHNG, will you repay me?"|to repay, repay, to recompense, recompense, compensate, fulfil
+欠|A person who yawns: they LACK sleep, and owe it to themselves.|The Boss owes you his CHIN (say "chyen").|to lack, lack, to owe, owe, yawn
+套|Something big and long goes over it: a COVER.|The Boss puts a cover on his TOWEL (say "taow").|cover, set, suit, sheath, case, set of
+税|Grain exchanged for peace: TAXES.|The Boss SWAYs you to pay your taxes (say "shway").|taxes, tax, duty
+艳|Plenty of colour: BRIGHT.|The Boss has a YEN for bright colours.|bright, colourful, colorful, gorgeous
+项|Work, with a head on it: an ITEM on the list.|The Boss lists every item from SHANGhai (say "shyahng").|item, nape, neck, sum, thing, counting word for items
+链|Metal joined link by link: a CHAIN.|The Boss is on a chain: "LEE-EN!" (say "lyen").|chain, wire, link
+询|Speech every ten days: they ASK ABOUT you.|The Kid asks "SHÜN, may I ask?"|to ask about, ask about, to inquire into, inquire, ask, inquire into
+咨|Next, open your mouth: CONSULT someone.|The Singer consults a bee: "DZZ".|to inquire, inquire, to consult, consult
+紫|This silk is dyed PURPLE.|The Frog sees a purple bee: "DZZ".|purple, violet
+器|Four mouths around a dog: they need a DEVICE to hear him.|The Boss has a device for CHEESE.|device, instrument, utensil, tool, machine, ware
+统|Silk that fills all the gaps: it UNITES them.|The Frog unites TONGues (say "toong").|to unite, unite, system, all, together, unify
+施|A flag goes up in a direction, and also the plan: CARRY it OUT.|The Singer is SURE to carry it out.|to carry out, carry out, apply, implement, execute, give, bestow
+厂|A roof with one open side: a FACTORY.|The Frog works at the factory: "CHAHNG".|factory, plant, mill, works
+股|The part of the body you hit with a weapon: the thigh. It's a SHARE of the whole.|The Frog has a share of the GOOse (say "goo").|share, portion, thigh, stock, section
+设|Words, then weapons: they SET UP camp.|The Boss SHUHs you while he sets up (say "shuh").|to set up, set up, establish, arrange, to establish, design
+属|A body with a tail, like an insect with its shell: it BELONGS there.|The Frog says "That SHOE belongs to me."|to belong to, belong to, belong, category, be born in the year of
+益|Water that overflows the dish: PROFIT.|The Boss says "EEE, a profit!"|to profit, profit, to benefit, benefit, increase, advantage
+贸|In the morning they bring their shells: TRADE begins.|The Boss trades by word of MOUTH (say "maow").|commerce, trade
+煤|Some fire is asleep in it: COAL.|The Kid asks "MAY I have some coal?"|coal
+炭|Ash from the mountain's wood: CHARCOAL.|The Boss gets a TAN from the charcoal fire (say "tahn").|charcoal, carbon
+源|The original water: the SOURCE.|The Kid asks "You WENT to the source?" (say "ywen").|source, spring, origin
+企|A person stops and stands on tiptoe: they HOPE.|The Frog hopes for CHEESE.|to hope, hope, enterprise, look forward to, stand on tiptoe
+投|A hand hurls the old weapon: THROW!|The Kid asks "Can I throw it with my TOE?" (say "toh").|to throw, throw, to invest, invest, cast, vote, hurl
+销|The metal in the till resembles sales: you SELL.|The Singer sells tickets to the SHOW (say "shyow").|to sell, sell, cancel, market, melt, marketing
+骤|All the horses gather and run: SUDDEN.|The Boss tells a sudden JOKE (say "joh").|sudden, step, suddenly, procedure
+席|A cloth spread under a wide roof: a SEAT at the feast.|The Kid asks "Is SHE in my seat?"|seat, to attend, attend, mat, banquet, place
+辞|A bitter tongue: harsh WORDS. You resign.|The Kid asks "TSS, whose words?"|words, speech, resign, to resign, take leave, diction
+措|A hand works at it from long ago: all is ARRANGED.|The Boss arranges it: "TSWOH!"|to arrange, arrange, measures, handle, plan
+余|A roof with more wood under it than it needs: the REST is extra.|The Kid asks "Are YOU extra?" (lips rounded, say "yü").|extra, the rest, remaining, surplus, rest, remainder
+雇|A bird at the door asks for work: HIRE it.|The Boss hires a GOOse (say "goo").|to hire, hire, employ, to employ
+佣|A person you can use: you HIRE them.|The Singer hires the YOUNG (say "yoong").|to hire, hire, servant, maid
+模|Wood, but don't touch: it's a MODEL.|The Kid asks "MWOH, is it a model?"|model, to imitate, imitate, pattern, mould, copy
+录|A hand writes with drops of ink: RECORD it.|The Boss records the LOOt.|to record, record, write down, copy
+阶|Between the town and the hill: STAIRS.|The Singer climbs the stairs: "JEE-EH" (say "jyeh").|stairs, steps, rank, step
+秘|The grain must be hidden: it's SECRET.|The Boss tells ME a secret.|secret, mysterious
+召|A knife over a mouth: sharp words that CALL you TOGETHER.|The Boss calls us with his JOWL (say "jaow").|to call together, call together, summon, to summon, convene
+挣|A hand that competes for coins: it EARNS them.|The Boss earns in the JUNGle (say "jung").|to earn, earn, to struggle, struggle, make money
+执|A hand closing on a ball: HOLD it.|The Kid asks the JUDGE "Can I hold it?" (say "jur").|to hold, hold, to carry out, carry out, execute, grasp, stick to
+裁|Clothes under a blade: CUT to size.|The Kid asks "TS-EYE, shall I cut it?" (say "tsye").|to cut, cut, to judge, judge, cut out, reduce, tailor
+辑|A cart full of words, put to the ear one by one: EDIT them.|The Kid asks "GEE, can you edit it?"|to edit, edit, compile, collect
+测|The rule for how deep the water is: MEASURE it.|The Boss measures: "TSUH!"|to measure, measure, survey, test, to test, predict
+卷|Two hands and a kneeling figure bend over the paper: ROLL it UP.|The Frog rolls it up: "JWEN".|to roll up, roll up, volume, roll, to roll, scroll
+逻|You walk around a net: patrol it with LOGIC.|The Kid asks "Is LWOH logical?"|logic (in 逻辑), logic, patrol, to patrol
+谜|Speech that gets you lost: a RIDDLE.|The Kid asks "Is that riddle for ME?"|riddle, puzzle, mystery
+摄|A hand and many ears and eyes: it TAKES the photo.|The Boss SHUHs you: he's taking a photo (say "shuh").|to take, take, take photos, absorb, photograph, to absorb
+诗|Speech in a temple: POETRY.|The Singer is SURE it's poetry.|poetry, poem, verse
+践|Small steps on your own feet: you CARRY it OUT.|The Boss carries it out: "JEE-EN!" (say "jyen").|to carry out, carry out, tread, trample, practise, fulfil
+宿|A hundred people under one roof: they STAY OVERNIGHT.|The Boss will SUE the hotel where he stayed.|to stay overnight, stay overnight, lodge, stay, lodge for the night
+纲|The main thread, along the ridge: an OUTLINE.|The Singer's GANG has an outline (say "gahng").|outline, key link, programme
+哲|A mouth that can break any riddle: WISE.|The Kid asks "JUH, are you wise?"|wise, philosophy, sage
+辩|Speech between two bitter people: they ARGUE.|The Boss argues: "BEE-EN!" (say "byen").|to argue, argue, to dispute, dispute, debate, to debate
+赞|Two runners first in line, and a shell as the prize: PRAISE them.|The Boss praises you: "DZAHN!"|to praise, praise, support, commend, like, help
+承|Many hands under one load: they BEAR it.|The Kid asks "CHUNG, can you bear it?"|to undertake, undertake, to bear, bear, hold, contract, carry
+析|An axe takes the tree apart: ANALYSE it.|The Singer sings: "SHE analyses".|to analyse, analyse, analyze, to analyze, divide, separate
+核|Deep in the tree's fruit, fat as a pig: the CORE.|The Kid asks "HUH, a core?"|core, nucleus, nuclear, stone, pit, check
+建|A brush draws the plan while the feet walk the ground: BUILD.|The Boss builds it: "JEE-EN!" (say "jyen").|to build, build, to erect, erect, construct, found, establish
+抗|A hand held high: "No!" It RESISTS.|The Boss resists King KONG (say "kahng").|to resist, resist, fight, anti-, defy
+显|The sun shines on your work: it's CLEAR to see.|The Frog says "SHE-EN (say "shyen") is clear."|clear, evident, to show, show, obvious, display, appear
+劝|With one hand and all your strength, you ADVISE them.|The Boss advises you: "CHWEN!"|to recommend, recommend, to advise, advise, persuade, to persuade, urge
+倡|A person with a bright voice ADVOCATES it.|The Boss advocates CHAHNGe.|to advocate, advocate, initiate, promote, propose
+亏|Breath that leaks out below: a LOSS.|The Singer loses: "KWAY!"|to lose, lose, thanks to, deficit, loss, lack
+凡|A table with a dot on it: EVERY ORDINARY house has one.|The Kid asks "Is every FAN ordinary?" (say "fahn").|ordinary, every, all, any, mortal
+仿|A person who goes in the same direction: they IMITATE you.|The Frog imitates a dog's FAHNG.|to imitate, imitate, to copy, copy, resemble
+佛|A person who is not of this world: BUDDHA.|The Kid asks "Is Buddha a FOE?" (say "fwoh").|Buddha, as if, as if (in 仿佛)
+宁|A nail that holds the roof: I WOULD RATHER stay in, calm.|The Boss would rather have a NING.|would rather, calm, peaceful, rather, quiet
+似|A person drawn with a ruler: SIMILAR to the real one.|The Boss hisses "SSS": similar to a snake.|similar, to seem, seem, like, resemble, look like
+未|A tree whose top branch is the longest: NOT YET finished.|The Boss is not yet on his WAY.|not yet, not, have not
+旦|The sun just above the horizon: DAWN.|The Boss gets up at DAWN (say "dahn").|dawn, day, daybreak
+傍|A person by your side: NEAR.|The Boss is near: "BAHNG!"|near, near (in time), beside, close to, draw near
+曾|A steamer that was hot ONCE.|The Kid asks "Was it TSUNG once?"|once, before, ever, once before, formerly
+立|A person STANDING on the ground.|The Boss LEE stands at once.|to stand, stand, at once, set up, establish, immediately
+初|A knife at the cloth: the BEGINNING of a shirt.|The Singer's CHOO-choo begins its trip.|beginning, initial, first, early, start
+古|Ten generations of mouths have told it: ANCIENT.|The Frog is as old as that GOOse (say "goo").|old, ancient
+临|A person with things laid out: the hour DRAWS NEAR.|The Kid asks "Is LIN near?" (say "leen").|to draw near, draw near, to approach, approach, just before, face, arrive, be about to
+陆|The waves hit the town: LAND!|The Boss LOOks for land.|land, continent, shore, mainland
+轮|Part of the car, with its spokes in order: a WHEEL.|The Kid asks "LWUN, is it round like a wheel?"|wheel, round, turn, steamer, take turns
+依|A person and their clothes: they RELY ON them.|The Singer says "EEE, I rely on you."|to rely on, rely on, depend on, according to, to depend on
+旬|Ten suns wrapped together: TEN DAYS.|The Kid asks "SHÜN, is it ten days?"|ten-day period, ten days, ten day period
+彼|One step outside your own skin: THAT side.|The Frog sees THAT BEE.|that, those, the other
+匆|A don't with one more dot: you're too HURRIED to read it.|The Singer hurries: "TSOONG!"|hastily, hurriedly, hurried, hasty, in a hurry
+独|An animal with only an insect for company: ALONE.|The Kid asks "What DO you do alone?"|alone, independent, only, single, solitary
+致|It arrives after your tap: you SENT it, and caused it.|The Boss sent the JUDGE (say "jur").|to send, send, to cause, cause, extend, devote, lead to
+赶|You run until you're dry: you must OVERTAKE them.|The Frog runs from the GUN (say "gahn").|to pursue, pursue, to overtake, overtake, catch up, hurry, rush, to hurry, to catch up, drive away
+急|A knife and a hand over your heart: URGENT!|The Kid asks "GEE, is it urgent?"|anxious, worried, urgent, hurried, in a hurry, impatient
+均|Earth raked even: EQUAL everywhere.|The Singer divides it equally in JUNE (say "jün").|equal, even, average, all
+匀|Two halves wrapped together: EQUAL.|The Kid asks "YÜN, is it equal?"|equal, even, evenly
+悄|The heart resembles a mouse: QUIET.|The Singer is quiet, then "CHOW!" (say "chyow").|quiet, silent, quietly, softly
+丝|Two threads laid side by side: SILK.|The Singer's silk goes "SSS".|silk, fine thread, thread, shred
+毫|The FINE HAIR on a tall animal.|The Kid asks "HOW fine is that hair?"|fine hair, milli-, in the least, hair
+稳|The grain is in, nothing urgent: STEADY.|The Frog asks "WHEN is it steady?" (say "wun").|steady, stable, firm, sure
+迅|A bird diving along the path: QUICK.|The Boss is quick: "SHÜN!"|quick, hasty, fast, rapid
+敌|A sharp tongue and a tap: that's an ENEMY.|The Kid asks "Is DEE my enemy?"|enemy, foe
+姑|The old woman in dad's family: his SISTER.|The Singer's aunt keeps a GOOse (say "goo").|father's sister, aunt, paternal aunt
+娘|A good woman: MOTHER.|The Kid asks "NEE-AHNG, mother?" (say "nyahng").|mother, young woman, mum, mom
+官|Two offices stacked under one roof: an OFFICIAL.|The Singer meets the official of GUAM (say "gwahn").|official, public servant, officer, organ
+华|Changed ten times, each more SPLENDID: China.|The Kid asks "HWAH, how splendid!"|splendid, China, Chinese, magnificent
+裔|Clothes passed down to the DESCENDANTS.|The Boss says "EEE, my descendants!"|progeny, descendants, descendant
+皇|A white crown on the king: IMPERIAL.|The Kid asks "HWAHNG, is he royal?"|royal, imperial, emperor
+伙|A person who shares your fire: a PARTNER.|The Frog's partner says "WHOA" (say "hwoh").|partner, companion, mate, group, partnership
+伴|A person who is your other half: a COMPANION.|The Boss plays in a BAND with a companion (say "bahn").|companion, comrade, partner, to accompany, accompany
+嘉|Drums, added to more drums: a party for something EXCELLENT.|The Singer sings excellent JAzz (say "jyah").|excellent, fine, praise, good
+舅|A man who pounds rice in his sister's mortar: MOTHER'S BROTHER.|The Boss is my uncle JOE (say "jyoh").|mother's brother, uncle, maternal uncle
+姥|A woman who is old: GRANDMA, on mother's side.|The Frog's grandma is LOUD (say "laow").|grandma (mother's side), grandma, grandmother, maternal grandmother
+青|Something growing over the moon: BLUE-GREEN like a plant at night, and young.|The Singer's young voice goes "CHING".|green, blue, young, blue-green, youth
+兵|A hill divided among guards: each one a SOLDIER.|The Singer's soldier goes "BING!"|soldier, army, troops
+王|One line joins heaven, people and earth: the KING.|The Kid asks "WAHNG, is he the king?"|king, Wang, a surname
+雄|A bird with a big strong arm: the MALE, a hero.|The Kid asks "SHOONG, is that hero male?" (say "shyoong").|male, heroic, hero, powerful, grand
+移|Many stalks of grain are planted out: they SHIFT place.|The Kid asks "EEE, did it move?"|to shift, shift, to move about, move, to move, change
+祖|At the altar, one generation and moreover the one before: your ANCESTORS.|The Frog's ancestors live in the ZOO (say "dzoo").|ancestor, forefather, ancestors, grandfather
+罪|What is not right gets caught in the net: a SIN.|The Boss names your sin: "DZWAY!"|sin, vice, crime, guilt
+犯|An animal, and someone kneeling before the judge: a CRIMINAL.|The Boss is no FAN of criminals (say "fahn").|criminal, to commit, commit, violate, offend, to violate
+宝|Jade under your roof: a TREASURE.|The Frog takes a BOW for his treasure (say "baow").|treasure, jewel, precious, baby
+贝|A SHELL, once used as money.|The Boss finds a shell in the BAY.|shell, shellfish, cowrie
+称|Grain on a scale, and you call out the number: you WEIGH it, and CALL it.|The Singer calls: "CHUNG!"|to call, call, to weigh, weigh, name, state
+沟|Water pulled along by a hook: a DITCH.|The Singer sings "GO round the ditch".|ditch, drain, channel, trench, gutter
+姻|A woman, and because of her a new family: RELATIVES BY MARRIAGE.|The Singer marries YIN and yang.|relatives by marriage, marriage, marriage (in 婚姻)
+庭|A court under a wide roof: a COURTYARD.|The Kid asks "TING, are you in the courtyard?"|courtyard, court, yard, front courtyard
+乡|A winding thread of a road: it leads to the COUNTRY.|The Singer leaves SHANGhai for the country (say "shyahng").|country, village, countryside, hometown
+嫁|A woman gets a new home: she MARRIES.|The Boss's daughter marries: "JAH!" (say "jyah").|to marry (a man), to marry, marry, marry a man
+聚|You take three people and bring them together: they ASSEMBLE.|The Boss shows his JEWels to all who assemble (lips rounded, say "jü").|to assemble, assemble, to collect, collect, gather, to gather, get together
+恋|Also a heart: "I have one too." It is LOVE.|The Boss is in love: "LEE-EN!" (say "lyen").|love, to love, to be in love, long for
+矛|A long SPEAR with a barb.|The Kid asks "Is that spear near my MOUTH?" (say "maow").|spear, lance
+盾|An eye peeping out from under cover: behind a SHIELD.|The Boss's shield is DONE (say "dwun").|shield
+娶|He takes a woman's hand: he MARRIES her.|The Frog marries on the CHOO-choo (lips rounded, say "chü").|to marry, marry, to take a wife, take a wife, marry a woman
+吻|A mouth, and do not tell: a KISS.|The Frog asks "WHEN will you kiss me?" (say "wun").|to kiss, kiss
+宴|Under one roof, the sun and a woman who cooks: a FEAST.|The Boss has a YEN for a feast.|banquet, feast, to entertain
+拥|A hand that uses its whole arm: it HOLDS you.|The Singer holds the YOUNG one (say "yoong").|to hold, hold, to crowd, crowd, embrace, possess, hug, to embrace
+布|A hand holding up a piece of CLOTH.|The Boss cries "BOO!" under a cloth.|cloth, to announce, announce, fabric, declare
+革|A skin stretched out on a frame: LEATHER. It has changed.|The Kid asks "GUH, is it leather?"|to change, change, leather, reform, expel
+军|A covered vehicle: the ARMY rolls in.|The Singer joins the army in JUNE (say "jün").|army, military, troops
+矩|An arrow and a huge square: the carpenter's RULE.|The Frog measures his JEWels with a rule (lips rounded, say "jü").|rule, carpenter's square, square, regulation
+籍|Bamboo slips, ploughed line by line, from long ago: a RECORD.|The Kid asks "GEE, am I in the register?"|register, record, book, nationality, membership
+枪|Wood from the storehouse, made into a GUN.|The Singer hears a gun: "CHEE-AHNG!" (say "chyahng").|gun, spear, rifle
+侵|A person with a broom sweeps into your room: he INVADES it.|The Singer gets invaded up to her CHIN (say "cheen").|to invade, invade, to encroach upon, encroach, approach
+略|Each field on one small map: an OUTLINE.|The Boss draws an outline: "LÜ-EH!" (say "lweh", lips rounded).|outline, to leave out, leave out, omit, strategy, slightly, plan
+权|The hand that holds the wooden staff has the POWER.|The Kid asks "CHWEN, who has power?"|authority, power, right, rights
+战|You occupy the hill with spears: WAR.|The Boss fights a war with JOHN (say "jahn").|war, fighting, to fight, fight, battle
+威|A woman under a spear, and she does not tremble: what POWER.|The Singer has power aWAY from home (say "way").|might, power, prestige, by force
+胁|They do something to your body unless you pay: they THREATEN you.|The Kid asks "SHE-EH (say "shyeh"), a threat?"|to threaten, threaten, to coerce, coerce, upper side of the body, force
+违|Leather boots walk where they mustn't: they VIOLATE the rule.|The Kid asks "Which WAY is against the rules?"|to violate, violate, to disobey, disobey, break, go against
+武|A foot that stops a spear: that's MILITARY art.|The Frog does kung fu: "WOO!"|military, martial, valiant
+宣|From under the palace roof the news goes out: they PROCLAIM it.|The Singer proclaims it: "SHWEN!"|to proclaim, proclaim, to declare, declare, announce
+义|Crossed blades with a drop on top: they swear to do what is RIGHT.|The Boss says "EEE, it's right!"|right conduct, propriety, justice, righteousness, meaning, right
+政|Keep it straight, with a tap where needed: GOVERNMENT.|The Boss governs the JUNGle (say "jung").|government, politics, political
+策|A thorn on a bamboo stick, to drive the horse: a PLAN.|The Boss has a plan: "TSUH!"|plan, policy, scheme, strategy
+府|Under the wide roof they take your pay: the SEAT OF GOVERNMENT.|The Frog brings FOOd to the government.|seat of government, government, mansion, prefecture, government office
+秩|Don't lose your grain, stack it: keep it in ORDER.|The Boss is a JUDGE of order (say "jur").|order, sequence, rank
+遵|You walk behind with respect: you FOLLOW.|The Singer follows the rule: "DZWUN".|to follow, follow, to comply with, comply with, obey, observe
+守|Under your roof you give up not one inch: you GUARD it.|The Frog guards the SHOW (say "shoh").|to defend, defend, to guard, guard, keep, observe, watch
+岸|A mountain and a dry cliff over the sea: the COAST.|The Boss stands on the coast: "AHN!"|beach, coast, shore, bank
+虹|After the rain an insect works its bow across the sky: a RAINBOW.|The Kid asks "Is there a rainbow over HONG Kong?" (say "hoong").|rainbow
+岛|A bird on a mountain in the sea: an ISLAND.|The Frog swims DOWN to the island (say "daow").|island
+震|Rain in the early morning, and thunder: everything SHAKES.|The Boss shakes in JUNE (say "jun").|shake, quake, to shake, shock, tremble, vibrate
+吨|A mouth that gathers food until it weighs a TON.|The Singer has eaten a ton. She's DONE (say "dwun").|ton, tonne
+固|An old wall all round: SOLID.|The Boss is as solid as a frozen GOOse (say "goo").|solid, firm, stubborn, strong, originally
+雷|Rain over a field, and then a boom: THUNDER.|The Kid asks "Did thunder deLAY us?"|thunder, mine
+厘|A tiny village under a cliff: it's ONE HUNDREDTH of the land.|The Kid asks LEE "One hundredth?"|one hundredth, centi-, centimetre, hundredth, centi
+秒|A few grains fall: one each SECOND.|The Frog's cat MEOWs every second.|second (of time), second, seconds
+木|A trunk, two branches and two roots: a tree, WOOD.|The Boss's wooden cow says "MOO".|wood, tree, timber, wooden
+氛|Air divided among everyone in the room: the ATMOSPHERE.|The Singer makes an atmosphere of FUN.|atmosphere, mood
+燃|A fire that goes on so: it BURNS.|The Kid asks "Who RAN from the burning house?" (say "rahn").|to ignite, ignite, to burn, burn, light
+融|An insect at the hot kettle: it MELTS.|The Kid asks "Is it wRONG if it melts?" (say "roong").|to melt, melt, to fuse, fuse, blend, finance
+漠|Water? Don't hope for it: this is a DESERT.|The Boss crosses the desert: "MWOH!"|desert, indifferent
+滩|Water makes it hard to land: a BEACH.|The Singer gets a TAN on the beach (say "tahn").|beach, shoal, sands
+闪|A person at the door, there and gone: a FLASH.|The Frog sees a flash: "SHAHN!"|flash, lightning, to flash, dodge, sparkle
+石|A cliff with a block under it: a STONE.|The Kid asks "SURE it's stone?"|stone, rock
+田|A FIELD, cut into four plots.|The Kid asks "T-YEN, whose field?"|field, farm, farmland
+野|Outside the village, land that is given to all: OPEN COUNTRY.|The Frog runs wild: "YEAH!" (say "yeh").|field, open country, wild, countryside
+透|Its elegant tip walks right in: it goes THROUGH.|The Boss's TOE goes through his sock (say "toh").|to pierce, pierce, to penetrate, penetrate, through, transparent, thorough, pass through
+雾|The rain's task is done, but it stays in the air: FOG.|The Boss calls "WOO!" in the fog.|fog, mist
+灭|A lid on the fire: it's EXTINGUISHED.|The Boss puts it out: "MEE-EH!" (say "myeh").|to extinguish, extinguish, put out, destroy, go out, wipe out
+液|Water you can't see through, like the night: LIQUID.|The Boss says "YEAH, liquid!" (say "yeh").|fluid, liquid
+宇|The biggest roof, at which all stars hang: SPACE.|The Frog says "YOU are in space" (lips rounded, say "yü").|space, universe, eaves, house
+宙|From under this roof all time comes: the UNIVERSE.|The Boss tells a JOKE about the universe (say "joh").|universe (in 宇宙), universe, time
+灾|Fire under your roof: a DISASTER.|The Singer cries "DZYE!" at the disaster.|disaster, catastrophe, calamity
+竹|Two stalks with drooping leaves: BAMBOO.|The Kid asks "Is bamboo a JEWel?" (say "joo").|bamboo
+翅|Feathers on a branch, ready to go: WINGS.|The Boss flaps his wings: "CHUR!"|wings, wing, fin
+宠|A dragon under your roof: what a SPOILED PET.|The Frog spoils his pet: "CHOONG".|to spoil, spoil, pet, to pamper, pamper, dote on
+钓|Metal shaped like a spoon, with a barb: a FISHHOOK.|The Boss fishes: "DEE-OW!" (say "dyow").|fishhook, to fish, fish, go fishing, angle
+洞|Water goes round and round at the same place, until there's a CAVE.|The Boss's voice rings in the cave: "DONG!" (say "doong").|cave, grotto, hole
+鸽|A bird that joins people by letter: a PIGEON.|The Singer's pigeon says "GUH".|pigeon, dove
+蝴|An insect with a reckless flight: a BUTTERFLY.|The Kid asks "WHO caught the butterfly?"|butterfly (in 蝴蝶), butterfly
+蝶|An insect that lives among the leaves of the world's trees: a BUTTERFLY.|The Kid asks "DEE-EH, is it a butterfly?" (say "dyeh").|butterfly
+狼|An animal that looks like a good dog, but isn't: a WOLF.|The Kid asks "Is the wolf LAHNG?"|wolf
+鼠|Two big teeth, claws and a long tail: a MOUSE.|The Frog finds something gnawing his SHOE.|rat, mouse
+龙|A curling back, a claw and a flick of the tail: a DRAGON.|The Kid asks "How LONG is the dragon?" (say "loong").|dragon
+蜜|What insects make in their quiet house: HONEY.|The Boss gives ME honey.|honey, nectar, sweet
+蜂|An insect that meets others at the flower: a BEE.|The Singer hears a bee in the FUNGus.|bee, wasp
+蛇|An insect? It has a long body, it hisses: a SNAKE.|The Kid asks "SHUH, was that a snake?"|snake, serpent
+兔|Long ears, and a short tail behind: a RABBIT.|The Boss has TWO rabbits.|rabbit, hare
+尾|Hair at the end of a body: a TAIL.|The Frog wags his tail all the WAY.|tail, end
+巴|A snake with a full belly: it clings to you and HOPES for more.|The Singer hopes for a "BAH".|to hope for, hope for, noun ending, ending of some nouns, cling to, hope, bus
+裹|Fruit inside clothes: you WRAP it so it won't bruise.|The Frog wraps up what will GROW (say "gwoh").|to wrap, wrap, to encircle, encircle, bind
+厢|Under the cliff roof, each facing the other: two SIDE-ROOMS.|The Singer's side-room is in SHANGhai (say "shyahng").|side-room, wing, compartment, carriage, side room
+弯|Also like a bow: it has a BEND.|The Singer sings round the bend: "WAHN".|bend, curve, curved, bent, to bend
+驾|Add yourself to the horse: you DRIVE it.|The Boss drives: "JAH!" (say "jyah").|to drive, drive, to ride, ride, pilot, harness
+驶|A horse that made history: you RIDE it hard.|The Frog is SURE he can drive.|to drive, drive, to pilot, pilot, sail
+落|Leaves on the water, each one of them has FALLEN.|The Boss falls LOW (say "lwoh").|to fall, fall, drop, to drop, go down, set
+郊|Where the town hands over to the fields: the SUBURBS.|The Singer lives in the suburbs: "JOW" (say "jyow").|suburbs, outskirts, suburb
+俱|A person with all the tools: they have it ALL.|The Boss has all the JEWels (lips rounded, say "jü").|all, together, entirely
+览|You watch over it and see everything: you LOOK it OVER.|The Frog looks over the LAND (say "lahn").|to look over, look over, to inspect, inspect, view, look at, read
+胜|The body you were born with, and it wins: VICTORY.|The Boss SHUNs all but victory (say "shung").|victory, to win, win, defeat, surpass
+摩|A hand under a roof of hemp: it RUBS the fibres.|The Kid asks "MWOH, shall I rub it?"|to rub, rub, scrape, massage
+托|A hand under something: it HOLDS it UP.|The Singer holds it up on her TOE (say "twoh").|to hold up, hold up, to entrust, entrust, support, tray
+途|There's extra to walk: the WAY is long.|The Kid asks "Is it the way for TWO?"|way, road, route, journey
+寺|Earth over an inch: a small, exact piece of ground for a TEMPLE.|The Boss hisses "SSS" in the temple.|temple, monastery
+庙|A wide roof, where ways come from all sides: a TEMPLE.|The Boss's cat MEOWs in the temple.|temple, shrine
+塔|Earth and grass piled up until they join the sky: a TOWER.|The Frog shows the tower: "TA-da!"|tower, spire, pagoda
+返|You walk the opposite way: you RETURN.|The Frog returns with his FAN (say "fahn").|to restore, restore, to return, return, go back
+置|Set it straight under the net: PLACE it there.|The Boss is a JUDGE of where to place it (say "jur").|to place, place, put, to put, set up, buy
+县|Moreover, everyone has a private plot: this is the COUNTY.|The Boss rules the county: "SHE-EN!" (say "shyen").|county, district
+封|A tablet tied up to the last inch: SEAL the ENVELOPE.|The Singer seals the envelope: "FUNG".|envelope, letter, to seal, seal, close, counting word for letters
+挤|Hands pushing until all is even: they SQUEEZE you in.|The Frog says "GEE, don't squeeze!"|to squeeze, squeeze, to push against, push, crowded, crowd, squeeze in
+局|A body bent over a desk with an open mouth: an OFFICE.|The Kid asks "Are the JEWels in the office?" (lips rounded, say "jü").|office, situation, bureau, game, department
+编|Flat threads crossing each other: you WEAVE them. Words too.|The Singer weaves: "BEE-EN" (say "byen").|to knit, knit, to weave, weave, edit, to edit, compile, arrange
+采|Fingers over a tree: they GATHER the fruit.|The Frog gathers fruit: "TS-EYE" (say "tsye").|to collect, collect, to gather, gather, pick, to pick, pluck, adopt
+池|Water, also standing still: a POOL.|The Kid asks "CHUR, a pool?"|pool, pond
+版|A slice of wood with the words in opposite order: a PRINTING BLOCK.|The Frog BANs this edition (say "bahn").|printing block, edition, version, page, printing plate
+磁|This stone pulls you: it's MAGNETIC.|The Kid asks "TSS, is it magnetic?"|magnetic, magnetism, porcelain, magnet
+幕|Don't look yet: a cloth hangs before the stage. It's the CURTAIN.|The Boss's cow behind the curtain says "MOO".|curtain, screen, act
+浏|Water rushing by as you BROWSE along the bank.|The Kid asks LEO "Are you browsing?" (say "lyoh").|to browse (in 浏览), to browse, browse, swift
+删|A knife goes through the book: DELETE that page.|The Singer deletes it: "SHAHN".|to delete, delete, erase, remove
+讯|Speech that flies: NEWS.|The Boss has news: "SHÜN!"|news, information, message, to question, inquire
+示|An altar with drops running off it: it SHOWS the gods' will.|The Boss is SURE it will show.|to show, show, indicate, to indicate, reveal, instruct
+粘|Rice that occupies your fingers: STICKY.|The Singer has sticky fingers: "JAHN".|viscous, sticky, to stick, stick, glue
+占|A flag planted on a spot: you've TAKEN it UP.|The Boss takes up a place: "JAHN!"|to take up, take up, occupy, to occupy, make up
+振|A hand in the early morning SHAKES you awake.|The Boss shakes you awake in JUNE (say "jun").|to shake, shake, to rouse, rouse, vibrate, boost, inspire
+鞭|Leather that is handy for a rider: a WHIP.|The Singer cracks the whip: "BEE-EN!" (say "byen").|whip, to whip, lash, firecrackers
+炮|Fire wrapped in iron: a CANNON.|The Boss fires the cannon: "POW!" (say "paow").|cannon, artillery, gun
+夕|A thin moon coming up: it's EVENING.|The Singer sings of what SHE does in the evening.|evening, sunset, dusk, night
+俗|People in one valley all do it the same way: a CUSTOM.|The Kid asks "Who is SUE? What a vulgar custom."|custom, vulgar, common, popular
+冠|A cover put on the first head with a careful hand: the CHAMPION'S crown.|The Boss is the champion of GUAM (say "gwahn").|first, champion, cap, crown, first place, crest
+滑|Water on bare bone: you SLIP.|The Kid asks "HWAH, did you slip?"|to slip, slip, to slide, slide, slippery, slide, smooth, cunning
+庆|Someone big under a wide roof: come in, we CELEBRATE!|The Boss celebrates: "CHING!"|to congratulate, congratulate, to celebrate, celebrate, celebration
+闲|Wood across the door: closed today, we're IDLE.|The Kid asks "SHE-EN, are you free?" (say "shyen").|idle, free, not busy, leisure
+射|A body and a hand's inch on the bow: SHOOT.|The Boss SHUHs you, then shoots (say "shuh").|to shoot, shoot, to eject, eject, fire, emit
+击|Earth over a mountain, with a crash: something HIT it.|The Singer says "GEE, it hit me!"|to strike, strike, to hit, hit, attack, beat
+棋|Its pieces are made of wood: CHESS.|The Kid asks "Do we play chess for CHEESE?"|chess, board game
+欣|The axe can rest, the woodman yawns: he is GLAD.|The Singer kicks your SHIN and is glad (say "sheen").|glad, happy, joyful
+赏|You still get a shell for it: a REWARD.|The Frog gets a reward in SHANGhai.|reward, to reward, award, admire, enjoy, appreciate
+娱|A woman from the state of Wu sings: PLEASURE.|The Kid asks "Does it give YOU pleasure?" (lips rounded, say "yü").|pleasure, enjoyment, amuse, amusement, entertain
+避|You walk around the bitter wall: AVOID it.|The Boss avoids the BEE.|to avoid, avoid, to turn away, turn away, evade, shelter
+踩|A foot picks its spot and STEPS ON it.|The Frog steps on your toe: "TS-EYE!" (say "tsye").|to step on, step on, tread, stamp
+冲|Ice breaks in the middle, and the water RUSHES through.|The Singer rushes in: "CHOONG!"|to rush, rush, to rinse, rinse, charge, dash, flush, clash
+闯|A horse crashes through the door: it CHARGES IN.|The Frog charges in: "CHWAHNG!"|to rush in, rush in, to charge in, charge in, rush, break in
+吹|A mouth that opens as if to yawn, but BLOWS.|The Singer blows: "CHWAY".|to blow, blow, to puff, puff, boast, play
+挡|A hand that acts as a wall: it BLOCKS you.|The Frog blocks the ball: "DAHNG!"|to block, block, to obstruct, obstruct, get in the way, hinder
+倒|A person arrives at the bottom of the stairs: they FELL OVER.|The Frog falls DOWN (say "daow").|to fall over, fall over, fall, to pour, pour, collapse, fall down, topple
+堆|Earth where birds have scratched it up: a HEAP.|The Singer sings on a heap of "DWAY".|crowd, heap, pile, stack, to pile up
+蹲|Your feet show respect: you SQUAT low.|The Singer squats down when she's DONE (say "dwun").|to squat, squat, to crouch, crouch
+躲|A body behind a flower: it HIDES from you.|The Frog hides in the DOUGH (say "dwoh").|to evade, evade, to escape, escape, hide, to hide, avoid, dodge
+藏|Grass over the official's treasure: he HIDES it.|The Kid asks "TS-AHNG, where is it hidden?"|to conceal, conceal, to hide, hide, store
+挥|A hand sends the army forward: it WAVES.|The Singer waves us on our WAY (say "hway").|to wave, wave, brandish, command, wield, wipe away
+扶|A hand under the old man's arm: it SUPPORTS him.|The Kid asks the FOOl "Can I support you?"|to support, support, to protect, protect, help, help up, hold up
+滚|Water that turns like a robe in the wash: it BOILS and rolls.|The Frog rolls away with a "GWUN".|to boil, boil, to roll, roll, get lost
+捐|A hand reaches into its own flesh and GIVES.|The Singer donates it: "JWEN".|to give, give, to donate, donate, contribute
+拦|A hand in front of the orchids: it BLOCKS you.|The Kid asks "Will you block my LAND?" (say "lahn").|to block, block, to hinder, hinder, stop, bar
+摸|Don't press, says the hand: just STROKE it.|The Singer strokes the cat: "MWOH".|to caress, caress, to stroke, stroke, touch, to touch, feel
+拍|A hand goes white from CLAPPING.|The Singer claps for more PIE.|to clap, clap, to tap, tap, pat, to pat, take a photo, slap, beat
+披|A hand throws a skin over your shoulders: you DRAPE it.|The Singer drapes a cloth over the PEAs.|to drape over the shoulders, drape, wrap around, drape over the shoulders, wear
+牵|Something big ties an ox with a cord: it PULLS it along.|The Singer pulls you by the CHIN (say "chyen").|to drag, drag, to pull, pull, lead, lead along, hold hands
+抢|A hand in someone else's storehouse: it ROBS them.|The Frog grabs it: "CHEE-AHNG!" (say "chyahng").|to grab, grab, to rob, rob, snatch, to snatch
+洒|Water blown in from the west: it SPRINKLES everything.|The Frog sprinkles water: "SAH".|to sprinkle, sprinkle, to spill, spill, scatter
+晒|The sun goes west, and by then the clothes are DRY.|The Boss is too SHY to dry his shirt in the sun.|to dry in the sun, dry in the sun, sunbathe, to sunbathe, shine on, bask, expose
+伸|A person states "That's mine" and STRETCHES OUT an arm.|The Singer stretches and never SHUNs it.|to extend, extend, to stretch out, stretch out, stretch, reach out
+摔|A hand tries to lead you, but you FALL.|The Singer falls: "SHWHY!"|to fall, fall, to stumble, stumble, tumble, throw down, break
+甩|A thing with a tail, and you FLING it away by the tail.|The Frog flings it: "SHWHY!"|to throw away, throw away, to fling, fling, swing, toss, dump, shake off
+撕|A hand on this sheet: RIP!|The Singer rips it: "SSS".|to rip, rip, to tear, tear, tear up
+逃|A bad omen, and off you walk: you ESCAPE.|The Kid asks "TOW (say "taow"), did he escape?"|to abscond, abscond, to dodge, dodge, to escape, escape, flee, run away, to flee
+吐|A mouth that throws up on the earth: VOMIT.|The Frog vomits on his TWO feet.|to vomit, vomit, to spew out, spew, spit, to spit, throw up
+摇|A hand on a jar: it SHAKES it.|The Kid asks "YOW, why do you shake it?" (say "yaow").|to rock, rock, to shake, shake, wave, sway
+咬|A mouth where the teeth cross: BITE!|The Frog bites: "YOW!" (say "yaow").|to bite, bite, to gnaw, gnaw
+摘|A hand under the old fruit tree: it PICKS one.|The Singer picks a pear: "JIbe" (say "jye").|to pick, pick, to pluck, pluck, take off
+睁|Your eyes compete for the light: you OPEN them.|The Singer opens her eyes in the JUNGle (say "jung").|to open one's eyes, open one's eyes, open, to open, open your eyes, open eyes
+抓|A hand with claws: it GRABS.|The Singer grabs it: "JWAH!"|to clutch, clutch, to grab, grab, catch, to catch, seize, scratch, arrest
+促|Someone with a foot behind you: they URGE you on.|The Boss urges you: "TSOO!"|to urge, urge, promote, hurry, press
+繁|Quick threads in every direction: MANY and COMPLEX.|The Kid asks "Is the FAN complex?" (say "fahn").|many, complex, complicated, numerous
+恢|The heart rises from its ash: it RECOVERS.|The Singer recovers aWAY from home (say "hway").|to recover, recover, restore, vast
+趋|You run because of the hay: a fire! HURRY.|The Singer hurries to the CHOO-choo (lips rounded, say "chü").|to hurry, hurry, to hasten, hasten, tend, tend towards, trend
+势|You hold it with strength: that is POWER.|The Boss is SURE of his power.|power, force, influence, tendency, situation, momentum
+升|A ladle lifted up: it RISES.|The Singer rises: "SHUNG!"|to rise, rise, go up, raise, to raise, promote, litre, liter
+损|A member lost a hand: that's DAMAGE.|The Frog is damaged by the SUN (say "swun").|to damage, damage, to harm, harm, lose, decrease, loss
+缩|A thread that has stayed in the wash too long: it SHRINKS.|The Singer's dress shrinks: she must SEW (say "swoh").|to withdraw, withdraw, to shrink, shrink, contract, reduce
+形|Open lines and streaks: the drawing takes FORM.|The Kid asks "SHING, what shape is it?"|form, shape, appearance
+涨|The water opens up its banks: it RISES.|The Frog sees prices rise: "JOHNG!"|to rise (prices, water), to rise, rise, go up, increase
+转|A special vehicle whose wheels TURN on the spot.|The Frog turns: "JWAHN".|to turn, turn, to pass on, pass on, transfer, change, revolve
+薄|Grass spread out over the water: a THIN layer.|The Kid asks "Is the ice too thin to BOW on?" (say "baow").|thin, slight, weak
+型|Earth cut into shape like a punishment: a mould, a MODEL.|The Kid asks "SHING, which model?"|pattern, model, type, mould, mold
+横|A yellow beam of wood lying ACROSS the road.|The Kid asks "HUNG across?"|horizontal, across, crosswise, sideways
+尖|Small at the top and big below: it's POINTED.|The Singer hits a sharp note: "JEE-EN" (say "jyen").|sharp, pointed, tip, point, top
+锐|Metal exchanged for something better: a SHARP blade.|The Boss has a sharp RAY.|sharp, pointed, keen, acute
+巨|A carpenter's square with a big handle: HUGE.|The Boss has huge JEWels (lips rounded, say "jü").|large, huge, giant, enormous, gigantic
+朴|Wood just as it is, with one crack: PLAIN.|The Frog finds POOH plain.|plain, simple, honest
+浅|Only a small bit of water: SHALLOW.|The Frog is in up to his CHIN: shallow (say "chyen").|shallow, light (colour), light, simple, superficial
+髦|Long hair with one lock hanging over: that's FASHION.|The Kid asks "Is a MOUTH fashionable?" (say "maow").|fashionable (in 时髦), fashionable, fashion, bangs
+尚|A small thing kept high on the house: it is STILL VALUED.|The Boss still values SHANGhai.|still, to value, value, esteem, yet, to esteem
+殊|A bad mark in red: it makes you DIFFERENT.|The Singer wears a different SHOE.|different, special, unusual, unique
+征|One step, and straight ahead: they RECRUIT you for the march.|The Singer is recruited for the JUNGle (say "jung").|to recruit, recruit, sign, go on a journey, conscript, levy, campaign
+歪|Not straight: it LEANS.|The Singer asks "WHY is it leaning?"|slanted, askew, crooked, slanting, not straight
+伟|A person in tall leather boots: GREAT and imposing.|The Frog has a great WAY about him.|great, imposing, big
+斜|Extra wine in the ladle, so it TILTS.|The Kid asks "SHE-EH (say "shyeh"), is it slanting?"|slanting, sloping, slanted, tilted, oblique, inclined
+册|Bamboo slips on a string: a BOOK.|The Boss closes the book: "TSUH!"|book, volume, booklet, counting word for books
+催|A person, a mountain and a bird that screams "Up!": they URGE you.|The Singer urges you: "TSWAY!"|to press, press, to urge, urge, hurry, rush
+霉|Rain every day: MOULD.|The Kid asks "MAY I see the mould?"|mould, mold, mildew
+废|Sent out under a wide roof with the rubbish: it's USELESS.|The Boss throws out the useless FAY-ry.|useless, to abolish, abolish, waste, abandon
+令|Someone under a roof bends down to take an ORDER.|The Boss gives an order: "LING!"|order, to make, make, command, to cause, cause, to order
+嘱|A mouth tells you what belongs to your task: it INSTRUCTS you.|The Frog tells you where the JEWels are (say "joo").|to tell, tell, to instruct, instruct, urge, advise
+咐|A mouth that pays you to do it: it INSTRUCTS you.|The Boss instructs the cook: "FOOd!"|to instruct, instruct, tell, order, instruct (in 吩咐)
+唉|A mouth at the end of an old story: a SIGH.|The Singer sighs: "EYE..."|a sigh, sigh, alas
+棒|A piece of wood that you offer to the batter: a CLUB.|The Boss swings the club: "BAHNG!"|stick, club, great, excellent, rod, bat
+丙|One roof, and an inside: the THIRD room.|The Frog wins third prize at BINGo.|third, C
+朝|Ten suns up early while the moon still hangs there: MORNING, when the court sits. A dynasty.|The Kid asks "CHOW (say "chaow"), which dynasty?"|dynasty, towards, morning, facing, toward
+丑|A hand with twisted fingers: UGLY.|The Frog is ugly and CHOkes (say "choh").|ugly, clown
+臭|A dog's nose knows it: something STINKS.|The Boss CHOkes on the smell (say "choh").|to reek, reek, to smell, smell, stinky, smelly, stink, foul
+呆|A mouth open like a wooden puppet: DULL. It just stays there.|The Singer would DIE if she stayed here.|to stay, stay, dull, stupid, blank, slow-witted
+幅|A full piece of cloth, painted on: one PICTURE.|The Kid asks the FOOl "Is that one picture?"|counting word for pictures, pictures, width, picture, for pictures, size
+构|Wood and hooks: with that you BUILD.|The Boss says "GO and build it!"|to build, build, construct, form, compose, structure
+哈|A mouth that opens and joins in: HA!|The Singer laughs: "HAH!"|ha, laughter, haha
+甲|A SHELL on a stick: the first in line wears armour.|The Frog in his shell plays JAzz (say "jyah").|first, shell, armour, armor, nail, A
+届|A body comes out of the field: one more YEAR'S CLASS has finished.|The Boss greets this year's class: "JEE-EH!" (say "jyeh").|counting word for events, session, year, class of, events, graduating year, for events
+类|Big rice here, small rice there: every KIND on its own heap.|The Boss LAYs every kind on its heap.|kind, type, category, class, sort
+某|A sweet fruit on some tree: A CERTAIN one, I won't say which.|The Frog MOWs a certain lawn (say "moh").|a certain, certain, some
+匹|A box with a pair of legs in it: one HORSE in its stable.|The Frog's horse eats a PEA.|counting word for horses, horses, match, to match, for horses, bolt of cloth
+迹|It walks on, but also leaves a TRACE.|The Boss says "GEE, a trace!"|trace, track, mark, remains, footprint, sign
+圈|A box, rolled round and round: a CIRCLE.|The Singer walks in a circle: "CHWEN".|circle, ring, loop, lap, to encircle
+团|All the talent in one box: a GROUP.|The Kid asks "TWAHN, is that your group?"|group, ball, round, team, regiment, lump
+瞎|Harm to the eye: BLIND.|The Singer sings in the dark: "SHAH" (say "shyah").|blind, reckless, blindly, groundlessly
+状|A dog beside a bed: you know him by his SHAPE.|The Boss sees a shape: "JWAHNG!"|shape, state, condition, form, certificate
+乙|One hook: SECOND, after the first.|The Frog says "EEE, only second?"|second, B
+阵|Carts roll through town in one short BURST.|The Boss sends a burst of rain in JUNE (say "jun").|counting word for bursts, burst, bursts, a while, for bursts, period, battle array, spell
+宗|An altar under your roof: for your ANCESTORS.|The Singer sings to her ancestors: "DZOONG".|ancestor, religion, clan, sect, school, purpose
+综|The threads of all your ancestors, tied in one knot: SUM UP.|The Singer sums it up: "DZOONG".|to sum up, sum up, comprehensive, put together, synthesize
+创|With a knife and what's in the storehouse, you CREATE.|The Boss creates it: "CHWAHNG!"|to create, create, start, initiate, establish, found
+配|You choose the wine yourself: it must MATCH the food.|The Boss matches your PAY.|to match, match, to go with, go with, fit, deserve, combine, distribute
+辅|A cart that has just arrived to HELP.|The Frog helps with the FOOd.|to help, help, assist, to assist, complement
+筑|Bamboo scaffolding, tied firm: you BUILD.|The Boss builds a house of JEWels (say "joo").|to build, build, construct, to construct
+训|Speech that flows like a river, on and on: they TRAIN you.|The Boss trains you: "SHÜN!"|to train, train, to teach, teach, lecture, instruct
+控|A hand on an empty lever: it CONTROLS the machine.|The Boss controls King KONG (say "koong").|to control, control, accuse
+培|Earth heaped round the roots: you CULTIVATE it.|The Kid asks "Does it PAY to cultivate?"|to cultivate, cultivate, foster, train, grow
+维|A bird on a silk thread: MAINTAIN your hold on it.|The Kid asks "Which WAY do we maintain it?"|to maintain, maintain, keep, preserve, dimension, safeguard
+协|Ten people do it together: they HELP each other.|The Kid asks "SHE-EH (say "shyeh"), can I help?"|to help, help, jointly, assist, cooperate, joint, together
+域|This earth or that: here the AREA ends.|The Boss says "YOU leave my area" (lips rounded, say "yü").|area, field, region, territory, domain
+斗|Two fists raised over a cross: they FIGHT.|The Boss fights for the DOUGH (say "doh").|to fight, fight, struggle, to struggle, contest
+贡|Shells you worked for, given to the king: TRIBUTE.|The Boss hits the GONG when the tribute comes (say "goong").|tribute, to contribute, contribute
+献|A dog from the south, brought as a gift: they OFFER it.|The Boss offers it: "SHE-EN!" (say "shyen").|to offer, offer, present, donate, dedicate, to present
+幻|A thread that hangs from nothing: an ILLUSION.|The Boss sees an illusion: "HWAHN!"|illusion, fantasy, unreal, imaginary, magical
+迫|White with fear, you walk on: they FORCE you.|The Boss forces you: "PWOH!"|to force, force, compel, urgent, press
+誉|Words that make your name rise: a REPUTATION.|The Boss says "YOU have a reputation" (lips rounded, say "yü").|reputation, fame, honour, honor, praise
+挑|A hand that ignores the omen and STIRS it UP.|The Frog stirs it up: "T-YOW!"|to stir up, stir up, to choose, choose, pick, provoke, to pick, select
+享|A child under a tall roof with a full mouth: it ENJOYS itself.|The Frog enjoys SHANGhai (say "shyahng").|to enjoy, enjoy, share
+辈|Not one car after another, but one GENERATION after another.|The Boss is of the BAY generation.|generation, lifetime, people of the same generation
+珍|Jade with fine streaks: PRECIOUS.|The Singer finds JUNE precious (say "jun").|precious, treasure, rare, valuable, to treasure
+追|You walk after the one who stole your lunch: CHASE him.|The Singer chases you: "JWAY!"|to chase, chase, pursue, run after, seek, to pursue
+刺|A thorny tree and a knife: both STAB.|The Boss stabs: "TSS!"|to stab, stab, thorn, pierce, prick, sting, assassinate
+讽|Speech like a cold wind: they MOCK you.|The Frog mocks you: "FUNG!"|to mock, mock, satirize, ridicule, satire, ironic
+喊|All of your mouth: you SHOUT.|The Frog shouts and waves his HAND (say "hahn").|to shout, shout, to yell, yell, cry out, call
+触|An insect feels its way with its horns: it TOUCHES things.|The Boss touches the CHOO-choo.|to touch, touch, contact, move, come into contact
+夸|Someone big who has lost nothing yet: he BOASTS.|The Singer boasts: "KWAH!"|to praise, praise, to boast, boast, exaggerate, brag
+描|A hand that follows each line of the seedling: it TRACES it.|The Kid asks "Can you trace a cat's MEOW?"|to describe, describe, to trace, trace, depict, copy
+碰|Two stones side by side: they BUMP.|The Boss bumps into a PUNGent cheese (say "pung").|to bump, bump, to meet, meet, touch, run into, encounter
+嚷|A mouth that calls for help: it SHOUTS.|The Frog shouts: "RAHNG!"|to shout, shout, to roar, roar, yell, make a noise
+叙|A hand with an extra page to fill: it NARRATES.|The Boss narrates the story of his SHOE (lips rounded, say "shü").|to narrate, narrate, chat, recount
+述|A tree with a dot, and you walk on: step by step you TELL it.|The Boss tells you about his SHOE.|to tell, tell, narrate, state, to state, relate
+恶|A heart that comes second to the devil's: EVIL.|The Boss is evil: "UHH!"|bad, evil, fierce, vicious, wicked
+劣|A few drops of strength: POOR QUALITY.|The Boss hates bad work: "LEE-EH!" (say "lyeh").|poor quality, inferior, bad, low quality
+泛|Water that lacks a bank: it's BROAD, and things float on it.|The Boss is a FAN of broad rivers (say "fahn").|broad, to float, float, general, flood, extensive
+跃|A foot that is still young: it JUMPS.|The Boss jumps: "YOU-EH!" (say "yweh").|to jump, jump, leap
+烈|Fire in rows: a FIERCE blaze.|The Boss is fierce: "LEE-EH!" (say "lyeh").|fierce, intense, violent, strong, martyr
+艰|A hand that pulls on something stubborn: HARD work.|The Singer has it hard: "JEE-EN" (say "jyen").|hard, difficult, arduous
+靠|I told you not to LEAN ON it.|The Boss leans on a COW (say "kaow").|to lean on, lean on, near, rely on, to rely on, lean, depend on, close to
+陌|A hundred paths outside town: all STRANGE to you.|The Boss meets a stranger: "MWOH."|strange, unfamiliar, path, strange (in 陌生)
+衡|Something big between two steps: it keeps its BALANCE.|The Kid asks "Is it HUNG in balance?"|balance, to weigh, weigh, measure
+妙|A woman of few words: WONDERFUL.|The Boss's cat has a wonderful MEOW.|wonderful, clever, excellent, ingenious, subtle
+唯|One mouth, one bird, one song: the ONLY one.|The Kid asks "Is this the only WAY?"|only, solely, alone
+俊|A person who walks slowly so that you can look: HANDSOME.|The Boss is handsome in JUNE (say "jün").|handsome, talented, pretty
+悠|A heart with far to go and no hurry: LEISURELY.|The Singer sings a long, long "YO".|long, leisurely, remote, swing
+补|Clothes with a hole, and a patch on the crack: MEND it.|The Frog mends it: "BOO!"|to fix, fix, to mend, mend, patch, repair, supplement, make up for
+耽|Your ear hangs on every word, and that's the DELAY.|The Singer is delayed till DAWN (say "dahn").|to delay, delay, indulge, hold up
+妨|She stands in your direction, square in the road: she HINDERS you.|The Kid asks "FAHNG, am I in the way?"|to hinder, hinder, harm, impede, obstruct
+碍|A stone you've got in your way: it HINDERS you.|The Boss says "EYE! It's in my way."|to hinder, hinder, obstruct, be in the way, block, impede
+闭|A bar behind the door: it's SHUT.|The Boss shuts out the BEE.|to shut, shut, to close, close, stop
+阻|A town, and moreover its walls: they HINDER you.|The Frog is hindered by a wall at the ZOO (say "dzoo").|to hinder, hinder, to impede, impede, block, obstruct, stop
+抄|A hand that adds a few lines of someone else's: it COPIES.|The Singer copies: "CHOW!" (say "chaow").|to copy, copy, plagiarise, plagiarize, transcribe
+趁|You run while the light still falls in streaks: TAKE THE CHANCE.|The Boss takes the chance: "CHUN!"|while, to take the chance, take the chance, take advantage of, avail oneself of
+盖|A sheep's skin over a dish: it COVERS it.|The Boss is the GUY who covers it up (say "guy").|to cover, cover, to hide, hide, lid, build, to build
+搞|A hand that reaches high: it gets things DONE.|The Frog does it in his GOWN (say "gaow").|to do, do, to fix, fix, make, get, engage in
+缓|You pull the thread, then wait, then pull: SLOW.|The Frog is slow: "HWAHN".|slow, gradual, delay, postpone, unhurried
+砍|A stone axe makes the tree yawn open: you CHOP it.|The Frog chops up a CAN (say "kahn").|to hack, hack, to chop, chop, cut, cut down, chop down
+漏|Water and rain inside the body of the house: it LEAKS.|The Boss's boat leaks and lies LOW.|to leak, leak, leave out, omit
+露|Rain on the road at dawn: dew. It SHOWS where you walked.|The Boss shows up LOW.|to show, show, dew, reveal, to reveal, expose
+队|A person at the edge of town, then another behind: a LINE, a team.|The Boss leads the team: "DWAY!"|team, line, queue, group, troop
+飘|A ticket in the wind: it FLOATS away.|The Singer floats: "P-YOW".|to float, float, flutter, to flutter, drift, wave
+凭|They let you LEAN ON a small table: on what grounds?|The Kid asks "PING, based on what?"|based on, to lean on, lean on, rely on, according to, evidence, proof
+瞧|An eye that burns to know: LOOK!|The Kid asks "CHOW (say "chyow"), may I look?"|to glance at, glance at, to look at, look at, look, see, to look
+绕|A silk thread around something lofty: it WINDS round and round.|The Boss is in a ROW and winds round it (say "raow").|to entwine, entwine, to wind around, wind around, go around, wind, coil, detour, circle
+杀|They cut it, like wood: KILL.|The Singer hears someone kill: "SHAH!"|to kill, kill, to murder, murder, slaughter
+劲|Strength that runs through you like a stream: VIGOUR.|The Boss has strength in his JEANs (say "jeen").|strength, energy, vigour, vigor, spirit
+烫|Soup straight from the fire: it SCALDS you.|The Boss burns his TONGue (say "tahng").|to scald, scald, very hot, burn, boiling hot, to iron, iron, hot
+歇|"Why go on?" you yawn, and REST.|The Singer rests: "SHE-EH" (say "shyeh").|to stop, stop, to rest, rest, have a rest
+寻|A hand feels its way inch by inch: it's LOOKING FOR something.|The Kid asks "SHÜN, what are you looking for?"|to look for, look for, search, to search, seek
+醉|A soldier with a wine jar: DRUNK.|The Boss is drunk: "DZWAY!"|intoxicated, drunk, to be drunk
+玻|A skin as clear as jade: GLASS.|The Singer's glass sings "BWOH".|glass (in 玻璃), glass
+璃|Jade that will leave you if you drop it: GLASS.|The Mouse LEE hides behind the glass.|glass (in 玻璃), glass
+德|One step after another with one straight heart: VIRTUE.|The Kid asks "DUH, what is virtue?"|virtue, morals, moral, Germany, German, morality, ethics
+顶|A nail in the very top of your head: the TOP.|The Frog hits the top: "DING!"|top, peak, to carry on the head, summit, crown of the head
+妇|A woman with her own strong hand: a married WOMAN.|The Boss cooks FOOd for the woman.|woman, wife, married woman, lady
+尘|Small bits of earth: DUST.|The Kid asks "CHUN, is that dust?"|dust, dirt
+铃|Metal that gives orders: "Time's up!" A BELL.|The Kid asks "Does the bell LINGer?"|small bell, bell
+棉|A tree that grows white silk: COTTON.|The Kid asks "MEE-EN, is it cotton?" (say "myen").|cotton
+绸|Threads that go all round and round: fine SILK.|The Kid asks "CHOH, is it silk?"|silk
+铜|Metal, the same colour on every coin: COPPER.|The Kid asks "Does copper taste bad on your TONGue?" (say "toong").|copper, bronze, brass
+夜|A person under a roof while the evening goes by: NIGHT.|The Boss says "YEAH, all night!" (say "yeh").|night, dark, evening
+幼|Tiny strength: YOUNG.|The Boss says "YO, young one!"|young, infant, child, immature
+彻|Step by step you cut right through: THOROUGH.|The Boss is thorough: "CHUH!"|thorough, thoroughly, penetrating, complete
+沉|Extra weight in the water: it SINKS.|The Kid asks "CHUN, did it sink?"|to sink, sink, heavy, deep
+逗|A bean that hops away from you: it TEASES you.|The Boss teases the DOUGH (say "doh").|to tease, tease, funny, amuse, play with, stay
+抖|A hand that measures and SHAKES the ladle.|The Frog shakes the DOUGH (say "doh").|to shake, shake, tremble, shiver, to tremble
+纷|One thread divided into MANY.|The Singer has many kinds of FUN.|many, mixed, confused, numerous, one after another, disorderly
+脆|The body of a biscuit is always in danger: CRISP.|The Boss bites something crisp: "TSWAY!"|crisp, brittle, crunchy, fragile, clear
+乏|A foot dragging along under a slash: TIRED.|The Kid asks "FAH, are you tired?"|to lack, lack, tired, weary, exhausted
+启|A door and a mouth: "OPEN up!"|The Frog opens the CHEESE.|to open, open, to start, start, begin, enlighten
+弱|Two bows with broken strings: WEAK.|The Boss is weak: he can't ROW (say "rwoh").|weak, fragile, feeble, young
+缘|A silk thread that ties two people: FATE, the reason they met.|The Kid asks "YWEN, was it fate?"|reason, fate, cause, edge, predestined affinity
+智|You know as much as there is under the sun: WISE.|The Boss is a JUDGE, and wise (say "jur").|wise, wisdom, intelligence, resourceful, wit
+慧|A heart swept clean with a broom: WISE.|The Boss is wise in his WAY (say "hway").|wise, intelligent, intelligence, bright
+姿|The next time she stands there, look at her POSTURE.|The Singer's posture is like a bee's: "DZZ".|posture, looks, pose, appearance, gesture
 `;
 
 // The parts that are not taught as characters first: part | how to see its name in it.
@@ -915,4 +2001,149 @@ window.PART_STORIES = `
 由|A field 田 with a shoot coming out of the top: where it comes from.
 古|Ten 十 generations of mouths 口 have told it: old.
 井|A wooden frame around a hole: a well.
+代|A person 亻 beside a stake: when one goes, the next stands there. To replace, and an era.
+宓|A roof 宀 over something that must stay in: quiet.
+肖|Flesh with something small 小 on top: a small copy of its father. To resemble.
+亢|A lid 亠 on a high stand: high.
+吴|A big mouth 口 over someone who dances: the people of Wu.
+亭|A tall roof over a single post 丁: a pavilion.
+辛|A needle with a sharp point: bitter.
+呆|A mouth 口 open over a wooden body 木: dull.
+昜|The sun 日 with its rays streaming down: sunny.
+卯|Two halves of a door swung open in the morning: a sign in the old calendar.
+尢|Someone big 大 with one leg bent: lame.
+敬|Someone bent low, and a tap 攵: to respect.
+并|Two people side by side: together, and.
+叚|Two hands passing something between them: to borrow.
+迶|You have 有 to go on your way 辶: to walk.
+瓦|A curved piece of baked clay: a tile.
+吏|One 一 who writes history 史: an official.
+聿|A hand 彐 holding a brush.
+呈|A mouth 口 over a king 王: to show him what you have.
+欶|A bundle 束 at an open mouth 欠: to suck.
+觜|This 此 thing hard as horn 角: a beak.
+攸|A person 亻 going on and on with a stick 攵: far.
+俞|A small boat under a roof 亼: everyone inside agrees.
+敫|White 白 light in every direction 方 with a tap 攵: to shine.
+乔|A long-legged figure with its head bent: tall.
+敖|A free person who walks off with a stick 攵: to wander.
+孰|Someone enjoys 享 the round ball 丸 of rice: but who?
+赖|A bundle 束 on someone who carries 负: to rely on them.
+豸|An animal with claws, a long back and a tail.
+皃|A white 白 face on two legs 儿: looks.
+缶|A clay jar with a stopper.
+甬|A bucket hung on a hook. It also looks like a path with walls.
+支|A hand 又 holding up a ten 十: to support.
+壬|A king 王 with his top line tilted: a sign in the old calendar.
+尃|A spindle over a hand 寸: the thread is spread.
+甹|A field 田 on top of breath 丂: to send word far away.
+兼|One hand holding two stalks of grain: both.
+番|Rice 釆 over a field 田: each field has its turn.
+羽|Two wings with their feathers.
+亼|Three lines leaning in to a point: to gather.
+扁|A door 户 with slips of a book 册 under it: flat.
+既|Someone turns away from the food: they have already eaten.
+巩|Work 工 done until everything holds: firm.
+炎|One fire 火 on another: flames, and very hot.
+仑|People 人 over a neat row: order.
+列|A knife 刂 cuts things and lays them in a row.
+匹|A box 匚 with a pair of legs 儿 in it: a match, two of a kind.
+禺|A strange old animal with a big head and a curly tail. Just an old word.
+川|Three streams running side by side: a river.
+廷|Someone stands 壬 on a long walk 廴: the king's court.
+斩|A cart 车 and an axe 斤: to cut.
+巳|A snake with its head up. It is the snake of the zodiac.
+巨|A carpenter's square with a big handle: huge.
+州|A river 川 with islands in it: the land between is a state.
+咅|Someone stands 立 with an open mouth 口: to spit it out.
+勾|A bent arm holding something private 厶: a hook.
+良|Stubborn 艮 with one dot more, and that is what makes it good.
+弗|Two sticks tied up with a cord so they can't move: not.
+朔|The moon 月 goes backwards and starts again: new moon.
+乙|A hook. It is also the second in the old way of counting.
+屯|A sprout pushing at the ground, its strength gathered.
+罙|A tree 木 under a cover, far down: deep.
+夋|Someone allowed 允 to take their time: to walk slowly.
+祭|Flesh in a hand over an altar 示: to worship.
+厃|A person at the edge of a cliff 厂: you have to look up at them.
+㔾|A person folded up on their knees.
+丿|One line falling to the left: a slash.
+囱|An opening with crossed bars where smoke gets out: a chimney.
+丶|A dot, no more.
+尸|A body lying on its side, or bent over.
+卓|An early 早 bird sitting on the top: tall.
+圭|Earth 土 on earth 土, in neat layers: a jade tablet.
+兀|A flat top on two legs 儿: high and bare.
+苋|A plant 艹 you can see 见 from far, because it's red: amaranth.
+廾|Two hands lifting something from below.
+啬|Grain put away behind a wall of its own: stingy.
+攴|A hand 又 with a stick: to tap.
+庄|A wide roof 广 on its own earth 土: a village.
+敕|A bundle 束 and a tap 攵: a king's order.
+侯|A person 亻 with an arrow 矢: a lord on the hunt.
+爰|One hand reaches down, another takes hold, and then... then.
+显|The sun 日 shines on your work 业: it's clear to see.
+闰|A king 王 stuck in a door 门: he waits out the extra month of a leap year.
+昷|The sun 日 over a dish 皿: warm.
+亏|Breath that leaks out below: to lose.
+弋|A stake with an arrow on a string: to shoot with it.
+厂|A cliff. As a word of its own it's a factory.
+夅|Two feet, one after the other, pointing down: to come down.
+氐|A clan 氏 with a line under it: the base.
+曾|Steam rising from a pot: it was hot once, before.
+齿|A mouth with the top row and bottom row: teeth.
+屋|A body 尸 that has arrived 至: at its house.
+酋|A wine jar 酉 with a fine smell rising: only the chief drinks from it.
+寅|A roof 宀 over an arrow and two hands: a sign in the old calendar.
+氾|Water 氵 that rises to someone's knees: a flood.
+歹|Old bones: bad.
+旨|A spoon 匕 going for the sweetest spot: your aim.
+釆|Rice 米 with a hand's stroke on top: to pick out the good grains.
+癶|Two legs turned outwards, ready to climb.
+疏|A foot in flowing water, with gaps between the stones: sparse.
+革|A skin stretched out on a frame: leather.
+胃|A field 田 in the body 月 where food is worked: the stomach.
+军|A covered cart 车: the army rolls in.
+臣|A wide eye looking up at the king: an official.
+鬼|A big head on two legs with a little tail of smoke: a ghost.
+荒|Grass 艹 over a lost river: the land has gone wild.
+莫|The sun sinks in the grass: don't go out any more.
+刃|A knife 刀 with a dot where it cuts: the blade.
+胡|Old 古 flesh 月 with a beard: he can be reckless.
+骨|A joint on top and meat 月 below: a bone.
+矛|A long spear with a barb.
+壮|A scholar 士 by a bed frame that he lifts: strong.
+罢|A net 罒 falls over someone who wants to go 去: stop!
+辟|A body, a mouth and something bitter 辛: a hard case to open up.
+黾|A big head and a round belly with a tail: a frog, or its tadpole.
+甲|A shell on a stick. It's also the first in the old way of counting.
+兰|Two sprouts over three neat lines: an orchid in its pot.
+卒|A lid 亠, two people 人 and a ten 十: soldiers in one squad.
+旬|A sun 日 wrapped up: ten days in a parcel.
+某|A sweet 甘 fruit on some tree 木, I won't say which.
+聚|To take 取 three people and bring them together: to gather.
+丸|Nine 九 with a dot in it: rolled into a ball.
+击|Something strikes a mountain 山: to hit.
+臼|A bowl with teeth on the inside, for pounding rice: a mortar.
+丘|An axe 斤 standing on a line. It also looks like a small hill.
+罒|A net seen from the front.
+仓|A roof 人 over a crouching figure: grain is kept in this storehouse.
+辰|A clam that opens at the cliff in the early morning.
+夜|A person 亻 under a lid 亠 while the evening 夕 goes by: night.
+爫|Fingers from above, like a claw.
+兹|Two threads side by side under two dots: this one here.
+册|Bamboo slips on a string: a book.
+斯|Its 其 place, marked with an axe 斤: this.
+爪|Three claws hanging down.
+刑|A frame and a knife 刂: punishment.
+朱|A tree 木 with a mark through its red heart: red.
+韦|Strips wound round and round: leather for boots.
+矣|Private 厶 thoughts over an arrow 矢 that has landed: the end of an old sentence.
+奉|Two hands holding up something fine: to offer it.
+甫|A plant with its roots in the field, just come up.
+襄|Under one set of clothes 衣, many mouths and hands: to help.
+乏|A foot dragging under a slash: tired, something is lacking.
+帛|White 白 cloth 巾: silk.
+幺|The smallest twist of thread: tiny.
+冗|A cover 冖 over a table 几 that nobody uses: extra.
 `;
