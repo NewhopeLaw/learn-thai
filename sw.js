@@ -22,6 +22,8 @@ const SHELL = [
   'packs/zh/write.js',
   'packs/zh/strokes.js',
   'packs/zh/strokes-2.js',
+  'packs/zh/strokes-3.js',
+  'packs/zh/strokes-4.js',
   'packs/zh/parts.js',
   'packs/zh/stories.js',
   'packs/zh/levels.js',

@@ -39,13 +39,15 @@ for (const line of (window.STORIES + window.PART_STORIES).trim().split('\n').fil
 
 // ---------- someone who never misses gets to the end ----------
 const stage = new Map(), due = new Map(), stageOf = i => stage.get(i) || 0, opened = [0];
-let hours = 0, most = 0;
-for (; hours < 24 * 800 && items.some(i => stageOf(i) < KNOWN); hours += 4) {
-  for (const i of lessonsOf(items, stageOf)) { stage.set(i, 1); due.set(i, hours + GAPS[1] / 3600000); }
+let hours = 0, most = 0, moved = true; // nothing new can open until something has moved
+for (; hours < 24 * 1500 && items.some(i => stageOf(i) < KNOWN); hours += 4) {
+  const lessons = moved ? lessonsOf(items, stageOf) : [];
+  for (const i of lessons) { stage.set(i, 1); due.set(i, hours + GAPS[1] / 3600000); }
   let n = 0;
   for (const i of items) if (stage.get(i) && stage.get(i) < 9 && due.get(i) <= hours) { stage.set(i, nextStage(stage.get(i), 0)); due.set(i, hours + (GAPS[stage.get(i)] || 1e9) / 3600000); n++; }
   most = Math.max(most, n);
-  const o = openLevel(items, stageOf); if (opened.length < o) opened.push(Math.round(hours / 24));
+  moved = n + lessons.length > 0;
+  const o = moved ? openLevel(items, stageOf) : 0; if (opened.length < o) opened.push(Math.round(hours / 24));
 }
 if (items.some(i => stageOf(i) < KNOWN)) { bad++; console.log('the course cannot be finished:', items.filter(i => stageOf(i) < KNOWN).slice(0, 10).map(i => i.id)); }
 const count = k => items.filter(i => i.kind === k).length;
