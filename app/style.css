@@ -425,6 +425,35 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .wc-label-inline { color: var(--muted); }
 .wc-usage { color: var(--text); opacity: .85; }
 
+/* ---------- Japanese: tracing kana and kanji (packs/ja/write.js) ---------- */
+.ja-trace { display: flex; justify-content: center; gap: 8px; margin: 8px auto; }
+.stage.ja-on #orb, .stage.ja-on .glyph { display: none; }
+.stage.ja-on .prompt { font-size: 1.25rem; margin-top: 8px; }
+.stage.ja-on .peek { font-style: normal; }
+.ja-cell { width: min(300px, 78vw, 46dvh); aspect-ratio: 1; }
+.ja-trace.pair .ja-cell { width: min(240px, 43vw, 46dvh); }
+.ja-cell:empty { border: 3px dashed var(--border); border-radius: 24px; }
+.ja-help { display: block; margin: 4px auto 0; }
+.ja-above { text-align: center; }
+.ja-big { margin: 4px 0; font-size: 6.5rem; line-height: 1.25; }
+.ja-big.framed { display: inline-block; margin: 8px 0; padding: 4px 10px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+.ja-word { margin: 4px 0; font-size: 2.8rem; line-height: 1.3; }
+.ja-word .mark { color: var(--accent); }
+.ja-word .blank { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; border: 2px dashed var(--accent); border-radius: 8px; }
+.ja-pick { font-size: 2.4rem; line-height: 1.2; }
+.ja-compare { display: flex; justify-content: center; gap: 10px; margin: 8px 0; }
+.ja-compare div { flex: 0 1 130px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-align: center; }
+.ja-compare .on { border-color: var(--accent); }
+.ja-compare svg { display: block; width: 100%; }
+.ja-compare path { fill: var(--text); opacity: .75; }
+.ja-compare circle { fill: var(--accent); }
+.ja-compare text { fill: var(--accent-text); font: 700 80px system-ui, sans-serif; text-anchor: middle; }
+.ja-set { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.ja-set.off { opacity: .55; }
+.ja-set-chars { flex: none; width: 5.6rem; font-size: 1.5rem; line-height: 1.3; }
+.ja-set .small { flex: 1; }
+.ja-set b.small { flex: none; }
+
 /* ---------- Korean: syllable blocks and spelling (packs/ko/spell.js) ---------- */
 .ko-stage #orb { width: 76px !important; height: 76px !important; font-size: .72rem !important; }
 .ko-stage #orb .icon::before { font-size: 1.2rem !important; }

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=76">
+  <link rel="stylesheet" href="app/style.css?v=77">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -141,6 +141,7 @@
         <button role="tab" data-pane="sounds">Sounds</button>
         <button role="tab" data-pane="syllables">Build</button>
         <button role="tab" data-pane="tones">Tones</button>
+        <button role="tab" data-pane="alike">Lookalikes</button>
         <button role="tab" data-pane="read">Read</button>
         <button role="tab" data-pane="progress">Progress</button>
       </nav>
@@ -158,7 +159,7 @@
           <button id="startLettersNew">New letters only</button>
         </div>
         <p id="lettersEstimate" class="muted small center"></p>
-        <p class="muted small" data-if="ja">Hiragana first, then katakana, then kanji. Each character pops up big on screen while you hear how it is read, with a word that uses it; a kanji also gives its meaning, and its readings are listed under it (on readings in katakana, kun readings in hiragana). Two cards each: <i>How is it read?</i> for reading, <i>Which one is this?</i> for writing (picture it, or trace it in the air). Turn on <b>Auto</b> to listen hands-free. The words that use each kanji group are in <b>Words</b> under the same name; once you know a phrase by ear, <b>Read</b> shows it in Japanese to read aloud.</p>
+        <p class="muted small" data-if="ja">Hiragana first, then katakana, then kanji. You <b>trace</b> each new kana, then trace it with a fainter guide. Later you pick its sound at a glance, and write it from memory. A new <b>kanji</b> is traced part by part, then whole; its reviews are always inside a word, because the reading changes from word to word: pick how the word is read, or write the kanji that is missing from it. If you miss, you go back to the parts. Turn on <b>Auto</b> for hands-free listening cards instead. The words that use each kanji group are in <b>Words</b> under the same name; <b>Read</b> shows phrases you know by ear in Japanese to read aloud.</p>
         <p class="card small" data-if="ko"><b>New to Hangul?</b> <a href="hangul/">Hangul through words</a> teaches the alphabet in twelve short lessons, a few letters at a time, each read straight away in common Korean words. The letters here follow the same order.</p>
         <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
         <p class="muted small" data-if="zh">You learn a character by writing it: trace each part, then the whole of it, then once more on a fainter guide. After that it has two cards. <i>Writing:</i> hear it and write it from memory; if you miss, you go back to its parts. <i>Reading:</i> see it and pick its pinyin and tone. The app marks both. Turn on <b>Auto</b> for the listening version, with nothing to write. Once you know a phrase by ear, <b>Read</b> shows it in characters to read aloud.</p>
@@ -240,6 +241,16 @@
         <div id="toneDetail" class="card tone-detail" hidden></div>
         <h2 class="card-title section-title">One change in the spelling, a different tone</h2>
         <div id="toneSets"></div>
+      </div>
+      <!-- Lookalikes: kana that are easy to mix up (packs/ja/write.js) -->
+      <div class="pane" data-pane="alike" role="tabpanel" hidden>
+        <p class="eyebrow">Script · kana that are easy to mix up</p>
+        <h1 class="next-title">Lookalikes</h1>
+        <button id="startAlike" class="primary start">▶&nbsp; Start</button>
+        <p id="alikeStats" class="muted small center"></p>
+        <p class="muted small">Hear a sound and pick its kana, see a kana and pick its sound, or write it from memory. After each answer you see the set side by side, with every stroke numbered where it starts: シ and ツ differ mostly in that. The ones you miss come up more often.</p>
+        <h2 class="card-title section-title">All sets</h2>
+        <div id="alikeList"></div>
       </div>
       <!-- Read: phrases already known by ear, in Thai script -->
       <div class="pane" data-pane="read" role="tabpanel" hidden>
@@ -387,7 +398,7 @@
           <p class="small" data-if="zh"><b>Characters</b> teaches writing and reading together. A new character is traced part by part, then whole, twice. Later you write it from memory (three misses on a stroke and the app shows it to you), and pick its pinyin and tone when you see it. Some parts give or hint at the sound; the app says which. <b>Auto</b> swaps the writing for listening cards. <b>Characters › Read</b> shows phrases you already know by ear in characters only: read one aloud and pick its meaning.</p>
           <p class="small" data-if="zh"><b>Listen</b> is practice the app marks for you. <i>Hear the tone</i> and <i>Tricky sounds</i> play one syllable and ask which it was. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="zh"><b>Talk</b> is a Pimsleur-style lesson for each unit, with a conversation between Yunxi and Xiaoxiao: first at natural speed, then each line built up from its end, then said by you before you hear it, then the whole conversation again. About 20–30 minutes, no buttons needed.</p>
-          <p class="small" data-if="ja"><b>Script</b> is the same kind of flashcards for writing: hiragana, then katakana, then kanji. Each character pops up big on screen while you hear how it is read, with a word that uses it. <i>How is it read?</i> trains reading; <i>Which one is this?</i> trains writing. <b>Script › Read</b> shows phrases you already know by ear in Japanese: read one aloud, then pick its meaning.</p>
+          <p class="small" data-if="ja"><b>Script</b> teaches reading and writing by hand: hiragana, then katakana, then kanji. Trace with your finger, a pen or the mouse. New kana are traced twice, then come back as two cards: pick the sound, and write it from memory. Kanji are traced part by part and tested inside words. <b>Script › Lookalikes</b> drills kana that are easy to mix up, such as シ and ツ. <b>Script › Read</b> shows phrases you already know by ear in Japanese: read one aloud, then pick its meaning.</p>
           <p class="small" data-if="ja"><b>Listen</b> is practice the app marks for you. <i>Tricky sounds</i> plays one word and asks which of a pair it was: short or long vowels, the small tsu, small ya, yu, yo, and pitch. <i>New sentences</i> plays a sentence you have never heard, made from words you know, and asks what it means.</p>
           <p class="small" data-if="ja"><b>Talk</b> is a Pimsleur-style lesson for each unit, about 15–20 minutes, no buttons needed: a conversation between Keita and Nanami at natural speed, each line explained and built from its last piece backwards, then your turn to say the lines before you hear them, with lines coming back at growing intervals, and the conversation once more at the end.</p>
           <p class="small" data-if="ko"><b>Letters</b> follows <a href="hangul/">Hangul through words</a>: a few letters at a time, each with a word you can already read. <b>Letters › Read</b> shows phrases you already know by ear in Hangul: read one aloud, then pick its meaning.</p>
@@ -415,6 +426,7 @@
         </div>
         <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Check for updates</button> <span id="updateStatus"></span></p>
         <p class="center small" data-if="th"><a href="lessons/">Reading and writing Thai →</a> &nbsp;·&nbsp; <a href="printables/">Printable worksheets →</a></p>
+        <p class="center small muted" data-if="ja">Stroke shapes from <a href="packs/ja/licenses/STROKES.txt">AnimCJK and Arphic Technology</a></p>
       </div>
     </section>
 
@@ -497,7 +509,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=76"></script>
-  <script src="app/boot.js?v=76"></script>
+  <script src="app/langs.js?v=77"></script>
+  <script src="app/boot.js?v=77"></script>
 </body>
 </html>

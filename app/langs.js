@@ -12,7 +12,7 @@
 //                    tools/generate_pack_audio.py; anything without one is said by the browser's own voice
 //   voices         – the two recorded speakers' names
 //   tabs           – which tabs the pack has content for
-//   letterPanes    – which parts of the Letters tab it uses (all of them when left out)
+//   letterPanes    – which parts of the Letters tab it uses
 //   letterWords    – what the Letters tab's things are called, when they aren't letters (Japanese: characters),
 //                    and `tab`, the tab's name when the plural is too long for it
 //   flags          – switches page elements on and off: <p data-if="gendered">, <p data-unless="gendered">
@@ -83,14 +83,15 @@ window.LANGS = {
     code: 'ja', name: 'Japanese', native: '日本語', glyph: 'あ', speech: 'ja-JP',
     title: 'Learn Japanese',
     tagline: 'Listen. Recall out loud. Repeat. Then read it.',
-    about: 'A full audio course: words, conversations and listening drills, then hiragana, katakana and kanji.',
+    about: 'A full audio course: words, conversations and listening drills, then hiragana, katakana and kanji, traced and written by hand.',
     store: 'learn-ja',
     files: ['packs/ja/course.js', 'packs/ja/units-a1.js', 'packs/ja/units-a2.js', 'packs/ja/sounds.js',
-      'packs/ja/kana.js', 'packs/ja/kanji.js', 'packs/ja/audio-manifest.js'],
+      'packs/ja/kana.js', 'packs/ja/kanji.js', 'packs/ja/parts.js', 'packs/ja/readings.js', 'packs/ja/lookalikes.js',
+      'app/trace.js', 'packs/ja/write.js', 'packs/ja/audio-manifest.js'],
     audio: 'packs/ja/audio/',
     voices: { male: 'Keita', female: 'Nanami' },
     tabs: ['words', 'talk', 'ear', 'letters', 'more'],
-    letterPanes: ['learn', 'read', 'progress'],
+    letterPanes: ['learn', 'alike', 'read', 'progress'],
     letterWords: { one: 'character', many: 'characters', tab: 'Script', sayIt: 'Say how it is read',
       intro: 'This {kind} is read:', ask: 'How is this {kind} read?' },
     flags: ['ja'],

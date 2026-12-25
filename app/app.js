@@ -1073,7 +1073,8 @@
   let ownCards;
   const letterCards = () => (ownCards ??= window.LETTER_CARDS?.({
     S, L, ui, $, h, LETTERS_ALL, PAUSE, stage, showGlyph, hideLyric, ask, clearDrill, pickChoice, markChoices, verdict, waitNext,
-    sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
+    sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, stored: id => store.items[id],
+    setCurrent: (text, folder) => { currentText = text; currentFolder = folder; },
   }) || null);
   const marksItself = it => !!it.letter && !S.handsFree && !!letterCards()?.handles(it);
   const loadLetterCards = async () => { try { await letterCards()?.load?.(); } catch (e) { console.warn(e); } selfMarked = !S.handsFree && LETTERS_ALL.some(marksItself); }; // offline: the plain cards do
@@ -3500,11 +3501,11 @@
 
   // ---------- a pack's own practice ----------
   // A language whose script needs its own kind of practice brings it in a file that sets window.PRACTICE
-  // (Korean: packs/ko/spell.js, Thai: app/thai-practice.js). It gets the tools below and gives back what
+  // (Korean: packs/ko/spell.js, Thai: app/thai-practice.js, Japanese: packs/ja/write.js). It gets the tools below and gives back what
   // the app calls, each optional: render(), to fill in its screens whenever the tabs are drawn, and
   // introLetter() / recallLetter(), which replace a letter's flashcards and return true for the ones they handled.
   const practice = window.PRACTICE ? window.PRACTICE({
-    $, h, S, ui, store, DAY, stage, ask, en, wait, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
+    $, h, S, ui, store, DAY, stage, ask, en, wait, waitNext, tick, checkpoint, silence, voiceFolder, repeatGap, sayHidden,
     commit, tally, tallyOf, need, stored: id => store.items[id], rand, weighted, shuffle,
     pickChoice, markChoices, verdict, drillRound, drillEnd, runDrill,
     LETTERS_ALL, SOUND_SAY, TONES, TONE_LIST, TONE_LABEL, TONE_POOL, toneCase, toneOption, showWordReveal,
