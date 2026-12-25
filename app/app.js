@@ -57,7 +57,8 @@
   const unitIndex = key => UNITS.findIndex(x => x.key === key);
   const A1_KEYS = new Set(['greetings','getting-by','numbers','money','food-shopping','want-have-can','question-words','verbs','airport','transport','getting-around','places','hotel','ordering-food','street-food','clothes','about-you','family','friends','small-talk','reactions','time-feelings','days-times','telling-time','weather','health','massage','beaches','temples','phone','comparing']);
   const levelOf = unit => unit.level || (unit.song ? 'Songs' : A1_KEYS.has(unit.key) ? 'A1' : 'A2');
-  const LEVEL_NAMES = { A1: 'A1 · Beginner', A2: 'A2 · Elementary', Songs: 'Songs' };
+  const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+  const LEVEL_NAMES = { A1: 'A1 · Beginner', A2: 'A2 · Elementary', B1: 'B1 · Intermediate', B2: 'B2 · Upper intermediate', Songs: 'Songs' };
   // v3: lessons used to be keyed by unit number; units now carry a stable key so they can be reordered.
   if (!(store.lessonsV >= 3)) {
     const OLD = ['greetings','getting-by','food-shopping','numbers','money','want-have-can','getting-around','transport','hotel','ordering-food','about-you','time-feelings','health','small-talk','question-words','verbs','days-times','places','street-food','clothes','massage','beaches','temples','phone','friends','reactions','family','telling-time','airport','comparing'];
@@ -549,6 +550,24 @@
   }
   // ---------- word card: meaning and origin of a tapped word ----------
   const ETYMOLOGY = window.ETYMOLOGY || {};
+  // The id a recording has (tools/generate_audio.py): SHA-1 of the text, in hex.
+  function sha1(text) {
+    const m = new TextEncoder().encode(text), n = m.length, w = new Uint32Array(((n + 8 >> 6) + 1) * 16);
+    for (let i = 0; i < n; i++) w[i >> 2] |= m[i] << (24 - (i % 4) * 8);
+    w[n >> 2] |= 0x80 << (24 - (n % 4) * 8);
+    w[w.length - 1] = n * 8;
+    const H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0], rol = (x, k) => (x << k) | (x >>> (32 - k)), x = new Uint32Array(80);
+    for (let o = 0; o < w.length; o += 16) {
+      let [a, b, c, d, e] = H;
+      for (let t = 0; t < 80; t++) {
+        x[t] = t < 16 ? w[o + t] : rol(x[t - 3] ^ x[t - 8] ^ x[t - 14] ^ x[t - 16], 1);
+        const [f, k] = t < 20 ? [(b & c) | (~b & d), 0x5A827999] : t < 40 ? [b ^ c ^ d, 0x6ED9EBA1] : t < 60 ? [(b & c) | (b & d) | (c & d), 0x8F1BBCDC] : [b ^ c ^ d, 0xCA62C1D6];
+        [a, b, c, d, e] = [(rol(a, 5) + f + e + k + x[t]) >>> 0, a, rol(b, 30), c, d];
+      }
+      [a, b, c, d, e].forEach((v, i) => { H[i] = (H[i] + v) >>> 0; });
+    }
+    return H.map(v => v.toString(16).padStart(8, '0')).join('');
+  }
   const LEXICON = window.LEXICON || {}; // every spoken word: { en, match, note } (app/lexicon.js)
   // Meanings of single words, from the course (both polite forms) and the songs.
   const MEANING = new Map();
@@ -1615,7 +1634,9 @@
       b.onkeydown = e => { // arrow keys move between tabs
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (!d) return;
-        const nb = btns[(k + d + btns.length) % btns.length];
+        let n = k;
+        do n = (n + d + btns.length) % btns.length; while (n !== k && (btns[n].hidden || 'off' in btns[n].dataset));
+        const nb = btns[n];
         nb.click(); nb.focus();
       };
     });
@@ -1748,9 +1769,9 @@
     renderChip();
     syncSettings();
   }
-  // Talk lessons in two tabs, A1 and A2; the tab shows the level, so no headings in the lists.
+  // Talk lessons in one tab per level (a level with no lessons has no tab); the tab shows the level, so no headings in the lists.
   function renderLessons() {
-    const lists = { A1: $('lessonListA1'), A2: $('lessonListA2') };
+    const lists = Object.fromEntries(LEVELS.map(l => [l, $('lessonList' + l)]));
     Object.values(lists).forEach(l => { l.innerHTML = ''; });
     // Open on the level of the next lesson until a tab is picked by hand.
     const t = nextTalk();
@@ -1777,7 +1798,7 @@
       row.append(text, b);
       list.appendChild(row);
     });
-    for (const l of Object.values(lists)) if (!l.children.length) l.innerHTML = '<p class="muted small">No lessons here yet.</p>';
+    for (const l of LEVELS) $('talk').querySelector(`.seg [data-pane="${l}"]`).hidden = !lists[l].children.length;
   }
 
   // ---------- Song: learn lyrics line by line ----------
@@ -2787,7 +2808,8 @@
   // new sentences (Listen), and reading (Letters › Tones and Letters › Read). Scores are kept with the
   // rest of the progress as items named "D:…" (reps = answers, lapses = wrong ones) so they sync like
   // everything else; reading cards are items named "T:<phrase id>" on the usual review schedule.
-  const SENTENCE_SETS = window.SENTENCES || [];
+  const SENTENCE_SETS = window.SENTENCES || [], TEXTS = window.TEXTS || [];
+  for (const f of [false, true]) for (const t of TEXTS) for (const [th, rom] of t.lines) addLine(fillAs(th, false, f), fillAs(rom, true, f));
   for (const f of [false, true]) for (const set of SENTENCE_SETS) for (const [th, rom] of set.items) addLine(fillAs(th, false, f), fillAs(rom, true, f));
   const tallyOf = key => { const p = store.items['D:' + key]; return p ? { n: p.reps, ok: p.reps - p.lapses } : { n: 0, ok: 0 }; };
   function tally(key, ok) {
@@ -3115,9 +3137,13 @@
     const items = ALL.filter(i => i.unit === u);
     return items.filter(i => store.items[i.id]).length >= items.length * 0.8;
   };
-  const sentenceKey = th => 's:' + AUDIO[fillAs(th, false, false)];
+  // Scores are kept under the id of the sentence's recording, which is worked out here for one that has
+  // no recording yet, so they stay when it gets one. Until then the device's own voice says it.
+  const idCache = new Map();
+  const audioId = text => AUDIO[text] || idCache.get(text) || (idCache.set(text, sha1(text).slice(0, 10)), idCache.get(text));
+  const sentenceKey = th => 's:' + audioId(fillAs(th, false, false));
   const openSentences = () => SENTENCE_SETS.filter(set => unitLearned(set.unit))
-    .flatMap(set => set.items.filter(([th]) => AUDIO[fillAs(th, false, false)]).map(([th, rom, en]) => ({ th, rom, en, set })));
+    .flatMap(set => set.items.map(([th, rom, en]) => ({ th, rom, en, set })));
   function startSentences() {
     const open = openSentences();
     if (open.length < 4) return alert('New sentences open up as you finish units in Words. Learn the first unit, then come back.');
@@ -3149,6 +3175,96 @@
       });
       await drillEnd(right, trials.length);
     });
+  }
+
+  // Letters › Read › Short texts: a sign, a message or a story to read, then questions the app checks.
+  // window.TEXTS = [{ key, level, title, kind, lines: [[text, romanization, English], …],
+  //                   questions: [[question, right answer, wrong, wrong], …] }]
+  const textKey = (t, k) => `x:${t.key}:${k}`;
+  const textDone = t => t.questions.every((q, k) => tallyOf(textKey(t, k)).ok > 0);
+  const nextText = () => TEXTS.find(t => !textDone(t)) || null;
+  // The text itself, one button per line: tap one to hear it. `full` adds romanization and meaning.
+  function textBox(t, full) {
+    const f = S.gender === 'female', box = h('div', 'text-box' + (full ? ' full' : ''));
+    const play = async (b, th) => {
+      silence(); endPlayback?.();
+      const mine = ++wordRun, folder = f ? 'female' : 'male';
+      box.querySelectorAll('.now').forEach(x => x.classList.remove('now'));
+      b.classList.add('now');
+      try { if (!(await playRecorded(th, folder, undefined, false)) && mine === wordRun) await rawSpeak(th, 'th', S.thaiRate); }
+      finally { b.classList.remove('now'); }
+      return mine === wordRun;
+    };
+    const lines = t.lines.map(([th, rom, en]) => {
+      const text = fillAs(th, false, f), b = h('button', 'text-line');
+      b.append(h('span', 'text-th', text, L.code));
+      if (full) b.append(h('span', 'rom', fillAs(rom, true, f)), h('span', 'en', en));
+      b.title = 'Tap to hear this line';
+      b.onclick = () => play(b, text);
+      box.append(b);
+      return () => play(b, text);
+    });
+    if (full) {
+      const all = h('button', 'link play-all', '▶ Hear all of it');
+      all.onclick = async () => { for (const line of lines) if (!(await line())) return; };
+      box.append(all);
+    }
+    return box;
+  }
+  function startText(t) {
+    return runDrill(t.title, async () => {
+      ui.stageBox.classList.add('reading');
+      try {
+        const show = (full, question) => {
+          ui.reveal.textContent = '';
+          ui.reveal.append(textBox(t, full));
+          if (question) ui.reveal.append(h('p', 'text-question', question));
+          ui.reveal.hidden = false;
+        };
+        const right = await drillRound(t.questions.map((q, k) => ({ q, k })), async ({ q, k }) => {
+          currentText = null;
+          stage('speak', 'Read', '');
+          ask(`${t.kind}. Read it, then answer.`);
+          show(false, q[0]);
+          const options = shuffle(q.slice(1));
+          const got = await pickChoice(options, 'list');
+          const ok = options[got] === q[1];
+          markChoices(options.indexOf(q[1]), got);
+          tally(textKey(t, k), ok);
+          return { ok };
+        }, async (_, res) => { verdict(res.ok, res.ok ? 'Right' : 'Not quite. Look for it in the text'); });
+        await step(async () => {
+          clearDrill();
+          silence();
+          ui.bar.style.width = '100%';
+          ui.count.textContent = '';
+          stage('listen', 'Done!', '');
+          ask(`${right} of ${t.questions.length} right`);
+          show(true);
+          await waitNext('Done');
+        });
+      } finally { ui.stageBox.classList.remove('reading'); }
+    });
+  }
+  function renderTexts() {
+    const box = $('textList');
+    $('textsBox').hidden = !TEXTS.length;
+    box.textContent = '';
+    const next = nextText();
+    for (const level of LEVELS) {
+      const texts = TEXTS.filter(t => t.level === level);
+      if (!texts.length) continue;
+      box.append(h('p', 'level-head', LEVEL_NAMES[level]));
+      for (const t of texts) {
+        const done = textDone(t), row = h('div', `lesson-row level-${level}` + (done ? ' done' : '')), text = h('div', 'lesson-text');
+        text.append(h('b', null, (done ? '✓ ' : '') + t.title), h('span', 'muted small', t.kind));
+        const b = h('button', 'study-next' + (t === next ? ' on' : ''), done ? 'Read again' : 'Read');
+        b.setAttribute('aria-label', `${b.textContent}: ${t.title}`);
+        b.onclick = () => startText(t);
+        row.append(text, b);
+        box.append(row);
+      }
+    }
   }
 
   // Letters › Read: a phrase already known by ear, in Thai script; read it, then pick its meaning.
@@ -3476,6 +3592,7 @@
       : 'Sentences open up unit by unit as you learn the words. Finish a unit in Words to start.';
     const rt = Object.keys(store.items).filter(k => k.startsWith('D:rt:')).map(k => store.items[k]).reduce((a, p) => ({ n: a.n + p.reps, ok: a.ok + p.reps - p.lapses }), { n: 0, ok: 0 });
     $('readToneStats').textContent = rt.n ? `${rt.ok} of ${rt.n} right so far · 15 words a round` : '15 words a round · the app checks your answer';
+    renderTexts();
     const due = readDue().length, fresh = readFresh().length, going = ALL.filter(it => store.items[readId(it.id)]).length;
     $('statReadDue').textContent = Math.min(due, 20);
     $('statReadNew').textContent = fresh;

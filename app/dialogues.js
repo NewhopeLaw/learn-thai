@@ -768,7 +768,7 @@ window.DIALOGUES = {
   'verb-markers': {
     scene: 'A friend calls around lunchtime to make plans.', you: 'the friend being called',
     lines: [
-      { who: 'B', th: 'กินข้าวหรือยัง{Pbq}', rom: 'kin khâao rǔe yang {Pbq}', en: 'Have you eaten yet?' },
+      { who: 'B', th: 'กินข้าวหรือยัง{Pbq}', rom: 'kin khâao rǔue yang {Pbq}', en: 'Have you eaten yet?' },
       { who: 'A', th: 'ยังไม่ได้กิน{P} กำลังทำงานอยู่', rom: 'yang mâi dâi kin {P}, kam-lang tham-ngaan yùu', en: "Not yet. I'm working right now." },
       { who: 'B', th: 'อยากกินอะไร{Pbq}', rom: 'yàak kin a-rai {Pbq}', en: 'What do you want to eat?' },
       { who: 'A', th: 'อยากกินส้มตำ{P}', rom: 'yàak kin sôm-tam {P}', en: 'I want to eat som tam.' },

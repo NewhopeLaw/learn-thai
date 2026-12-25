@@ -1,7 +1,7 @@
 // Service worker: makes the app work offline.
 //   App files: network first (so updates arrive), falling back to the cached copy.
 //   Audio: cache first. The page's "Download for offline" button fills AUDIO_CACHE in bulk.
-const SHELL_CACHE = 'learn-thai-shell-v76';
+const SHELL_CACHE = 'learn-thai-shell-v78';
 const AUDIO_CACHE = 'learn-thai-audio-v1';
 const SHELL = [
   './',
@@ -55,6 +55,12 @@ const SHELL = [
   'app/lexicon.js',
   'app/tones.js',
   'app/drills.js',
+  'app/more.js',
+  'app/more-a1.js',
+  'app/more-a2.js',
+  'app/more-b1.js',
+  'app/more-b2.js',
+  'app/texts.js',
   'app/syllables.js',
   'app/thai-practice.js',
   'app/thai-strokes.js',
