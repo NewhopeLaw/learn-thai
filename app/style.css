@@ -483,6 +483,10 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 .ja-compare path { fill: var(--text); opacity: .75; }
 .ja-compare circle { fill: var(--accent); }
 .ja-compare text { fill: var(--accent-text); font: 700 80px system-ui, sans-serif; text-anchor: middle; }
+/* a part, shown inside a kanji that has it */
+.ja-part { display: block; width: 1.15em; height: 1.15em; margin: 0 auto; }
+.ja-part path { fill: var(--muted); opacity: .3; }
+.ja-part .on { fill: var(--k, var(--accent)); opacity: 1; }
 .ja-set { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
 .ja-set.off { opacity: .55; }
 .ja-set-chars { flex: none; width: 5.6rem; font-size: 1.5rem; line-height: 1.3; }
@@ -754,8 +758,8 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
 
 /* ---------- Thai practice (app/thai-practice.js) ---------- */
 /* Six tabs on the Letters screen: they share a phone's width. */
-html[data-lang="th"] #letters > .seg { gap: clamp(1px, .8vw, 4px); }
-html[data-lang="th"] #letters > .seg button { padding: 6px 2px; font-size: clamp(.66rem, 3.4vw, .95rem); flex: 1 1 auto; }
+html:is([data-lang="th"], [data-lang="ja"]) #letters > .seg { gap: clamp(1px, .8vw, 4px); }
+html:is([data-lang="th"], [data-lang="ja"]) #letters > .seg button { padding: 6px 2px; font-size: clamp(.66rem, 3.4vw, .95rem); flex: 1 1 auto; }
 .choice .cls-mid, .class-line .cls-mid, .glyph .char.cls-mid { color: var(--listen); }
 .choice .cls-high, .class-line .cls-high, .glyph .char.cls-high { color: var(--grade); }
 .choice .cls-low, .class-line .cls-low, .glyph .char.cls-low { color: var(--speak); }

@@ -230,6 +230,49 @@
     };
   };
 
+  // ---------- Script › Levels: what packs/ja/levels.js leaves to this file ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgOf = (c, label) => {
+    const svg = document.createElementNS(NS, 'svg'), g = document.createElementNS(NS, 'g');
+    svg.setAttribute('viewBox', '0 0 1024 1024');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', label);
+    g.setAttribute('transform', 'translate(0 900) scale(1 -1)');
+    for (const d of STROKES[c].strokes) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); g.append(p); }
+    svg.append(g);
+    return svg;
+  };
+  if (window.LEVELS) {
+    // A part is shown inside a kanji that has it, with its strokes in colour: most parts are not characters
+    // of their own, and phones have no letter for them.
+    LEVELS.draw = async (item, el) => {
+      if (!item.from) { el.textContent = item.th; return; }
+      await load();
+      const svg = svgOf(item.from.th, `The coloured part of ${item.from.th}`);
+      svg.setAttribute('class', 'ja-part');
+      item.from.strokes.forEach(i => svg.querySelectorAll('path')[i].setAttribute('class', 'on'));
+      el.replaceChildren(svg);
+    };
+    // A new kanji is traced once: its parts, then the whole. A pause starts again at the part it was in.
+    let at = { id: null, k: 0 };
+    LEVELS.trace = async (item, api) => {
+      await load().catch(() => {});
+      if (!window.TRACE || !has(item)) return; // offline: no tracing this time
+      if (at.id !== item.id) at = { id: item.id, k: 0 };
+      const { ui, ask, stage, showGlyph } = api, trace = tracer(api), parts = PARTS[item.th] || [];
+      showGlyph(null);
+      stage('write', '', '', '');
+      try {
+        for (; at.k <= parts.length; at.k++) {
+          const p = parts[at.k];
+          ask(p ? `Part ${at.k + 1} of ${parts.length}: ${p.name}` : `${item.en[0]}: ${parts.length ? 'now the whole kanji' : 'trace it'}`);
+          await trace(item.th, { guide: 'full', demo: true, ...(p && { only: p.strokes, done: parts.slice(0, at.k).flatMap(x => x.strokes) }) });
+        }
+        at = { id: null, k: 0 };
+      } finally { ui.stageBox.classList.remove('ja-on'); }
+    };
+  }
+
   // ---------- Script › Lookalikes ----------
   const ROUND = 16;
   window.PRACTICE = api => {
@@ -240,16 +283,8 @@
     const open = () => ALIKE.sets.map(s => ({ ...s, chars: s.chars.filter(known) })).filter(s => s.chars.length > 1);
 
     // The set side by side, each stroke numbered where it starts: that is what tells シ from ツ.
-    const NS = 'http://www.w3.org/2000/svg';
     function numbered(c) {
-      const d = STROKES[c], svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 1024 1024');
-      svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', c);
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', 'translate(0 900) scale(1 -1)');
-      for (const p of d.strokes) { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', p); g.append(e); }
-      svg.append(g);
+      const d = STROKES[c], svg = svgOf(c, c);
       d.medians.forEach((m, i) => {
         const dot = document.createElementNS(NS, 'circle'), t = document.createElementNS(NS, 'text');
         dot.setAttribute('cx', m[0][0]); dot.setAttribute('cy', 900 - m[0][1]); dot.setAttribute('r', 58);
@@ -313,7 +348,9 @@
       });
     }
 
+    const levels = window.LEVELS_PANE?.(api);
     function render() {
+      levels?.render();
       const list = $('alikeList');
       if (!list) return;
       const sets = open();

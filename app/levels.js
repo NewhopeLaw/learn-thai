@@ -16,6 +16,7 @@
 //               Without it a typed answer is compared after normalize(). input() may tidy the box while
 //               typing; keys: [{ label, title, press(el) }] are buttons under it
 //   names     { part, char, word } what to call them: 'part', 'character', 'word'
+//   plurals   { part, char, word } optional, for a name that takes no s: { char: 'kanji' }
 //   loadStrokes()   optional: fetches window.STROKES, so that new characters are traced (app/trace.js)
 //   draw(item, el)      optional: draws the item into el, for parts that no font has; may be async. Used for
 //               the big glyph, and for the small ones that have no th. Without it th is shown as text
@@ -75,6 +76,7 @@
     if (!LV?.items.length) return { render() {} };
     const { $, h, ui, store, save, dayKey, step, stage, ask, tick, wait, checkpoint, shuffle, pickChoice, verdict, waitNext, clearDrill, runDrill, showGlyph, sayHidden, hear, voiceFolder, setCurrent } = api;
     const { items, reading } = LV, names = { part: 'part', char: 'character', word: 'word', ...(LV.names || {}) };
+    const many = kind => LV.plurals?.[kind] || names[kind] + 's';
     const byId = new Map(items.map(i => [i.id, i])), LAST = Math.max(...items.map(i => i.level));
     const rec = i => store.items['V:' + i.id];
     const stageOf = i => rec(i)?.stage || 0;
@@ -286,14 +288,14 @@
       const total = kind => items.filter(i => i.kind === kind && stageOf(i) >= KNOWN).length;
       const stat = (n, label) => { const d = h('div'); d.append(h('b', null, String(n)), h('span', null, label)); return d; };
       const stats = h('div', 'stats');
-      stats.append(stat(due, 'reviews due'), stat(fresh, 'lessons ready'), stat(total('char'), `${names.char}s known`));
+      stats.append(stat(due, 'reviews due'), stat(fresh, 'lessons ready'), stat(total('char'), `${many('char')} known`));
       const row = h('div', 'row split');
       const bR = h('button', due ? 'primary' : '', due ? `Review · ${due}` : 'No reviews due'), bL = h('button', due || !fresh ? '' : 'primary', fresh ? `Learn · ${Math.min(BATCH, fresh)} new` : 'No lessons ready');
       bR.id = 'levelsReview'; bL.id = 'levelsLearn';
       bR.disabled = !due; bL.disabled = !fresh; bR.onclick = reviews; bL.onclick = lessons;
       row.append(bR, bL);
       const meter = h('div', 'progress'), fill = h('div'); fill.style.width = `${chars.length ? Math.min(100, (known / need) * 100) : 0}%`; meter.append(fill); meter.setAttribute('aria-hidden', 'true');
-      const note = h('p', 'muted small center', (open < LAST ? `${known} of the ${need} ${names.char}s needed to open level ${open + 1}` : `${known} of ${chars.length} ${names.char}s known`)
+      const note = h('p', 'muted small center', (open < LAST ? `${known} of the ${need} ${many('char')} needed to open level ${open + 1}` : `${known} of ${chars.length} ${many('char')} known`)
         + (!due && isFinite(next) ? ` · next review in ${when(next - Date.now())}` : ''));
       const list = h('div', 'lv-list');
       for (let n = 1; n <= LAST; n++) {
@@ -310,7 +312,7 @@
             b.title = STAGE_NAMES[stageOf(i)]; b.onclick = () => card(i);
             grid.append(b);
           }
-          det.append(h('p', 'muted small', cap(names[kind]) + 's'), grid);
+          det.append(h('p', 'muted small', cap(many(kind))), grid);
         } };
         det.ontoggle = () => { det.open ? opened.add(n) : opened.delete(n); fillIn(); };
         sum.append(h('span', 'unit-name', `Level ${n}${LV.titles?.[n - 1] ? ' · ' + LV.titles[n - 1] : ''}${n > open ? ' 🔒' : ''}`), h('span', 'muted small', `${mine.filter(i => stageOf(i) >= KNOWN).length} / ${mine.length}`));
