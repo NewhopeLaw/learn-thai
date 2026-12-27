@@ -1,7 +1,7 @@
 // Service worker: makes the app work offline.
 //   App files: network first (so updates arrive), falling back to the cached copy.
 //   Audio: cache first. The page's "Download for offline" button fills AUDIO_CACHE in bulk.
-const SHELL_CACHE = 'learn-thai-shell-v92';
+const SHELL_CACHE = 'learn-thai-shell-v93';
 const AUDIO_CACHE = 'learn-thai-audio-v1';
 const SHELL = [
   './',
@@ -118,6 +118,18 @@ function fromNetwork(req, ms) {
   });
 }
 
+// Players ask for a recording in pieces (iPhones insist on it), so a saved copy is served in pieces too.
+async function piece(req, res) {
+  const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m) return res;
+  const all = await res.arrayBuffer(), from = +m[1], to = Math.min(m[2] ? +m[2] : Infinity, all.byteLength - 1);
+  if (from > to) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${all.byteLength}` } });
+  return new Response(all.slice(from, to + 1), {
+    status: 206,
+    headers: { 'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg', 'Content-Length': String(to - from + 1), 'Content-Range': `bytes ${from}-${to}/${all.byteLength}`, 'Accept-Ranges': 'bytes' },
+  });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -129,7 +141,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       caches.open(AUDIO_CACHE).then(async c => {
         const hit = await c.match(url.href);
-        if (hit) return hit;
+        if (hit) return piece(req, hit);
         const r = await fetch(req);
         if (r.status === 200) c.put(url.href, r.clone());
         return r;
@@ -148,7 +160,7 @@ self.addEventListener('fetch', e => {
         return r;
       })
       .catch(async () =>
-        (await caches.match(req, { ignoreSearch: true })) ||
+        (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true })) ||
         (req.mode === 'navigate' ? caches.match('./') : Response.error())
       )
   );

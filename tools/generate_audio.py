@@ -60,7 +60,7 @@ def word_timing(text, bounds):
         if at >= 0:
             end = cursor = at + len(word)
         start = round(b['offset'] / 10000)  # edge-tts times are in 100 ns ticks
-        out += [start, start + round(b['duration'] / 10000), end, syllables(word)]
+        out += [start, start + (round(b['duration'] / 10000) if b['duration'] < 3e8 else 350), end, syllables(word)]
     return out
 
 
