@@ -40,6 +40,7 @@
   window.LETTER_CARDS = api => {
     const { ui, $, h, PAUSE, stage, showGlyph, hideLyric, ask, clearDrill, pickChoice, markChoices, verdict, waitNext, sayHidden, en, wait, tick, checkpoint, silence, voiceFolder, shuffle, setCurrent, LETTERS_ALL } = api;
     const strokesOf = it => window.STROKES?.[it.th];
+    const missNote = window.TRACE.missNote;
     const whole = d => d.medians.map((_, i) => i);
 
     // The pad stands where the big character does.
@@ -71,7 +72,7 @@
       ui.choices.hidden = true;
       showGlyph(opt.guide === 'none' ? '?' : it.th); // what is there while paused, when the pad is away
       ui.stageBox.classList.add('writing');
-      pad = window.TRACE.mount(place, { strokes: d.strokes, medians: d.medians, ...opt, onDone: r => { res = r; } });
+      pad = window.TRACE.mount(place, { strokes: d.strokes, medians: d.medians, ...opt, ...missNote(ui, opt.hintAfter || 2), onDone: r => { ui.feedback.textContent = ''; res = r; } });
       const row = h('div', 'choices pair');
       const watch = h('button', 'choice', demo ? 'Watch again' : 'Show me the next stroke');
       watch.onclick = () => (demo ? pad?.demo() : pad?.hint());

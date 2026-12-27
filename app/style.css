@@ -5,6 +5,8 @@
   --text: #1f1a17;
   --muted: #6b625b;
   --border: #e6ded4;
+  --btn-border: #928272; /* 3:1 on the page, so a button's edge can be seen */
+  --seg-on: #96361f;
   --accent: #b5452b;
   --accent-text: #ffffff;
   --accent-soft: #f6e3dc;
@@ -25,6 +27,8 @@
     --text: #f1ebe4;
     --muted: #a99f96;
     --border: #3a332e;
+    --btn-border: #7a6d63;
+    --seg-on: #f08a69;
     --accent: #e0714f;
     --accent-text: #1a0f0b;
     --accent-soft: #3d2620;
@@ -78,7 +82,7 @@ button {
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--btn-border);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -110,7 +114,7 @@ input[type=text], input[type=search], input[type=password], select {
 .field input[type=text] { display: block; width: 100%; margin-top: 6px; }
 .row input[type=password] { flex: 1; min-width: 0; }
 .check { display: flex; gap: 10px; align-items: center; margin: 12px 0; }
-.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.check input { flex: none;  width: 18px; height: 18px; accent-color: var(--accent); }
 .warn { background: var(--warn-bg); color: var(--warn-text); padding: 10px 12px; border-radius: 10px; }
 
 /* ---------- setup ---------- */
@@ -158,7 +162,7 @@ input[type=text], input[type=search], input[type=password], select {
 #vocabList summary::before { content: "▸"; color: var(--muted); width: 12px; }
 #vocabList details[open] summary::before { content: "▾"; }
 #vocabList summary .unit-name { flex: 1; }
-.study-next { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; font-weight: 500; border-radius: 999px; }
+.study-next { min-height: 44px; padding: 4px 10px; font-size: 0.8rem; font-weight: 500; border-radius: 999px; }
 .study-next.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .vocab-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
 .vocab-row .play { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; flex: none; }
@@ -220,7 +224,26 @@ button.icon.wide { font-size: 0.85rem; white-space: nowrap; }
 .vocab-follow .lyric-rom { font-size: .95rem; }
 #vocabList .vocab-text:has(.vocab-follow:not([hidden])) > .vocab-rom, .song .vocab-text:has(.vocab-follow:not([hidden])) > .vocab-rom { display: none; } /* the follow-along repeats it */
 .feedback { text-align: center; min-height: 1.5em; margin: 2px 0; font-weight: 600; }
-.links { display: flex; gap: 16px; align-items: center; justify-content: center; color: var(--muted); margin: 4px 0; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: center; color: var(--muted); margin: 4px 0; }
+.links button.link { min-height: 44px; padding: 4px 8px; }
+.links button[hidden] { display: none; }
+.phone-only { display: none; }
+@media (max-width: 700px) and (pointer: coarse) { .links .phone-only { display: inline-flex; } } /* the ⏸ at the top is a stretch for a thumb */
+/* Key hints on the buttons, once the learner uses the keyboard in a session. */
+button kbd { display: none; margin-left: 6px; font-size: .7em; color: var(--muted); vertical-align: middle; }
+body.keyboard #session button kbd { display: inline-block; }
+button.primary kbd { color: inherit; border-color: currentColor; opacity: .8; }
+.key-sheet { position: fixed; z-index: 30; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 32px)); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.key-sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }
+.key-sheet dt { font: .85rem ui-monospace, monospace; font-weight: 600; }
+.key-sheet dd { margin: 0; }
+/* The drill's Next stays in one place at the bottom, under the thumb, whatever the question above it. */
+#session .next-btn, #session .bottom-btn {
+  position: fixed; z-index: 6; left: 0; right: 0; margin-inline: auto;
+  bottom: calc(10px + env(safe-area-inset-bottom)); width: min(528px, calc(100% - 32px)); min-height: 56px;
+  box-shadow: 0 -8px 16px var(--bg);
+}
+#session .stage:has(.next-btn, .bottom-btn) { padding-bottom: 76px; }
 .bottombar {
   position: sticky; bottom: 0;
   display: grid; gap: 8px;
@@ -290,7 +313,7 @@ body:is([data-level="A2"], [data-level="B1"], [data-level="B2"]) { background: v
 body:is([data-level="A2"], [data-level="B1"], [data-level="B2"]) .bottombar { background: var(--bg-a2); }
 
 
-button.link.who { color: inherit; font-size: inherit; text-decoration: none; border-bottom: 1px dashed var(--muted); padding: 0; }
+button.link.who { color: inherit; font-size: inherit; text-decoration: none; border-bottom: 1px dashed var(--muted); padding: 0; min-height: 32px; }
 button.link.who::after { content: ' ▾'; color: var(--muted); }
 
 .my-link { font-size: 1.05rem; word-break: break-all; margin: 8px 0 0; }
@@ -428,12 +451,12 @@ button.link.who::after { content: ' ▾'; color: var(--muted); }
   background: var(--bg);
 }
 .seg button {
-  flex: 1; min-height: 40px; padding: 6px 10px;
+  flex: 1; min-height: 44px; padding: 6px 10px;
   border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface); color: var(--muted);
   font-weight: 600; font-size: .95rem; white-space: nowrap;
 }
-.seg button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.seg button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--seg-on); }
 .seg button:active { transform: none; }
 .seg button[hidden] { display: none; }
 @media (max-width: 640px) { .seg-more { display: none; } } /* four levels side by side on a phone */
@@ -835,3 +858,23 @@ html:is([data-lang="th"], [data-lang="ja"]) #letters > .seg button { padding: 6p
 .read-text .blank { color: var(--accent); }
 .cloze-w { font-size: 1.3rem; line-height: 1.4; overflow-wrap: anywhere; }
 .choices.words.long { grid-template-columns: 1fr 1fr; }
+
+/* The end-of-session summary, at the top of the tab the session started from. */
+.summary { border: 2px solid var(--ok); margin-bottom: 12px; }
+.summary .card-title { color: var(--ok); }
+.summary .stats { margin: 8px 0; grid-template-columns: repeat(4, 1fr); }
+.summary button { width: 100%; }
+
+/* Chinese, Japanese and Korean text in fonts made for it: the Thai font stacks above have no CJK letters,
+   and the right font keeps the regional forms (直, 骨) as that language writes them. */
+html[data-lang="ja"] *:lang(ja) { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; }
+html[data-lang="zh"] *:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+html[data-lang="ko"] *:lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; }
+
+/* A new version: offered, never forced while the learner is reading. */
+.update-banner { position: fixed; z-index: 20; left: 0; right: 0; margin-inline: auto; width: min(528px, calc(100% - 32px));
+  bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--btn-border); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.update-banner span { flex: 1 1 180px; }
+button.wide-btn:disabled { opacity: .7; cursor: default; background: var(--surface-2); border-color: var(--btn-border); color: var(--muted); font-weight: 500; }
+input[type=range] { min-height: 32px; } /* a slider's thumb is easier to catch with room around it */

@@ -33,12 +33,14 @@
   const L = window.LANG = LANGS[code];
   document.documentElement.dataset.lang = code;
   document.title = L.title;
+  // Each language installs as its own app, under its own name.
+  if (code !== 'th') document.querySelector('link[rel=manifest]')?.setAttribute('href', `manifest-${code}.webmanifest`);
   const flags = new Set(L.flags);
   // Switched off, not removed: the app still finds the controls inside by id.
   document.querySelectorAll('[data-if]').forEach(el => { if (!flags.has(el.dataset.if)) el.dataset.off = ''; });
   document.querySelectorAll('[data-unless]').forEach(el => { if (flags.has(el.dataset.unless)) el.dataset.off = ''; });
   document.querySelectorAll('[data-text]').forEach(el => { if (L[el.dataset.text] != null) el.textContent = L[el.dataset.text]; });
-  document.querySelectorAll('[lang="th"]').forEach(el => { el.lang = code; });
+  document.querySelectorAll('[lang="th"]').forEach(el => { el.lang = code === 'zh' ? 'zh-Hans' : code; });
   // Scripts added this way run in the order they are added.
   for (const src of [...L.files, 'app/app.js']) {
     const s = document.createElement('script');

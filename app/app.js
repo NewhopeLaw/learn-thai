@@ -13,6 +13,7 @@
   // The version this copy is (the ?v= the page loaded it with); version.json on the server says the newest.
   const APP_V = +(new URL(document.currentScript?.src || location.href).searchParams.get('v') || 0);
   const L = window.LANG;
+  const TL = L.code === 'zh' ? 'zh-Hans' : L.code; // the lang tag for text in the language being learned
   const flag = f => L.flags.includes(f);
 
   const ALL = window.COURSE.units.flatMap((u, unit) => u.items.map(it => ({ ...it, unit })));
@@ -307,7 +308,7 @@
       box = document.createElement('span');
       box.className = 'vocab-follow follow';
       box.hidden = true;
-      const th = document.createElement('span'); th.className = 'lyric-th'; th.lang = 'th';
+      const th = document.createElement('span'); th.className = 'lyric-th'; th.lang = TL;
       const rom = document.createElement('span'); rom.className = 'lyric-rom';
       box.append(th, rom);
       (row.querySelector('.vocab-text') || row).appendChild(box);
@@ -601,7 +602,7 @@
       const e = document.createElement(tag);
       if (cls) e.className = cls;
       if (text != null) e.textContent = text;
-      if (lang) e.lang = lang;
+      if (lang) e.lang = lang === 'th' ? TL : lang; // 'th' stands for the language being learned
       return e;
     };
     const say = (th, btn) => {
@@ -765,6 +766,20 @@
       .map(([id]) => id);
   }
   const unseen = () => ALL.filter(i => !store.items[i.id]);
+  // What comes due later: by the end of tomorrow, and in the next seven days (counting from now).
+  function forecast(letters = false) {
+    const now = Date.now(), end = new Date(); end.setHours(24, 0, 0, 0);
+    let tomorrow = 0, week = 0;
+    for (const [id, s] of Object.entries(store.items)) {
+      const it = cardOf(id).it;
+      if (!it || !!it.letter !== letters || s.due <= now) continue;
+      if (s.due <= end.getTime() + DAY) tomorrow++;
+      if (s.due <= now + 7 * DAY) week++;
+    }
+    return !tomorrow && !week ? '' : `Coming up: ${tomorrow} by tomorrow night · ${week} this week`;
+  }
+  const SESSION_REVIEWS = 30; // a session takes the most overdue 30; the rest wait for the next one
+  const reviewLabel = n => !n ? 'No reviews due' : n > SESSION_REVIEWS ? `Review only · ${SESSION_REVIEWS} of ${n} cards` : `Review only · ${n} cards`;
   function commit(id, first, wasReview) {
     const prev = store.items[id] || { ease: 2.5, interval: 0, reps: 0, lapses: 0 };
     let { ease, interval, lapses } = prev;
@@ -1199,7 +1214,7 @@
   // Letters: due cards (both directions), then the next group's new letters.
   async function startLetters(mode = 'both') {
     if (!synth) return alert('This browser has no speech support. Try Chrome or Edge.');
-    const due = dueIds(true).slice(0, 30);
+    const due = dueIds(true).slice(0, SESSION_REVIEWS);
     const group = nextLetterGroup();
     const doReview = mode !== 'new' && due.length > 0;
     const doNew = mode !== 'review' && group != null;
@@ -1268,7 +1283,7 @@
         row.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetterCard(it); } };
         const glyph = document.createElement('span');
         glyph.className = 'letter-glyph' + (it.cls ? ` cls-${it.cls}` : '');
-        glyph.lang = 'th';
+        glyph.lang = TL;
         glyph.textContent = it.th;
         const text = document.createElement('span');
         text.className = 'vocab-text';
@@ -1307,7 +1322,7 @@
     ex.hidden = !it.example;
     if (it.example) {
       const th = document.createElement('span');
-      th.className = 'thai'; th.lang = 'th';
+      th.className = 'thai'; th.lang = TL;
       th.textContent = it.example.th;
       const r = document.createElement('span');
       r.textContent = it.example.rom;
@@ -1510,8 +1525,10 @@
     phase('Lesson complete', 100);
   }
 
+  let sessionStart = null; // for the summary at the end
   function beginSession(letters = false, drill = false) {
     inSession = true;
+    sessionStart = { t: Date.now(), done: store.log[dayKey()] || 0, items: Object.keys(store.items).length, letters, drill };
     run = { stopped: false, paused: false };
     hideLyric(); reveal = false;
     // Unlock audio playback on phones while we're still inside the tap.
@@ -1533,7 +1550,7 @@
   // Words: due cards (both directions), then the next unit's new words.
   async function startWords(mode = 'both') {
     if (!synth) return alert('This browser has no speech support. Try Chrome or Edge.');
-    const due = dueIds().slice(0, 30);
+    const due = dueIds().slice(0, SESSION_REVIEWS);
     const unit = nextWordsUnit();
     const doReview = mode !== 'new' && due.length > 0;
     const doNew = mode !== 'review' && unit != null;
@@ -1598,7 +1615,36 @@
     $('sessionWordsBox').open = false;
     showGlyph(null);
     show('home');
+    showSummary();
     pushNow();
+  }
+  // After Words, Letters, Talk or Song: what the session did, and what comes next. Drills show their own score.
+  function showSummary() {
+    const st = sessionStart; sessionStart = null;
+    $('sessionSummary')?.remove();
+    if (!st || st.drill) return;
+    const done = (store.log[dayKey()] || 0) - st.done;
+    if (done <= 0) return;
+    // Progress worth keeping: ask the browser not to clear this site's storage (Safari can, after 7 days unused).
+    navigator.storage?.persisted?.().then(p => p || navigator.storage.persist()).catch(() => {});
+    const min = Math.max(1, Math.round((Date.now() - st.t) / 60000)), learned = Object.keys(store.items).length - st.items;
+    const due = dueIds(st.letters).length, n = streak();
+    const box = h('div', 'summary card');
+    box.id = 'sessionSummary';
+    box.setAttribute('role', 'status');
+    box.append(h('h2', 'card-title', 'Session done'));
+    const facts = h('div', 'stats');
+    for (const [v, k] of [[min, min === 1 ? 'minute' : 'minutes'], [done, done === 1 ? 'card' : 'cards'], [learned, 'new'], [n, n === 1 ? 'day streak' : 'day streak']]) {
+      const d = h('div'); d.append(h('b', null, String(v)), h('span', null, k)); facts.append(d);
+    }
+    const next = (st.letters ? $('lettersNext') : $('nextUp')).textContent;
+    box.append(facts, h('p', 'muted small', (due ? `${due} reviews due now. ` : 'No reviews due now. ') + (next ? `Next up: ${next}.` : '') + (forecast(st.letters) ? ' ' + forecast(st.letters) + '.' : '')));
+    const ok = h('button', 'primary', 'OK');
+    ok.onclick = () => box.remove();
+    box.append(ok);
+    document.querySelector('.view:not([hidden])')?.prepend(box);
+    ok.focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start' });
   }
 
   function stopSession() { if (run) { run.stopped = true; silence(); try { recognizer?.abort(); } catch {} } }
@@ -1609,6 +1655,7 @@
     else hideWordCard();
     ui.pause.textContent = run.paused ? '▶' : '⏸';
     ui.pause.setAttribute('aria-label', run.paused ? 'Resume' : 'Pause');
+    $('pauseLink').textContent = run.paused ? '▶ Resume' : '⏸ Pause';
   }
 
   // ---------- UI ----------
@@ -1690,6 +1737,7 @@
     if (TABS.includes(view)) renderHome();
     ui.pause.textContent = '⏸';
     ui.pause.setAttribute('aria-label', 'Pause');
+    $('pauseLink').textContent = '⏸ Pause';
     toHash();
     window.scrollTo(0, 0);
   }
@@ -1743,8 +1791,8 @@
     const nUnits = window.COURSE.units.length;
     // Words
     $('statLearned').textContent = Object.keys(store.items).filter(k => !k.includes('~') && BY_ID[k] && !BY_ID[k].letter).length;
-    const due = Math.min(dueIds().length, 30);
-    $('statDue').textContent = due;
+    const allDue = dueIds().length, due = Math.min(allDue, SESSION_REVIEWS);
+    $('statDue').textContent = allDue;
     $('statStreak').textContent = streak();
     const unit = nextWordsUnit();
     const fresh = unit != null ? ALL.filter(i => i.unit === unit && !store.items[i.id]).length : 0;
@@ -1753,11 +1801,12 @@
       : UNITS[unit].title.startsWith(levelOf(UNITS[unit])) ? UNITS[unit].title : `${levelOf(UNITS[unit])} · ${UNITS[unit].title}`; // a title may already say its level
     const reviewMin = Math.round(due * 0.4), newMin = Math.round(fresh * 1.1);
     $('start').textContent = due && fresh ? '▶  Start: review + new words' : due ? '▶  Start review' : fresh ? '▶  Learn new words' : '▶  Start';
-    $('startReview').textContent = due ? `Review only · ${due} cards` : 'No reviews due';
+    $('startReview').textContent = reviewLabel(allDue);
     $('startNew').textContent = fresh ? `New words only · ${fresh}` : 'No new words';
     $('estimate').textContent = due || fresh
       ? `About ${Math.max(1, reviewMin + newMin)} min` + (due ? ` · review ${reviewMin} min` : '') + (fresh ? ` · new words ${newMin} min` : '')
       : 'All done for today. Come back tomorrow.';
+    $('forecast').textContent = (allDue > SESSION_REVIEWS ? `This session takes the ${SESSION_REVIEWS} most overdue. ` : '') + forecast();
     // Talk
     const t = nextTalk();
     const doneTalk = Object.keys(store.lessons).filter(k => DIALOGUES[k]).length;
@@ -1767,17 +1816,18 @@
     $('startTalk').hidden = t == null;
     $('talkEstimate').textContent = t != null ? `About ${8 + DIALOGUES[unitKey(t)].lines.length * 2} min · no buttons needed, just listen and speak` : '';
     // Letters
-    const lDue = Math.min(dueIds(true).length, 30);
+    const lAllDue = dueIds(true).length, lDue = Math.min(lAllDue, SESSION_REVIEWS);
     const lGroup = nextLetterGroup();
     const lFresh = lGroup != null ? LETTERS_ALL.filter(i => i.group === lGroup && !store.items[i.id]).length : 0;
-    $('statLettersDue').textContent = lDue;
+    $('statLettersDue').textContent = lAllDue;
     $('statLettersNew').textContent = lFresh;
     $('statLettersLearned').textContent = LETTERS_ALL.filter(i => store.items[i.id]).length;
     $('lettersNext').textContent = lGroup != null ? LETTER_GROUPS[lGroup].title : `Every ${LW.one} learned`;
     $('startLetters').textContent = lDue && lFresh ? `▶  Start: review + new ${LW.many}` : lDue ? '▶  Start review' : lFresh ? `▶  Learn new ${LW.many}` : '▶  Start';
-    $('startLettersReview').textContent = lDue ? `Review only · ${lDue} cards` : 'No reviews due';
+    $('startLettersReview').textContent = reviewLabel(lAllDue);
     $('startLettersNew').textContent = lFresh ? `New ${LW.many} only · ${lFresh}` : `No new ${LW.many}`;
     $('lettersEstimate').textContent = lDue || lFresh ? `About ${Math.max(1, Math.round(lDue * 0.3 + lFresh * (window.LETTER_CARDS && !S.handsFree ? 1.8 : 0.7)))} min` : 'All done for today. Come back tomorrow.';
+    $('lettersForecast').textContent = (lAllDue > SESSION_REVIEWS ? `This session takes the ${SESSION_REVIEWS} most overdue. ` : '') + forecast(true);
     renderLessons();
     renderSongs();
     renderProgress();
@@ -1989,7 +2039,7 @@
           const txt = document.createElement('div');
           txt.className = 'lyric-text';
           const th = document.createElement('span');
-          th.className = 'thai'; th.lang = 'th';
+          th.className = 'thai'; th.lang = TL;
           th.textContent = L.th;
           txt.appendChild(th);
           const r = document.createElement('span');
@@ -2029,7 +2079,7 @@
           const t = document.createElement('span');
           t.className = 'vocab-text';
           const th = document.createElement('span');
-          th.className = 'thai'; th.lang = 'th';
+          th.className = 'thai'; th.lang = TL;
           th.textContent = w.th;
           const line2 = document.createElement('span');
           line2.className = 'muted small vocab-rom';
@@ -2582,16 +2632,59 @@
       else if (e.key === 'ArrowRight') $('cardNext').click();
       return;
     }
-    if (ui.session.hidden || e.target.closest('input,select,button')) return;
-    if (e.key === ' ') { e.preventDefault(); togglePause(); }
-    else if (e.key === 'Escape') stopSession();
-    else if (['1', '2', '3'].includes(e.key)) pressGrade(['again', 'good', 'easy'][+e.key - 1]);
-    else if (e.key === 'n' || e.key === 'ArrowRight') pressNext();
-    else if (e.key.toLowerCase() === 'k') pressKnow();
-    else if (e.key.toLowerCase() === 'v') $('voiceBtn').click();
-    else if (e.key.toLowerCase() === 'a') $('autoBtn').click();
-    else if (!ui.grades.hidden && e.key.toLowerCase() === 'r') $('replay').click();
+    // Typing in a field keeps every key. A button that has the focus keeps Enter (and Space, when the
+    // learner reached it with Tab); the letter and number keys work wherever the focus is, so a mouse
+    // click on a grade never turns the shortcuts off.
+    if (ui.session.hidden || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,textarea,[contenteditable]')) return;
+    if (e.target.closest('button') && (e.key === 'Enter' || (e.key === ' ' && !clickFocused))) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === 'Escape' && $('keySheet')) { $('keySheet').remove(); return; }
+    if (k === ' ') { e.preventDefault(); togglePause(); }
+    else if (k === 'Escape') stopSession();
+    else if (['1', '2', '3'].includes(k)) { if (!drillMode) pressGrade(['again', 'good', 'easy'][+k - 1]); }
+    else if (k === 'n' || k === 'ArrowRight') pressNext();
+    else if (k === 'k') pressKnow();
+    else if (k === 'v') $('voiceBtn').click();
+    else if (k === 'a') $('autoBtn').click();
+    else if (k === 'r' && !$('replay').hidden) (e.shiftKey ? $('replaySlow') : $('replay')).click();
+    else if (k === '?') toggleKeySheet();
   });
+  // A button pressed with the mouse or a finger lets go of the focus, so Space pauses rather than pressing
+  // it again on the next card. One reached with Tab keeps it.
+  let clickFocused = false;
+  document.addEventListener('pointerdown', () => { clickFocused = true; }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Tab') clickFocused = false; }, true);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && clickFocused && !ui.session.hidden && e.detail) b.blur();
+  });
+  // Keyboard hints: shown on the buttons, and on the ? sheet, once a key has been pressed in a session.
+  const KEYS = [['Space', 'Pause or go on'], ['1 2 3', 'Again, Good, Easy (a choice in a drill)'], ['N or →', 'Next'], ['K', 'I know this'],
+    ['R', 'Replay'], ['Shift + R', 'Replay slowly'], ['V', 'Switch voice'], ['A', 'Auto'], ['Esc', 'End the session'], ['?', 'Show or hide this list']];
+  function toggleKeySheet() {
+    let sheet = $('keySheet');
+    if (sheet) { sheet.remove(); return; }
+    sheet = h('div', 'key-sheet card');
+    sheet.id = 'keySheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Keyboard shortcuts');
+    sheet.append(h('h2', 'card-title', 'Keyboard shortcuts'));
+    const list = h('dl');
+    for (const [key, what] of KEYS) list.append(h('dt', null, key), h('dd', null, what));
+    const close = h('button', null, 'Close');
+    close.onclick = () => sheet.remove();
+    sheet.append(list, close);
+    ui.session.append(sheet);
+    close.focus();
+  }
+  document.addEventListener('keydown', e => {
+    if (!ui.session.hidden && !e.ctrlKey && !e.metaKey && !e.target.closest('input,textarea,[contenteditable]')) document.body.classList.add('keyboard');
+  }, true);
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') document.body.classList.remove('keyboard'); }, true);
+  $('replaySlow').onclick = () => { if (currentText) { silence(); speakThai(currentText, currentFolder, slowRate()); } };
+  // The Slow button shows whenever Replay does.
+  new MutationObserver(() => { $('replaySlow').hidden = $('replay').hidden; }).observe($('replay'), { attributes: true, attributeFilter: ['hidden'] });
+  $('pauseLink').onclick = togglePause;
 
   // ---------- tones in the spelling (app/tones.js) ----------
   // A word drawn with the letters that decide its tone in colour: first consonant by class, the tone
@@ -2615,7 +2708,7 @@
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
-    if (lang) e.lang = lang;
+    if (lang) e.lang = lang === 'th' ? TL : lang; // 'th' stands for the language being learned
     return e;
   };
   function toneIcon(tone) {
@@ -3236,7 +3329,7 @@
     ui.choices.className = 'choices tiles';
     ui.choices.hidden = false;
     $('replay').hidden = !currentText;
-    const answer = h('div', 'tile-answer'), bank = h('div', 'tile-bank'), check = h('button', 'primary wide-btn', 'Check');
+    const answer = h('div', 'tile-answer'), bank = h('div', 'tile-bank'), check = h('button', 'primary wide-btn bottom-btn', 'Check');
     const picked = [];
     let done = false;
     const draw = () => {
@@ -3246,15 +3339,25 @@
       check.disabled = !picked.length;
     };
     tiles = tiles.map(t => ({ ...t }));
-    for (const t of tiles) {
+    tiles.forEach((t, k) => {
       t.el = tileButton(t);
+      if (k < 9) t.el.append(h('kbd', null, String(k + 1)));
       t.el.onclick = () => { picked.push(t); t.el.disabled = true; if (speak) rawSpeak(t.w, 'th', S.thaiRate); draw(); };
       bank.append(t.el);
-    }
+    });
+    choiceBtns = tiles.map(t => t.el); // keys 1 to 9 pick a tile
     check.onclick = () => { done = true; };
+    // Backspace takes the last word back; Enter checks.
+    const keys = e => {
+      if (e.target.closest('input,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Backspace' && picked.length && !done) { e.preventDefault(); picked.pop().el.disabled = false; draw(); }
+      else if (e.key === 'Enter' && !check.disabled && !e.target.closest('button')) { e.preventDefault(); done = true; }
+    };
+    document.addEventListener('keydown', keys);
     draw();
     ui.choices.append(answer, bank, check);
-    for (;;) { checkpoint(); if (done) break; await tick(50); }
+    try { for (;;) { checkpoint(); if (done) break; await tick(50); } }
+    finally { document.removeEventListener('keydown', keys); choiceBtns = []; }
     bank.remove(); check.remove();
     answer.querySelectorAll('button').forEach(b => { b.disabled = true; });
     return picked.map(t => t.w);
@@ -3725,7 +3828,25 @@
     c.title = t.n ? `${t.ok} of ${t.n} right` : 'Not tried yet';
     return c;
   }
+  // Sentence drills that need more finished units say so on the button, instead of a pop-up after a tap.
+  let lockCache = null;
+  function renderDrillLocks() {
+    const open = openSentences();
+    if (lockCache?.n !== open.length) {
+      const p = open.map(prepSentence);
+      lockCache = { n: open.length, short: p.filter(s => s.tiles.length >= 2 && s.tiles.length <= 9).length, gap: p.filter(s => s.tiles.length >= 2 && s.strays.length >= 3).length };
+    }
+    for (const [id, n] of [['startSentenceBuild', lockCache.short], ['startDictation', lockCache.short], ['startCloze', lockCache.gap]]) {
+      const b = $(id);
+      if (!b) continue;
+      b.dataset.label ??= b.innerHTML;
+      const locked = n < 4;
+      b.disabled = locked;
+      if (locked) b.textContent = '🔒 Opens when you finish a unit in Words'; else b.innerHTML = b.dataset.label;
+    }
+  }
   function renderDrills() {
+    renderDrillLocks();
     renderTones();
     renderSounds();
     practice.render?.();
@@ -3893,8 +4014,9 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   // Updates: ask the server which version is newest. If it is newer than this copy (a saved offline copy
-  // can get stuck on a slow connection), reload onto it once, never in the middle of a lesson.
-  async function checkForUpdate(manual) {
+  // can get stuck on a slow connection), reload onto it once: right away when the app has just opened or
+  // the learner asked, otherwise only when they tap the banner. Never in the middle of a lesson.
+  async function checkForUpdate(manual, launch = false) {
     const say = t => { const el = $('updateStatus'); if (el) el.textContent = t; };
     if (inSession) return;
     try {
@@ -3904,6 +4026,7 @@
       let done = null;
       try { done = sessionStorage.getItem('learn-thai-updated-to'); } catch {}
       if (done === String(v) && !manual) return; // reloaded for it already: don't loop
+      if (!manual && !launch) { updateBanner(v); return; }
       try { sessionStorage.setItem('learn-thai-updated-to', String(v)); } catch {}
       say('Updating…');
       const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
@@ -3911,7 +4034,18 @@
       location.reload();
     } catch { if (manual) say('Could not check: no connection?'); }
   }
-  checkForUpdate();
+  function updateBanner(v) {
+    if ($('updateBanner')) return;
+    const bar = h('div', 'update-banner');
+    bar.id = 'updateBanner';
+    bar.setAttribute('role', 'status');
+    const go = h('button', 'primary', 'Update now'), later = h('button', 'link', 'Later');
+    go.onclick = () => { bar.remove(); checkForUpdate(true); };
+    later.onclick = () => bar.remove();
+    bar.append(h('span', null, `A new version (${v}) is ready.`), go, later);
+    document.body.append(bar);
+  }
+  checkForUpdate(false, true);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(); });
   if ($('checkUpdate')) {
     $('appVersion').textContent = `Version ${APP_V}`;

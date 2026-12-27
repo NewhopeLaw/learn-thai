@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Learn a language</title>
   <meta name="description" content="Free audio-first language practice for Thai, Chinese, Japanese and Korean: listen, recall out loud, and review with spaced repetition.">
-  <link rel="stylesheet" href="app/style.css?v=95">
+  <link rel="stylesheet" href="app/style.css?v=96">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#b5452b">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -78,6 +78,7 @@
           <button id="startNew">New words only</button>
         </div>
         <p id="estimate" class="muted small center"></p>
+        <p id="forecast" class="muted small center"></p>
         <button id="statusChip" class="chip" type="button"></button>
         <p id="voiceInfo" class="muted small"></p>
         <p id="offlineNudge" class="muted small center" hidden><span id="offlineNudgeText"></span> <button id="offlineNudgeBtn" class="link">Download for offline</button></p>
@@ -164,6 +165,7 @@
           <button id="startLettersNew">New letters only</button>
         </div>
         <p id="lettersEstimate" class="muted small center"></p>
+        <p id="lettersForecast" class="muted small center"></p>
         <p class="muted small" data-if="ja">Hiragana first, then katakana, then kanji. You <b>trace</b> each new kana, then trace it with a fainter guide. Later you pick its sound at a glance, and write it from memory. A new <b>kanji</b> is traced part by part, then whole; its reviews are always inside a word, because the reading changes from word to word: pick how the word is read, or write the kanji that is missing from it. If you miss, you go back to the parts. Turn on <b>Auto</b> for hands-free listening cards instead. The words that use each kanji group are in <b>Words</b> under the same name; <b>Read</b> shows phrases you know by ear in Japanese to read aloud.</p>
         <p class="card small" data-if="ko"><b>New to Hangul?</b> <a href="hangul/">Hangul through words</a> teaches the alphabet in twelve short lessons, a few letters at a time, each read straight away in common Korean words. The letters here follow the same order.</p>
         <p class="muted small" data-if="script">Each letter pops up big on screen while you hear its name and its sound, with a word that uses it. Two cards each: <i>What is this letter?</i> for reading, <i>Which letter is this?</i> for writing. Turn on <b>Auto</b> to listen hands-free. Tap a letter in the list to see it on its own. <b>Read</b> gives you phrases you already know by ear, in their own script.</p>
@@ -473,7 +475,7 @@
       </div>
       <p id="unit" class="muted small center"></p>
       <div class="stage">
-        <div id="orb" data-stage="listen" aria-live="polite">
+        <div id="orb" data-stage="listen">
           <span class="icon" aria-hidden="true"></span>
           <span id="orbLabel">Listen</span>
         </div>
@@ -492,16 +494,18 @@
         <p id="feedback" class="feedback" aria-live="polite"></p>
         <div id="choices" class="choices" hidden></div>
         <p class="links">
-          <button id="knowLink" class="link">I know this</button>
-          <button id="replay" class="link">Replay</button>
-          <button id="nextLink" class="link">Next ▸</button>
+          <button id="knowLink" class="link">I know this<kbd>K</kbd></button>
+          <button id="replay" class="link">Replay<kbd>R</kbd></button>
+          <button id="replaySlow" class="link" aria-label="Replay slowly">🐢 Slow<kbd>⇧R</kbd></button>
+          <button id="nextLink" class="link">Next ▸<kbd>N</kbd></button>
+          <button id="pauseLink" class="link phone-only">⏸ Pause</button>
         </p>
         <p id="count" class="muted small center"></p>
       </div>
       <div id="grades" class="bottombar grades" hidden>
-        <button data-grade="again">Again</button>
-        <button data-grade="good" class="primary">Good</button>
-        <button data-grade="easy">Easy</button>
+        <button data-grade="again">Again<kbd>1</kbd></button>
+        <button data-grade="good" class="primary">Good<kbd>2</kbd></button>
+        <button data-grade="easy">Easy<kbd>3</kbd></button>
       </div>
       <details id="sessionWordsBox" class="card">
         <summary id="sessionWordsTitle">Word list</summary>
@@ -541,7 +545,7 @@
     <div id="wordCardBody"></div>
   </div>
 
-  <script src="app/langs.js?v=95"></script>
-  <script src="app/boot.js?v=95"></script>
+  <script src="app/langs.js?v=96"></script>
+  <script src="app/boot.js?v=96"></script>
 </body>
 </html>
