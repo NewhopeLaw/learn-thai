@@ -51,7 +51,8 @@
       try {
         for (const [k, c] of [...text].entries()) {
           let res = null;
-          const t = TRACE.mount(cells[k], { ...STROKES[c], guide, only, done, hintAfter: guide === 'none' ? 3 : 2, onDone: r => { res = r; } });
+          const after = guide === 'none' ? 3 : 2;
+          const t = TRACE.mount(cells[k], { ...STROKES[c], guide, only, done, hintAfter: after, ...window.TRACE.missNote(ui, after), onDone: r => { ui.feedback.textContent = ''; res = r; } });
           open.push(t);
           help.onclick = () => (demo ? t.demo() : t.hint());
           if (demo) t.demo();

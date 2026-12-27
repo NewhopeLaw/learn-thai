@@ -230,5 +230,14 @@
     };
   }
 
-  window.TRACE = { mount, compare, judge, resample };
+  // Words for a stroke that missed, in the session's feedback line, and cleared when one goes right.
+  // Spread into mount's options: { ...TRACE.missNote(ui, hintAfter) }.
+  const missNote = (ui, after = 2) => ({
+    onMiss: ({ misses }) => {
+      ui.feedback.textContent = misses >= after ? '✗ Watch the stroke as it is shown, then trace it.' : '✗ Not that stroke. Check where it starts and which way it goes, then try again.';
+      ui.feedback.classList.remove('ok'); ui.feedback.classList.add('bad');
+    },
+    onStroke: () => { ui.feedback.textContent = ''; },
+  });
+  window.TRACE = { mount, compare, judge, resample, missNote };
 })();
