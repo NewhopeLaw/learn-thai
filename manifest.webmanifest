@@ -1,7 +1,7 @@
 {
-  "name": "Learn Thai by Ear",
-  "short_name": "Learn Thai",
-  "description": "Audio-first Thai course with spaced repetition. Works offline.",
+  "name": "Learn Language",
+  "short_name": "Learn Language",
+  "description": "Audio-first Thai, Chinese, Japanese and Korean courses with spaced repetition. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
